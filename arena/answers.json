@@ -15,14 +15,14 @@
     "is_internal_synthetic": true,
     "not_official_arena": true,
     "engine_name": "tempo-integrated-w1w2",
-    "engine_commit_sha": "3add1cfd64331bf21b4f83eaa3a4d5bf898e33d5",
+    "engine_commit_sha": "0eb00937a992c4dcd97cad5dea2ed2bcb4da2f85",
     "inference_mode": "rules_only",
     "llm_provider": "mock",
     "models_used": [],
     "policy_version": "policies_v1+07c717154a,policies_v1+160c01f4a7,policies_v1+379ff0be12,policies_v1+5d3afe8382,policies_v1+ca967545b1,policies_v1+dd70463973",
     "weights_version": "weights_v1,weights_v2",
-    "generated_at_utc": "2026-12-19T21:22:42Z",
-    "generator_command": "python -m app.cli arena --input ..\\data\\eval\\seeds\\showcase --out ..\\arena\\answers.json"
+    "generated_at_utc": "2026-12-19T22:00:13Z",
+    "generator_command": "python -m app.cli arena --input data\\eval\\seeds\\showcase --out arena\\answers.json"
   },
   "summary": {
     "total_deals": 6,
@@ -36,7 +36,7 @@
     {
       "scenario_id": "scn_show_001",
       "deal_id": "deal_show_001",
-      "decision_id": "dec_f90b73f405_0001f16a67",
+      "decision_id": "dec_f90b73f405_0001e985df",
       "state_hash": "sha256:380c3120f94bf119d558e30b8da9f18c8c80181630926e3252c139983c0b7c92",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -315,7 +315,7 @@
     {
       "scenario_id": "scn_show_002",
       "deal_id": "deal_show_002",
-      "decision_id": "dec_75e8854b80_00014ffb91",
+      "decision_id": "dec_75e8854b80_000114b14f",
       "state_hash": "sha256:408a3e8c7be187f5f89af198ac3fa684b7222dca5750d6cfa382f5aebbe1cbb6",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -690,7 +690,7 @@
     {
       "scenario_id": "scn_show_003",
       "deal_id": "deal_show_003",
-      "decision_id": "dec_39134de492_0002d0f74f",
+      "decision_id": "dec_39134de492_00027a095f",
       "state_hash": "sha256:6cb45a1ef8c7dd9d944d5a3f96ce8768570a6e42381ff4beefab59c99056de53",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -878,7 +878,7 @@
     {
       "scenario_id": "scn_show_004",
       "deal_id": "deal_show_004",
-      "decision_id": "dec_a5fd40cea4_0002e59cc7",
+      "decision_id": "dec_a5fd40cea4_0002d1ec2c",
       "state_hash": "sha256:374225dec4259542604a9f136d3e4f964f49587a180d5787b4a93fde6c4829c0",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -1116,7 +1116,7 @@
     {
       "scenario_id": "scn_show_005",
       "deal_id": "deal_show_005",
-      "decision_id": "dec_54d2d1373a_0001cf300d",
+      "decision_id": "dec_54d2d1373a_0001ff216c",
       "state_hash": "sha256:9c93ac2089f7244ecc274bc37c9b7e578e5b9a09fa59fb94514de2d19c008b8e",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -1239,7 +1239,7 @@
     {
       "scenario_id": "scn_show_006",
       "deal_id": "deal_show_006",
-      "decision_id": "dec_4daf2356d0_0001dc2bf0",
+      "decision_id": "dec_4daf2356d0_0001e42826",
       "state_hash": "sha256:42cd2380d4fd2577b5129ebda07aed89e0d31bdfa11a8fd7da0dddc30894a902",
       "engine_mode": "rules_only",
       "degraded_reasons": [

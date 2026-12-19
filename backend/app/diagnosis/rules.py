@@ -662,6 +662,10 @@ def rule_approval(ctx: RuleContext) -> None:
     for c in v.find("contract", "execution_pending", party="brand"):
         if committed or c.value is not True:
             continue  # a dated signing window is a healthy wait
+        if v.brand_agreed_since(c):
+            # The brand has already approved the terms and is executing them:
+            # a countersignature queue is an administrative wait, not a stall.
+            continue
         ctx.add(
             APPROVAL,
             MEDIUM,

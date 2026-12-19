@@ -141,6 +141,31 @@ class StateView:
         except ValueError:
             return None
 
+    def brand_agreed_since(self, claim: Claim) -> bool:
+        """A brand-side agreement recorded at or after ``claim`` was asserted.
+
+        Used to tell an administrative step the counterparty is executing
+        (e.g. countersignature after formal approval) from a genuine hold.
+        """
+
+        since = claim.valid_from or self.as_of
+        return any(
+            self.party(c) == "brand"
+            and self.modality(c) == "agreed"
+            and (c.valid_from or self.as_of) >= since
+            for c in self.claims
+        )
+
+    def administrative_signing_wait(self) -> bool:
+        """The brand has approved the terms and only execution/countersignature remains."""
+
+        return any(
+            c.value is True
+            and self.modality(c) not in ("rejected", "retracted", "hearsay_relay")
+            and self.brand_agreed_since(c)
+            for c in self.find("contract", "execution_pending", party="brand")
+        )
+
     def future_commitments(self) -> list[Claim]:
         """Committed reply / reconnect dates that have not yet passed."""
         out = []

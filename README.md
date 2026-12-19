@@ -107,7 +107,7 @@ All figures come from Tempo's own evaluation on synthetic data. **They are not o
 | Top recommendation is an acceptable action | 40.5% | **77.2%** | 78.5% |
 | Forbidden actions avoided | 94.9% | **100%** | 100% |
 | Final recommendations that pass an independent policy check | 71/71 | **71/71** | n/a |
-| Proposed options that pass an independent policy check | 148/150 | **409/457 (89.5%)**² | n/a |
+| Proposed options that pass an independent policy check | 148/150 | **412/460 (89.6%)**² | n/a |
 | Evidence quotes that match the source exactly | 100% | **100%** | 100% |
 | **Held-out set** (29 separately written scenarios, 34 stages)³ | | | |
 | Primary blocker identified correctly | 14/22 | **16/22** | 17/22 |

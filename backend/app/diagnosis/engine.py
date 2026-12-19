@@ -155,9 +155,7 @@ class DiagnosisEngine:
             added_codes: list[str] = []
             for code, conf, rationale, evidence_claims in extra:
                 if code in known:
-                    diagnose_diag["duplicates"] = (
-                        int(diagnose_diag.get("duplicates", 0)) + 1
-                    )
+                    diagnose_diag["duplicates"] = int(diagnose_diag.get("duplicates", 0)) + 1
                     continue  # rules already cover it; the model never overrides rule confidence
                 model_hyps.append(
                     Hypothesis(
@@ -177,9 +175,7 @@ class DiagnosisEngine:
             diagnose_diag["accepted"] = len(added_codes)
             diagnose_diag["model_unconfirmed"] = len(added_codes)
             if added_codes:
-                diagnose_diag["notes"].append(
-                    "model_unconfirmed_codes:" + ",".join(added_codes)
-                )
+                diagnose_diag["notes"].append("model_unconfirmed_codes:" + ",".join(added_codes))
         elif use_llm:
             diagnose_diag["fallback"] = True
             diagnose_diag["degraded_reason"] = "llm_not_configured"
@@ -253,17 +249,22 @@ class DiagnosisEngine:
         ):
             roots.append(missing)
 
-        # ---- healthy wait: a committed future date and nothing substantive blocking
+        # ---- healthy wait: a committed future date (or an approved
+        # countersignature queue) and nothing substantive blocking
         commitments = view.future_commitments()
-        if commitments and not roots:
+        administrative_wait = view.administrative_signing_wait()
+        if (commitments or administrative_wait) and not roots:
             for h in hyps:
                 if h.code == SILENCE:
                     h.role = SYMPTOM
                     h.confidence = min(h.confidence, 0.3)
-            notes.append(
-                "counterparty committed to a future date: "
-                + ", ".join(f"{c.subject}.{c.predicate}={c.value}" for c in commitments)
-            )
+            if commitments:
+                notes.append(
+                    "counterparty committed to a future date: "
+                    + ", ".join(f"{c.subject}.{c.predicate}={c.value}" for c in commitments)
+                )
+            else:
+                notes.append("terms are approved and the remaining step is administrative signing")
             return self._finish(
                 state,
                 view,

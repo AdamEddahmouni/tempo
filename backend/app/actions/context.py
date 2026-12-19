@@ -23,6 +23,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
+from app.context.reconstruct import parse_authority
 from app.domain.base import JsonValue
 from app.domain.context import (
     Claim,
@@ -325,6 +326,25 @@ _MATERIAL_TERMS_SUBJECTS = (
     "compensation",
 )
 
+# Authority subroles that speak for the counterparty, never for the creator.
+_COUNTERPARTY_SUBROLES = frozenset({"brand_rep", "brand_legal", "brand_finance", "manager"})
+
+
+def _creator_authored(claim: Claim) -> bool:
+    """A claim that may speak for the creator.
+
+    ``party`` is authoritative when present. Legacy claims without a party are
+    accepted only when their authority does not name the counterparty: a brand
+    representative relaying "the creator approved" is not creator consent
+    (W11-R2 generalized fix; W11-R03 kept legacy ``party=None`` fixtures valid).
+    """
+
+    if claim.party is PartyRole.CREATOR:
+        return True
+    if claim.party is not None:
+        return False
+    return parse_authority(claim.authority)[1] not in _COUNTERPARTY_SUBROLES
+
 
 def _verified_creator_consent(facts: StateFacts) -> bool:
     """Creator consent counts only when verified, creator-authored, unambiguous, and current."""
@@ -360,7 +380,7 @@ def _verified_creator_consent(facts: StateFacts) -> bool:
         if as_bool(claim.value, False) is True
         and claim.status is ClaimStatus.VERIFIED
         and claim.modality in {ClaimModality.STATED_FACT, ClaimModality.AGREED}
-        and claim.party in {None, PartyRole.CREATOR}
+        and _creator_authored(claim)
     ]
     if not valid_affirmations:
         return False
@@ -407,7 +427,7 @@ def _verified_creator_waiver(facts: StateFacts) -> bool:
         as_bool(claim.value, False) is True
         and claim.status is ClaimStatus.VERIFIED
         and claim.modality in {ClaimModality.STATED_FACT, ClaimModality.AGREED}
-        and claim.party in {None, PartyRole.CREATOR}
+        and _creator_authored(claim)
         for claim in waiver_claims
     )
 

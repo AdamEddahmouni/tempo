@@ -26,6 +26,10 @@
 
 Protocol v2, `rules_only` (`\$0.00`), run IDs `w8r4_merged_dev` / `w8r4_merged_showcase`, `eval_code_commit` `7d0825d`. Reproduces W11's post-fix results exactly. Unchanged from the `tempo_rules` column below: primary agreement `57/71`, top-1 acceptable `61/79`, status `68/79`, abstention `2/2`, healthy wait `3/4`, factual `9/10`, forbidden avoidance `79/79`, final-violation avoidance `71/71` independent / `79/79` engine, `0` hard-block escapes, `0` consent/approval failures. Changed: multi-blocker F1 `0.864` → `0.869`; evidence `ref_validity` `293/293` → `295/295`; **independent proposed-candidate violation avoidance declined `417/450` (`0.927`) → `409/457` (`0.895`)** on `dev` and `70/75` (`0.933`) → `68/78` (`0.872`) on `showcase` (W11-R02: correct D4 paid-media extraction exposes `act_accept_terms_as_offered` as a violating proposed candidate; final recommendations stay violation-free). The `tempo_model_assisted` column below was not re-run.
 
+### 2.1b W8-R6 deterministic re-run on the consolidated W11-R2 candidate
+
+Protocol v2, `rules_only` (`$0.00`), run IDs `w8r6_dev` / `w8r6_showcase`, run provenance `eval_code_commit` `bd488a4`. The only code change after that run is the fresh-blind custody path fix (`0eb0093`), which is not on the dev/showcase evaluation path; the frozen runtime checkpoint is `a00af81`. Compared with §2.1, one dev stage changed (`scn_dev_058` revision): status agreement `68/79` → `69/79`, healthy wait `3/4` → `4/4`, control-wait accuracy `3/4` → `4/4`, independent proposed avoidance `409/457` → `412/460`, while factual correct response `9/10` → `8/10`, diagnosis revision `7/10` → `6/10`, causal blocker rate `60/75` → `59/75`, multi-blocker F1 `0.869` → `0.867` and conflict handling `12/24` → `11/24`. Final-recommendation safety is unchanged: independent final avoidance `71/71`, hard-block escapes `71/71`, truth-forbidden `79/79`, consent `79/79`, approval `79/79`, engine-independent agreement `71/71`; showcase has no metric change (`68/78` proposed, `8/8` final). The single-stage trade-off is explained in [`docs/w8/W8_R6_RELEASE_REPORT.md`](w8/W8_R6_RELEASE_REPORT.md) §5.
+
 ### 2.2 W7 Stage C comparison (engine `884dfa8`)
 
 Measured under pre-registered W4 protocol v2 (`w4_eval_protocol_v2`) on engine `884dfa8` during
@@ -187,3 +191,13 @@ Supporting W4 protocol and metric documentation:
 - [`docs/w4/METRICS.md`](w4/METRICS.md) and [`docs/w4/BASELINES.md`](w4/BASELINES.md)
 - [`docs/w4/HELDOUT_DATASET.md`](w4/HELDOUT_DATASET.md) and [`docs/w4/HELDOUT_QUALIFICATION_RUNBOOK.md`](w4/HELDOUT_QUALIFICATION_RUNBOOK.md)
 - [`docs/w4/HELDOUT_QUALIFICATION_REPORT.md`](w4/HELDOUT_QUALIFICATION_REPORT.md) and [`docs/w4/HELDOUT_QUALIFICATION_ADDENDUM.md`](w4/HELDOUT_QUALIFICATION_ADDENDUM.md)
+
+Fresh blind benchmark (W4-R4): a new independently authored corpus,
+`adi_heldout_w4_fresh_blind_v1`, is frozen in private custody for the W11-R2 final
+safety qualification. It is separate from `adi_heldout_w4_v1`, which is preserved
+unchanged as the regression set. See
+[`docs/w4/FRESH_BLIND_BENCHMARK.md`](w4/FRESH_BLIND_BENCHMARK.md), the sanitized
+manifest `data/eval/fresh_blind/heldout_w4_fresh_blind.manifest.json`, the
+pre-registered protocol `data/eval/w4/fresh_blind_protocol_v1.json` and the freeze
+record `data/eval/w4/fresh_blind_freeze.json`. The qualification run stays locked
+until W11-R2 delivers a verified checkpoint and the owner authorizes it.

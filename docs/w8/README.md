@@ -1,9 +1,13 @@
 # W8 — System Integration, Release Consolidation & Reliability
 
-Branch `wp/w8-release` (worktree `.worktrees/w8-release`). **Not pushed and not merged into `main`.** **Latest: [W8-R5 release report](W8_R5_RELEASE_REPORT.md)** (W13 product polish merged, W4-R3 held-out evidence imported: safety HOLD). W8-R4 merged W11 (`10f768b`) at `7d0825d` and re-qualified it (GO for candidate); the final freeze is on HOLD: the W4-R3 held-out replay on `8caab02` found the historical safety failures persist, so it needs an owner Path A/B decision, the W7 model-assisted decision, post-freeze `arena/answers.json` regeneration, and owner sign-off.
+Branch `wp/w8-release` (worktree `.worktrees/w8-release`). **Not pushed and not merged into `main`.** **Latest: [W8-R6 release report](W8_R6_RELEASE_REPORT.md)** (W11-R2 and W4-R4 integrated; runtime candidate `a00af81`). W8-R5 merged W13 product polish and imported W4-R3 held-out evidence. W8-R4 merged W11-R1 (`10f768b`) at `7d0825d`. The final freeze remains on HOLD: the W4-R3 held-out replay found the historical safety failures persist, so it needs an owner Path A/B decision, the W7 model-assisted decision and owner sign-off. `arena/answers.json` is now regenerated and valid at this checkpoint.
 
 | Document | Contents |
 |---|---|
+| [W8_R6_RELEASE_REPORT.md](W8_R6_RELEASE_REPORT.md) | **Authoritative W8-R6 report:** W11-R2 + W4-R4 integration, lineage, conflict decisions, reproduced public metrics, factual-response investigation, full verification, frozen runtime config, blockers and handoffs |
+| [W4_R4_QUALIFICATION_HANDOFF.md](W4_R4_QUALIFICATION_HANDOFF.md) | Exact W4 candidate SHA, fresh-blind authorization preconditions, no-truth-access rules and reproduction commands |
+| [W15_PUBLICATION_HANDOFF.md](W15_PUBLICATION_HANDOFF.md) | What changed since the published checkpoint, privacy review and incremental publication sequence |
+| [W10_CAPTURE_READINESS.md](W10_CAPTURE_READINESS.md) | Capture HOLD status, mandatory labels, changed UI surfaces and capture do-nots |
 | [W8_R4_QUALIFICATION_REPORT.md](W8_R4_QUALIFICATION_REPORT.md) | **Authoritative W8-R4 report:** W11 merge, full re-qualification on `7d0825d`, public evaluation comparison, D1–D12 + held-out safety clearance matrix, W4/W7/W9/W10 handoffs, GO/HOLD verdict |
 | [W8_R3_RELEASE_REPORT.md](W8_R3_RELEASE_REPORT.md) | Historical W8-R3 release consolidation report: checkpoint lineage, `884dfa8` backend tree-equivalence proofs, W10 observation fixes, consolidated W7/W4/E2 evidence, `AUD-001`..`AUD-022` closure matrix, and W11 release gate |
 | [W10_DEMO_HANDOFF.md](W10_DEMO_HANDOFF.md) | Final W8-R3 -> W10 demo beats, W10 provisional observation fixes, top-anchored crop rules (`$y = 0`), dark-theme Playwright compatibility, and qualification disclosures |

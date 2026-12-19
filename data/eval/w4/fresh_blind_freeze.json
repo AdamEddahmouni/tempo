@@ -1,0 +1,102 @@
+{
+  "schema": "w4_fresh_blind_freeze_v1",
+  "recorded_at_utc": "2026-12-19T21:50:00+00:00",
+  "status": "frozen_before_candidate_access",
+  "authorization_id": null,
+  "protocol_id": "w4_fresh_blind_protocol_v1",
+  "protocol": "data/eval/w4/fresh_blind_protocol_v1.json",
+  "protocol_sha256": "434d5abb50b8e94188ac7ac5ce5e3399af9cfff3739222bc6916e13fe9be639d",
+  "manifest": "data/eval/fresh_blind/heldout_w4_fresh_blind.manifest.json",
+  "manifest_sha256": "8be7a338e9db23da25aa84d2e8e4dd9982f6d24f15bee3b699f83eb3fe15e100",
+  "docs": "docs/w4/FRESH_BLIND_BENCHMARK.md",
+  "dataset_id": "adi_heldout_w4_fresh_blind_v1",
+  "dataset_sha256": "7c3963a1af79e6bc927781fd5d5bb865a0af2879c12753b8680f2943bfd16530",
+  "inputs_sha256": "113adc4132a98e34a6cdd706e4eb5b3bd5591c64444b28486169e311102b6d54",
+  "inputs_bytes": 53277,
+  "truth_sha256": "95b67d2a4199713e2e529eae09e3b29e00b984c79fb3f44db67434e01daf40d5",
+  "truth_bytes": 118299,
+  "cases": 20,
+  "seed_range": [620001, 620020],
+  "custody": "Private W4 custody outside the shared checkout (%USERPROFILE%/.w4_heldout/w4_fresh_blind; override W4_HELDOUT_HOME)",
+  "separation": {
+    "public_w3": {
+      "shared_families": 0,
+      "shared_party_contact_names": 0,
+      "shared_emails": 0,
+      "shared_handles": 0,
+      "shared_identifiers": 0,
+      "shared_5gram_shingles": 0,
+      "seed_range_overlap": 0
+    },
+    "available_w14_material": {
+      "shared_identifiers": 0,
+      "shared_5gram_shingles": 0
+    },
+    "prior_w4_v1": {
+      "shared_families": 0,
+      "shared_case_ids": 0,
+      "shared_party_contact_names": 0,
+      "shared_emails": 0,
+      "shared_handles": 0,
+      "shared_5gram_shingles": 0
+    }
+  },
+  "candidate_checkpoint": null,
+  "w11_r2_checkpoint": "PENDING",
+  "owner_authorization": "PENDING",
+  "paid_inference": "not_authorized",
+  "readiness_verdict": {
+    "verdict": "READY_FOR_AUTHORIZATION",
+    "checks": [
+      {
+        "id": "corpus_authored",
+        "status": "PASS",
+        "evidence": "20 independently authored cases, 20 new template families, seeds 620001-620020"
+      },
+      {
+        "id": "corpus_validated",
+        "status": "PASS",
+        "evidence": "W0 DatasetManifest, ScenarioSpec, DealBundle and Policy validation plus quote traceability, revision/feedback and action/policy consistency"
+      },
+      {
+        "id": "corpus_hashed",
+        "status": "PASS",
+        "evidence": "dataset_sha256 7c3963a1af79e6bc927781fd5d5bb865a0af2879c12753b8680f2943bfd16530; deterministic on rebuild"
+      },
+      {
+        "id": "separation_checked",
+        "status": "PASS",
+        "evidence": "0 overlap with public W3, available W14 material and the prior W4 corpus"
+      },
+      {
+        "id": "protocol_pre_registered",
+        "status": "PASS",
+        "evidence": "data/eval/w4/fresh_blind_protocol_v1.json; metrics, denominators, scoring rules, sample size and 8 gates fixed before candidate access"
+      },
+      {
+        "id": "custody_controls",
+        "status": "PASS",
+        "evidence": "backend/app/eval/fresh_blind.py gates inputs on authorization and truth on frozen predictions; raw corpus outside the checkout"
+      },
+      {
+        "id": "runner_prepared",
+        "status": "PASS",
+        "evidence": "Existing W4 runner/metric/report infrastructure consumes the same sanitized input and truth contracts; the fresh-blind loader is in place"
+      },
+      {
+        "id": "candidate_not_inspected",
+        "status": "PASS",
+        "evidence": "No W11-R2 code, checkpoint or output has been read for this corpus"
+      },
+      {
+        "id": "qualification_run_authorized",
+        "status": "PENDING",
+        "evidence": "Blocked until the W11-R2 verified checkpoint is delivered and the owner authorizes the run"
+      }
+    ]
+  },
+  "no_corpus_change_commitment": "No case, label, policy or scoring rule in this corpus may change after any candidate output is observed. A post-run change requires a new corpus version, manifest and custody record.",
+  "base_checkpoint": "7a5095513a72b8b613ac82d80a184d374da06b7e",
+  "base_ref": "wp/w8-release",
+  "branch": "wp/w4-fresh-blind"
+}

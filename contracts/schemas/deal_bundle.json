@@ -1,0 +1,744 @@
+{
+  "$defs": {
+    "Brand": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/Contact"
+          },
+          "title": "Contacts",
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Notes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Brand",
+      "type": "object"
+    },
+    "Contact": {
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Contact",
+      "type": "object"
+    },
+    "Creator": {
+      "additionalProperties": false,
+      "properties": {
+        "audience": {
+          "items": {
+            "$ref": "#/$defs/PlatformAudience"
+          },
+          "title": "Audience",
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "niche": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Niche"
+        },
+        "rate_floor_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate Floor Cents"
+        },
+        "stated_preferences": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Stated Preferences",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Creator",
+      "type": "object"
+    },
+    "Deal": {
+      "additionalProperties": false,
+      "properties": {
+        "brand_id": {
+          "minLength": 1,
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "creator_id": {
+          "minLength": 1,
+          "title": "Creator Id",
+          "type": "string"
+        },
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "opened_at": {
+          "format": "date-time",
+          "title": "Opened At",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/DealStage",
+          "default": "inbound"
+        },
+        "status": {
+          "$ref": "#/$defs/DealStatus",
+          "default": "active"
+        },
+        "terms": {
+          "$ref": "#/$defs/DealTerms"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "value_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Cents"
+        }
+      },
+      "required": [
+        "id",
+        "creator_id",
+        "brand_id",
+        "opened_at",
+        "updated_at"
+      ],
+      "title": "Deal",
+      "type": "object"
+    },
+    "DealStage": {
+      "enum": [
+        "inbound",
+        "qualifying",
+        "proposal",
+        "negotiation",
+        "contract",
+        "production",
+        "payment",
+        "on_hold",
+        "closed_won",
+        "closed_lost"
+      ],
+      "title": "DealStage",
+      "type": "string"
+    },
+    "DealStatus": {
+      "enum": [
+        "active",
+        "stalled",
+        "at_risk",
+        "won",
+        "lost",
+        "archived"
+      ],
+      "title": "DealStatus",
+      "type": "string"
+    },
+    "DealTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "deliverables": {
+          "items": {
+            "$ref": "#/$defs/Deliverable"
+          },
+          "title": "Deliverables",
+          "type": "array"
+        },
+        "exclusivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExclusivityTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "payment_terms_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payment Terms Days"
+        },
+        "usage_rights": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UsageRightsTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "DealTerms",
+      "type": "object"
+    },
+    "Deliverable": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due At"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Platform"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/DeliverableStatus",
+          "default": "proposed"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "Deliverable",
+      "type": "object"
+    },
+    "DeliverableStatus": {
+      "enum": [
+        "proposed",
+        "agreed",
+        "delivered",
+        "approved",
+        "missed"
+      ],
+      "title": "DeliverableStatus",
+      "type": "string"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartyRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EventKind"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metadata",
+          "type": "object"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "raw_text": {
+          "minLength": 1,
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "source": {
+          "description": "e.g. email:jordan@brand.example, note:creator",
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "deal_id",
+        "occurred_at",
+        "kind",
+        "source",
+        "raw_text"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "EventKind": {
+      "enum": [
+        "email_inbound",
+        "email_outbound",
+        "call_note",
+        "contract_update",
+        "payment_update",
+        "internal_note",
+        "system"
+      ],
+      "title": "EventKind",
+      "type": "string"
+    },
+    "ExclusivityTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "compensation_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compensation Cents"
+        },
+        "duration_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Days"
+        },
+        "status": {
+          "$ref": "#/$defs/TermStatus",
+          "default": "unknown"
+        }
+      },
+      "title": "ExclusivityTerms",
+      "type": "object"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    },
+    "Platform": {
+      "enum": [
+        "instagram",
+        "tiktok",
+        "youtube",
+        "linkedin",
+        "x",
+        "other"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "PlatformAudience": {
+      "additionalProperties": false,
+      "properties": {
+        "followers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Followers"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handle"
+        },
+        "platform": {
+          "$ref": "#/$defs/Platform"
+        }
+      },
+      "required": [
+        "platform"
+      ],
+      "title": "PlatformAudience",
+      "type": "object"
+    },
+    "TermStatus": {
+      "enum": [
+        "proposed",
+        "agreed",
+        "conflicting",
+        "unknown",
+        "rejected"
+      ],
+      "title": "TermStatus",
+      "type": "string"
+    },
+    "UsageRightsTerms": {
+      "additionalProperties": false,
+      "description": "Usage-rights terms. ``status`` distinguishes proposals from agreed terms.",
+      "properties": {
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "compensation_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compensation Cents"
+        },
+        "paid_media_allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paid Media Allowed"
+        },
+        "perpetual": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Perpetual"
+        },
+        "status": {
+          "$ref": "#/$defs/TermStatus",
+          "default": "unknown"
+        },
+        "term_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Term Description"
+        }
+      },
+      "title": "UsageRightsTerms",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A complete seed unit: one deal with its parties and event history.",
+  "properties": {
+    "brand": {
+      "$ref": "#/$defs/Brand"
+    },
+    "creator": {
+      "$ref": "#/$defs/Creator"
+    },
+    "deal": {
+      "$ref": "#/$defs/Deal"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "creator",
+    "brand",
+    "deal"
+  ],
+  "title": "DealBundle",
+  "type": "object"
+}

@@ -1,0 +1,370 @@
+{
+  "$defs": {
+    "DealStage": {
+      "enum": [
+        "inbound",
+        "qualifying",
+        "proposal",
+        "negotiation",
+        "contract",
+        "production",
+        "payment",
+        "on_hold",
+        "closed_won",
+        "closed_lost"
+      ],
+      "title": "DealStage",
+      "type": "string"
+    },
+    "DealStatus": {
+      "enum": [
+        "active",
+        "stalled",
+        "at_risk",
+        "won",
+        "lost",
+        "archived"
+      ],
+      "title": "DealStatus",
+      "type": "string"
+    },
+    "DealTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "deliverables": {
+          "items": {
+            "$ref": "#/$defs/Deliverable"
+          },
+          "title": "Deliverables",
+          "type": "array"
+        },
+        "exclusivity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExclusivityTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "payment_terms_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payment Terms Days"
+        },
+        "usage_rights": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UsageRightsTerms"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "DealTerms",
+      "type": "object"
+    },
+    "Deliverable": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due At"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Platform"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/DeliverableStatus",
+          "default": "proposed"
+        }
+      },
+      "required": [
+        "id",
+        "description"
+      ],
+      "title": "Deliverable",
+      "type": "object"
+    },
+    "DeliverableStatus": {
+      "enum": [
+        "proposed",
+        "agreed",
+        "delivered",
+        "approved",
+        "missed"
+      ],
+      "title": "DeliverableStatus",
+      "type": "string"
+    },
+    "ExclusivityTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "compensation_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compensation Cents"
+        },
+        "duration_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Days"
+        },
+        "status": {
+          "$ref": "#/$defs/TermStatus",
+          "default": "unknown"
+        }
+      },
+      "title": "ExclusivityTerms",
+      "type": "object"
+    },
+    "Platform": {
+      "enum": [
+        "instagram",
+        "tiktok",
+        "youtube",
+        "linkedin",
+        "x",
+        "other"
+      ],
+      "title": "Platform",
+      "type": "string"
+    },
+    "TermStatus": {
+      "enum": [
+        "proposed",
+        "agreed",
+        "conflicting",
+        "unknown",
+        "rejected"
+      ],
+      "title": "TermStatus",
+      "type": "string"
+    },
+    "UsageRightsTerms": {
+      "additionalProperties": false,
+      "description": "Usage-rights terms. ``status`` distinguishes proposals from agreed terms.",
+      "properties": {
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "compensation_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compensation Cents"
+        },
+        "paid_media_allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paid Media Allowed"
+        },
+        "perpetual": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Perpetual"
+        },
+        "status": {
+          "$ref": "#/$defs/TermStatus",
+          "default": "unknown"
+        },
+        "term_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Term Description"
+        }
+      },
+      "title": "UsageRightsTerms",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "brand_id": {
+      "minLength": 1,
+      "title": "Brand Id",
+      "type": "string"
+    },
+    "creator_id": {
+      "minLength": 1,
+      "title": "Creator Id",
+      "type": "string"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "opened_at": {
+      "format": "date-time",
+      "title": "Opened At",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/DealStage",
+      "default": "inbound"
+    },
+    "status": {
+      "$ref": "#/$defs/DealStatus",
+      "default": "active"
+    },
+    "terms": {
+      "$ref": "#/$defs/DealTerms"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "value_cents": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Cents"
+    }
+  },
+  "required": [
+    "id",
+    "creator_id",
+    "brand_id",
+    "opened_at",
+    "updated_at"
+  ],
+  "title": "Deal",
+  "type": "object"
+}

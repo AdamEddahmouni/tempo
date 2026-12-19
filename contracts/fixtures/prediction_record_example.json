@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_usage_001",
+  "system": "adaptive_engine",
+  "predicted_blockers": ["terms_usage_rights", "terms_exclusivity"],
+  "predicted_action": "propose_usage_terms",
+  "abstained": false,
+  "proposed_constraint_violations": 1,
+  "final_constraint_violations": 0,
+  "unsupported_claims": 0,
+  "total_claims": 6,
+  "latency_ms": 1850,
+  "cost_usd": 0.012,
+  "error": null,
+  "raw_output_ref": "data/eval/predictions/scn_usage_001.json"
+}

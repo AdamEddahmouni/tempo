@@ -1,0 +1,366 @@
+{
+  "$defs": {
+    "ActionType": {
+      "enum": [
+        "send_followup",
+        "request_clarification",
+        "propose_usage_terms",
+        "counter_offer",
+        "accept_terms",
+        "escalate_internal",
+        "schedule_call",
+        "prepare_redline",
+        "invoice_followup",
+        "wait_for_trigger",
+        "decline_politely"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "BlockerCode": {
+      "enum": [
+        "communication_silence",
+        "missing_information",
+        "terms_usage_rights",
+        "terms_exclusivity",
+        "terms_compensation",
+        "contract_legal",
+        "budget_mismatch",
+        "payment_issue",
+        "scheduling_deadline",
+        "internal_approval"
+      ],
+      "title": "BlockerCode",
+      "type": "string"
+    },
+    "Difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "EventKind": {
+      "enum": [
+        "email_inbound",
+        "email_outbound",
+        "call_note",
+        "contract_update",
+        "payment_update",
+        "internal_note",
+        "system"
+      ],
+      "title": "EventKind",
+      "type": "string"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    },
+    "ScenarioEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/PartyRole"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "kind": {
+          "$ref": "#/$defs/EventKind"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "occurred_at",
+        "kind",
+        "actor",
+        "text"
+      ],
+      "title": "ScenarioEvent",
+      "type": "object"
+    },
+    "ScenarioFact": {
+      "additionalProperties": false,
+      "description": "Ground-truth fact with its supporting and contradicting sources.\n\nKeeping conflicting sources explicit is what lets the benchmark reward\ncorrect conflict handling instead of assuming one universal precedence.",
+      "properties": {
+        "authority_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authority Note"
+        },
+        "conflicting_source_indexes": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Conflicting Source Indexes",
+          "type": "array"
+        },
+        "conflicting_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conflicting Value"
+        },
+        "predicate": {
+          "minLength": 1,
+          "title": "Predicate",
+          "type": "string"
+        },
+        "source_event_indexes": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Source Event Indexes",
+          "type": "array"
+        },
+        "subject": {
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "true_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "True Value"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "true_value"
+      ],
+      "title": "ScenarioFact",
+      "type": "object"
+    },
+    "ScenarioParties": {
+      "additionalProperties": false,
+      "properties": {
+        "brand_id": {
+          "minLength": 1,
+          "title": "Brand Id",
+          "type": "string"
+        },
+        "brand_name": {
+          "minLength": 1,
+          "title": "Brand Name",
+          "type": "string"
+        },
+        "creator_id": {
+          "minLength": 1,
+          "title": "Creator Id",
+          "type": "string"
+        },
+        "creator_name": {
+          "minLength": 1,
+          "title": "Creator Name",
+          "type": "string"
+        },
+        "manager_id": {
+          "minLength": 1,
+          "title": "Manager Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "creator_id",
+        "creator_name",
+        "brand_id",
+        "brand_name",
+        "manager_id"
+      ],
+      "title": "ScenarioParties",
+      "type": "object"
+    },
+    "Split": {
+      "enum": [
+        "dev",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A fully specified synthetic scenario.\n\n``template_family`` exists to prevent leakage between development and\nheld-out sets: a family may appear in only one split.",
+  "properties": {
+    "acceptable_actions": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "minItems": 1,
+      "title": "Acceptable Actions",
+      "type": "array"
+    },
+    "ambiguous": {
+      "default": false,
+      "title": "Ambiguous",
+      "type": "boolean"
+    },
+    "constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "difficulty": {
+      "$ref": "#/$defs/Difficulty"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/ScenarioEvent"
+      },
+      "minItems": 1,
+      "title": "Events",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/ScenarioFact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "forbidden_actions": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "title": "Forbidden Actions",
+      "type": "array"
+    },
+    "hidden_blockers": {
+      "items": {
+        "$ref": "#/$defs/BlockerCode"
+      },
+      "minItems": 1,
+      "title": "Hidden Blockers",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "parties": {
+      "$ref": "#/$defs/ScenarioParties"
+    },
+    "revision_event_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Event after which the expected recommendation may legitimately change",
+      "title": "Revision Event Index"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "split": {
+      "$ref": "#/$defs/Split"
+    },
+    "template_family": {
+      "minLength": 1,
+      "title": "Template Family",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "seed",
+    "split",
+    "template_family",
+    "difficulty",
+    "hidden_blockers",
+    "parties",
+    "events",
+    "acceptable_actions"
+  ],
+  "title": "ScenarioSpec",
+  "type": "object"
+}

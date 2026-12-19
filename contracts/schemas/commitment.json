@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "CommitmentStatus": {
+      "enum": [
+        "open",
+        "met",
+        "missed",
+        "waived"
+      ],
+      "title": "CommitmentStatus",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "supports": {
+          "default": true,
+          "title": "Supports",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "event_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "deal_id": {
+      "minLength": 1,
+      "title": "Deal Id",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "due_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Due At"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "party": {
+      "$ref": "#/$defs/PartyRole"
+    },
+    "status": {
+      "$ref": "#/$defs/CommitmentStatus",
+      "default": "open"
+    }
+  },
+  "required": [
+    "id",
+    "deal_id",
+    "party",
+    "description"
+  ],
+  "title": "Commitment",
+  "type": "object"
+}

@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "BlockerCode": {
+      "enum": [
+        "communication_silence",
+        "missing_information",
+        "terms_usage_rights",
+        "terms_exclusivity",
+        "terms_compensation",
+        "contract_legal",
+        "budget_mismatch",
+        "payment_issue",
+        "scheduling_deadline",
+        "internal_approval"
+      ],
+      "title": "BlockerCode",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "supports": {
+          "default": true,
+          "title": "Supports",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "event_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/BlockerCode"
+    },
+    "confidence": {
+      "description": "Heuristic confidence, not a calibrated probability",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "rule_signals": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rule Signals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "code",
+    "confidence",
+    "rationale"
+  ],
+  "title": "BlockerHypothesis",
+  "type": "object"
+}

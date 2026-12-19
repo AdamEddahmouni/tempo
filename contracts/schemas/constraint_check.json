@@ -1,0 +1,46 @@
+{
+  "$defs": {
+    "ConstraintSeverity": {
+      "enum": [
+        "block",
+        "warn",
+        "info"
+      ],
+      "title": "ConstraintSeverity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "minLength": 1,
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "policy_id": {
+      "minLength": 1,
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/ConstraintSeverity"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "policy_id",
+    "severity",
+    "passed",
+    "reason"
+  ],
+  "title": "ConstraintCheck",
+  "type": "object"
+}

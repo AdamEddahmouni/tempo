@@ -1,0 +1,700 @@
+{
+  "$defs": {
+    "ActionCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "effort": {
+          "$ref": "#/$defs/EffortLevel",
+          "default": "low"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected_effect": {
+          "title": "Expected Effect",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "source": {
+          "$ref": "#/$defs/CandidateSource",
+          "default": "library"
+        },
+        "target_party": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartyRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "$ref": "#/$defs/ActionType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "description",
+        "expected_effect"
+      ],
+      "title": "ActionCandidate",
+      "type": "object"
+    },
+    "ActionScore": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/ScoreComponent"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "heuristic_confidence": {
+          "description": "Heuristic confidence, not a calibrated probability",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Heuristic Confidence",
+          "type": "number"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "number"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "total",
+        "heuristic_confidence"
+      ],
+      "title": "ActionScore",
+      "type": "object"
+    },
+    "ActionType": {
+      "enum": [
+        "send_followup",
+        "request_clarification",
+        "propose_usage_terms",
+        "counter_offer",
+        "accept_terms",
+        "escalate_internal",
+        "schedule_call",
+        "prepare_redline",
+        "invoice_followup",
+        "wait_for_trigger",
+        "decline_politely"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "BlockerCode": {
+      "enum": [
+        "communication_silence",
+        "missing_information",
+        "terms_usage_rights",
+        "terms_exclusivity",
+        "terms_compensation",
+        "contract_legal",
+        "budget_mismatch",
+        "payment_issue",
+        "scheduling_deadline",
+        "internal_approval"
+      ],
+      "title": "BlockerCode",
+      "type": "string"
+    },
+    "BlockerHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/BlockerCode"
+        },
+        "confidence": {
+          "description": "Heuristic confidence, not a calibrated probability",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "rule_signals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Signals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "confidence",
+        "rationale"
+      ],
+      "title": "BlockerHypothesis",
+      "type": "object"
+    },
+    "CandidateSource": {
+      "enum": [
+        "library",
+        "llm",
+        "hybrid"
+      ],
+      "title": "CandidateSource",
+      "type": "string"
+    },
+    "ChangeTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "effect": {
+          "title": "Effect",
+          "type": "string"
+        },
+        "if_observed": {
+          "title": "If Observed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "if_observed",
+        "effect"
+      ],
+      "title": "ChangeTrigger",
+      "type": "object"
+    },
+    "ConstraintCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "policy_id": {
+          "minLength": 1,
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/ConstraintSeverity"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "policy_id",
+        "severity",
+        "passed",
+        "reason"
+      ],
+      "title": "ConstraintCheck",
+      "type": "object"
+    },
+    "ConstraintSeverity": {
+      "enum": [
+        "block",
+        "warn",
+        "info"
+      ],
+      "title": "ConstraintSeverity",
+      "type": "string"
+    },
+    "DecisionExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_highlights": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence Highlights",
+          "type": "array"
+        },
+        "rejected_actions": {
+          "items": {
+            "$ref": "#/$defs/RejectedAction"
+          },
+          "title": "Rejected Actions",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "what_would_change": {
+          "items": {
+            "$ref": "#/$defs/ChangeTrigger"
+          },
+          "title": "What Would Change",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "DecisionExplanation",
+      "type": "object"
+    },
+    "DecisionStatus": {
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "edited",
+        "superseded"
+      ],
+      "title": "DecisionStatus",
+      "type": "string"
+    },
+    "DiagnosisResult": {
+      "additionalProperties": false,
+      "properties": {
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/BlockerHypothesis"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "primary_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockerCode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/DiagnosisStatus"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "deal_id",
+        "status"
+      ],
+      "title": "DiagnosisResult",
+      "type": "object"
+    },
+    "DiagnosisStatus": {
+      "enum": [
+        "diagnosed",
+        "insufficient_evidence"
+      ],
+      "title": "DiagnosisStatus",
+      "type": "string"
+    },
+    "EffortLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "EffortLevel",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "supports": {
+          "default": true,
+          "title": "Supports",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "event_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "ObjectiveWeights": {
+      "additionalProperties": false,
+      "description": "Weights of the adaptive multi-objective ranking. Must sum to 1.",
+      "properties": {
+        "evidence_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Evidence Confidence",
+          "type": "number"
+        },
+        "expected_progress": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Expected Progress",
+          "type": "number"
+        },
+        "preference_fit": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Preference Fit",
+          "type": "number"
+        },
+        "relationship_risk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Relationship Risk",
+          "type": "number"
+        },
+        "revenue_impact": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Revenue Impact",
+          "type": "number"
+        },
+        "time_to_effect": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Time To Effect",
+          "type": "number"
+        }
+      },
+      "required": [
+        "expected_progress",
+        "revenue_impact",
+        "relationship_risk",
+        "time_to_effect",
+        "evidence_confidence",
+        "preference_fit"
+      ],
+      "title": "ObjectiveWeights",
+      "type": "object"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    },
+    "RankingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "pareto_candidate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Pareto Candidate Ids",
+          "type": "array"
+        },
+        "ranked": {
+          "items": {
+            "$ref": "#/$defs/ActionScore"
+          },
+          "title": "Ranked",
+          "type": "array"
+        },
+        "recommended_candidate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Candidate Id"
+        },
+        "weights": {
+          "$ref": "#/$defs/ObjectiveWeights"
+        },
+        "weights_version": {
+          "minLength": 1,
+          "title": "Weights Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "weights",
+        "weights_version"
+      ],
+      "title": "RankingResult",
+      "type": "object"
+    },
+    "RejectedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "reason"
+      ],
+      "title": "RejectedAction",
+      "type": "object"
+    },
+    "ScoreComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "contribution": {
+          "minimum": 0,
+          "title": "Contribution",
+          "type": "number"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "normalized": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Normalized",
+          "type": "number"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "number"
+        },
+        "weight": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "raw",
+        "normalized",
+        "weight",
+        "contribution"
+      ],
+      "title": "ScoreComponent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Auditable output of one full decision cycle.",
+  "properties": {
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/ActionCandidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/ConstraintCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "confidence": {
+      "description": "Heuristic confidence",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "deal_id": {
+      "minLength": 1,
+      "title": "Deal Id",
+      "type": "string"
+    },
+    "diagnosis": {
+      "$ref": "#/$defs/DiagnosisResult"
+    },
+    "explanation": {
+      "$ref": "#/$defs/DecisionExplanation"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "policy_version": {
+      "default": "policies_v1",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "ranking": {
+      "$ref": "#/$defs/RankingResult"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "state_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State Hash"
+    },
+    "status": {
+      "$ref": "#/$defs/DecisionStatus",
+      "default": "proposed"
+    },
+    "weights_version": {
+      "default": "weights_v1",
+      "title": "Weights Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "deal_id",
+    "created_at",
+    "diagnosis",
+    "candidates",
+    "ranking",
+    "explanation",
+    "confidence"
+  ],
+  "title": "Decision",
+  "type": "object"
+}

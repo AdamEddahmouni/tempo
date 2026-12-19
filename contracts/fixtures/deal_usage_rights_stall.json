@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_maya",
+    "name": "Maya Chen",
+    "niche": "fitness",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@mayamoves",
+        "followers": 182000
+      }
+    ],
+    "rate_floor_cents": 400000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_solara",
+    "name": "Solara Athletics",
+    "category": "activewear",
+    "contacts": [
+      {
+        "name": "Jordan Reyes",
+        "email": "jordan@solara.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_001",
+    "creator_id": "creator_maya",
+    "brand_id": "brand_solara",
+    "title": "Solara Athletics x Maya Chen - two reels",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 400000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_1",
+          "description": "2 Instagram reels",
+          "platform": "instagram",
+          "due_at": "2027-01-10T17:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "perpetual",
+        "channels": ["instagram", "paid_media"],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": {
+        "category": "activewear",
+        "duration_days": 90,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "payment_terms_days": 30
+    },
+    "opened_at": "2026-12-10T09:00:00-05:00",
+    "updated_at": "2026-12-18T15:30:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_001",
+      "deal_id": "deal_001",
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jordan@solara.example",
+      "actor": "brand",
+      "raw_text": "Hi Maya! We loved your last reel. We have a $4,000 budget for two reels, and we would need perpetual usage rights across Instagram and paid media. Can you start by Jan 5?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_002",
+      "deal_id": "deal_001",
+      "occurred_at": "2026-12-12T11:15:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:manager@ovo.example",
+      "actor": "manager",
+      "raw_text": "Thanks Jordan. Maya is excited. Two notes: perpetual paid-media usage needs to be a paid line item, and her rate for this scope is $4,500 all-in. Happy to send a revised scope.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_003",
+      "deal_id": "deal_001",
+      "occurred_at": "2026-12-15T14:05:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jordan@solara.example",
+      "actor": "brand",
+      "raw_text": "We can stretch to $4,200 but the usage has to stay perpetual - legal won't budge. Also we need 90 days of activewear exclusivity. Let me know if that works.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_004",
+      "deal_id": "deal_001",
+      "occurred_at": "2026-12-17T10:20:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I am not comfortable with perpetual usage for no extra money, and 90 days exclusivity blocks the Gymshark renewal. Please push back or walk.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_005",
+      "deal_id": "deal_001",
+      "occurred_at": "2026-12-18T15:30:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "No reply from brand for 3 days 1 hour. Deal marked stalled by inactivity rule.",
+      "metadata": {
+        "rule": "no_reply_72h"
+      }
+    }
+  ]
+}

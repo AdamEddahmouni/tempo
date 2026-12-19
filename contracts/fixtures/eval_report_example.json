@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "eval_fixture_example",
+  "created_at": "2026-12-19T12:00:00-05:00",
+  "dataset_hash": "fixture-placeholder-not-a-real-run",
+  "splits": {
+    "dev": 40,
+    "test": 20
+  },
+  "systems": ["rules_only", "llm_single_prompt", "adaptive_engine"],
+  "metrics": [
+    {
+      "metric": "diagnosis_top1",
+      "system": "rules_only",
+      "value": 0.45,
+      "sample_size": 20,
+      "notes": "ILLUSTRATIVE FIXTURE ONLY - not a benchmark result"
+    },
+    {
+      "metric": "diagnosis_top1",
+      "system": "llm_single_prompt",
+      "value": 0.6,
+      "sample_size": 20,
+      "notes": "ILLUSTRATIVE FIXTURE ONLY - not a benchmark result"
+    },
+    {
+      "metric": "diagnosis_top1",
+      "system": "adaptive_engine",
+      "value": 0.75,
+      "sample_size": 20,
+      "notes": "ILLUSTRATIVE FIXTURE ONLY - not a benchmark result"
+    }
+  ],
+  "per_blocker": {
+    "terms_usage_rights": {
+      "rules_only": 0.4,
+      "llm_single_prompt": 0.6,
+      "adaptive_engine": 0.8
+    }
+  },
+  "limitations": [
+    "Fixture data only - not a benchmark result",
+    "Synthetic scenarios",
+    "Small held-out set",
+    "Single machine"
+  ],
+  "is_internal": true
+}

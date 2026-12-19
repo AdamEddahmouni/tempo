@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+backend/*.db
+*.sqlite3
+.freebuff/
+.worktrees/
+
+# Generated evaluation data (regenerate from seeds)
+data/eval/generated/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

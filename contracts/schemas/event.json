@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "EventKind": {
+      "enum": [
+        "email_inbound",
+        "email_outbound",
+        "call_note",
+        "contract_update",
+        "payment_update",
+        "internal_note",
+        "system"
+      ],
+      "title": "EventKind",
+      "type": "string"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PartyRole"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "deal_id": {
+      "minLength": 1,
+      "title": "Deal Id",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/EventKind"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "items": {},
+            "type": "array"
+          },
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Metadata",
+      "type": "object"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "raw_text": {
+      "minLength": 1,
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "source": {
+      "description": "e.g. email:jordan@brand.example, note:creator",
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "deal_id",
+    "occurred_at",
+    "kind",
+    "source",
+    "raw_text"
+  ],
+  "title": "Event",
+  "type": "object"
+}

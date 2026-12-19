@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "ConstraintSeverity": {
+      "enum": [
+        "block",
+        "warn",
+        "info"
+      ],
+      "title": "ConstraintSeverity",
+      "type": "string"
+    },
+    "PreferenceScope": {
+      "enum": [
+        "manager",
+        "creator",
+        "brand",
+        "deal",
+        "agency"
+      ],
+      "title": "PreferenceScope",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "params": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "items": {},
+            "type": "array"
+          },
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Params",
+      "type": "object"
+    },
+    "rule_key": {
+      "minLength": 1,
+      "title": "Rule Key",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/PreferenceScope"
+    },
+    "scope_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope Id"
+    },
+    "severity": {
+      "$ref": "#/$defs/ConstraintSeverity",
+      "default": "block"
+    }
+  },
+  "required": [
+    "id",
+    "scope",
+    "rule_key"
+  ],
+  "title": "Policy",
+  "type": "object"
+}

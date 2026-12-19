@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "ActionScore": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/ScoreComponent"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "heuristic_confidence": {
+          "description": "Heuristic confidence, not a calibrated probability",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Heuristic Confidence",
+          "type": "number"
+        },
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "number"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "total",
+        "heuristic_confidence"
+      ],
+      "title": "ActionScore",
+      "type": "object"
+    },
+    "ObjectiveWeights": {
+      "additionalProperties": false,
+      "description": "Weights of the adaptive multi-objective ranking. Must sum to 1.",
+      "properties": {
+        "evidence_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Evidence Confidence",
+          "type": "number"
+        },
+        "expected_progress": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Expected Progress",
+          "type": "number"
+        },
+        "preference_fit": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Preference Fit",
+          "type": "number"
+        },
+        "relationship_risk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Relationship Risk",
+          "type": "number"
+        },
+        "revenue_impact": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Revenue Impact",
+          "type": "number"
+        },
+        "time_to_effect": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Time To Effect",
+          "type": "number"
+        }
+      },
+      "required": [
+        "expected_progress",
+        "revenue_impact",
+        "relationship_risk",
+        "time_to_effect",
+        "evidence_confidence",
+        "preference_fit"
+      ],
+      "title": "ObjectiveWeights",
+      "type": "object"
+    },
+    "ScoreComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "contribution": {
+          "minimum": 0,
+          "title": "Contribution",
+          "type": "number"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "normalized": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Normalized",
+          "type": "number"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "number"
+        },
+        "weight": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "raw",
+        "normalized",
+        "weight",
+        "contribution"
+      ],
+      "title": "ScoreComponent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "pareto_candidate_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pareto Candidate Ids",
+      "type": "array"
+    },
+    "ranked": {
+      "items": {
+        "$ref": "#/$defs/ActionScore"
+      },
+      "title": "Ranked",
+      "type": "array"
+    },
+    "recommended_candidate_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recommended Candidate Id"
+    },
+    "weights": {
+      "$ref": "#/$defs/ObjectiveWeights"
+    },
+    "weights_version": {
+      "minLength": 1,
+      "title": "Weights Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "weights",
+    "weights_version"
+  ],
+  "title": "RankingResult",
+  "type": "object"
+}

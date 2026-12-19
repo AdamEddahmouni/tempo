@@ -1,0 +1,858 @@
+{
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "description": "One structured assertion extracted from the deal's evidence.\n\nAuthority is deliberately fact-specific (see ``authority``): a signed\ncontract governs obligations, a creator governs their own preferences, a\nbrand governs its budget proposal, and so on. There is no universal\nsource-precedence order.",
+      "properties": {
+        "authority": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why this source governs this fact, e.g. 'signed agreement' or 'creator preference'",
+          "title": "Authority"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "predicate": {
+          "description": "e.g. perpetual, cents, duration_days",
+          "minLength": 1,
+          "title": "Predicate",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ClaimStatus"
+        },
+        "subject": {
+          "description": "e.g. usage_rights, budget, exclusivity",
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "id",
+        "deal_id",
+        "subject",
+        "predicate",
+        "value",
+        "status",
+        "confidence"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "field": {
+          "description": "subject.predicate",
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "claim_ids",
+        "summary"
+      ],
+      "title": "ClaimConflict",
+      "type": "object"
+    },
+    "ClaimStatus": {
+      "enum": [
+        "verified",
+        "inferred",
+        "conflicting",
+        "unknown"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    },
+    "Commitment": {
+      "additionalProperties": false,
+      "properties": {
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due At"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "party": {
+          "$ref": "#/$defs/PartyRole"
+        },
+        "status": {
+          "$ref": "#/$defs/CommitmentStatus",
+          "default": "open"
+        }
+      },
+      "required": [
+        "id",
+        "deal_id",
+        "party",
+        "description"
+      ],
+      "title": "Commitment",
+      "type": "object"
+    },
+    "CommitmentStatus": {
+      "enum": [
+        "open",
+        "met",
+        "missed",
+        "waived"
+      ],
+      "title": "CommitmentStatus",
+      "type": "string"
+    },
+    "DealStage": {
+      "enum": [
+        "inbound",
+        "qualifying",
+        "proposal",
+        "negotiation",
+        "contract",
+        "production",
+        "payment",
+        "on_hold",
+        "closed_won",
+        "closed_lost"
+      ],
+      "title": "DealStage",
+      "type": "string"
+    },
+    "DealState": {
+      "additionalProperties": false,
+      "description": "Reconstructed, evidence-linked state of one deal at a point in time.",
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "commitments": {
+          "items": {
+            "$ref": "#/$defs/Commitment"
+          },
+          "title": "Commitments",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/ClaimConflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "reconstructed_at": {
+          "format": "date-time",
+          "title": "Reconstructed At",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "stage": {
+          "$ref": "#/$defs/DealStage"
+        },
+        "state_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Hash"
+        },
+        "status": {
+          "$ref": "#/$defs/DealStatus"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "value_cents": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Cents"
+        },
+        "waiting_on": {
+          "items": {
+            "$ref": "#/$defs/WaitingOn"
+          },
+          "title": "Waiting On",
+          "type": "array"
+        }
+      },
+      "required": [
+        "deal_id",
+        "reconstructed_at",
+        "stage",
+        "status",
+        "confidence"
+      ],
+      "title": "DealState",
+      "type": "object"
+    },
+    "DealStatus": {
+      "enum": [
+        "active",
+        "stalled",
+        "at_risk",
+        "won",
+        "lost",
+        "archived"
+      ],
+      "title": "DealStatus",
+      "type": "string"
+    },
+    "DecisionDiff": {
+      "additionalProperties": false,
+      "description": "What changed between two decision cycles for the same deal.",
+      "properties": {
+        "blocker_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocker Changes",
+          "type": "array"
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "fact_changes": {
+          "items": {
+            "$ref": "#/$defs/FactChange"
+          },
+          "title": "Fact Changes",
+          "type": "array"
+        },
+        "new_decision_id": {
+          "minLength": 1,
+          "title": "New Decision Id",
+          "type": "string"
+        },
+        "previous_decision_id": {
+          "minLength": 1,
+          "title": "Previous Decision Id",
+          "type": "string"
+        },
+        "ranking_changes": {
+          "items": {
+            "$ref": "#/$defs/RankingChange"
+          },
+          "title": "Ranking Changes",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deal_id",
+        "previous_decision_id",
+        "new_decision_id",
+        "summary"
+      ],
+      "title": "DecisionDiff",
+      "type": "object"
+    },
+    "Dependency": {
+      "additionalProperties": false,
+      "properties": {
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due At"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/DependencyKind"
+        },
+        "owner": {
+          "$ref": "#/$defs/PartyRole"
+        },
+        "status": {
+          "$ref": "#/$defs/DependencyStatus",
+          "default": "open"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "deal_id",
+        "kind",
+        "owner",
+        "summary"
+      ],
+      "title": "Dependency",
+      "type": "object"
+    },
+    "DependencyKind": {
+      "enum": [
+        "usage_rights",
+        "contract_review",
+        "legal_review",
+        "creative_approval",
+        "budget_approval",
+        "payment",
+        "scheduling",
+        "content_delivery",
+        "other"
+      ],
+      "title": "DependencyKind",
+      "type": "string"
+    },
+    "DependencyStatus": {
+      "enum": [
+        "open",
+        "in_progress",
+        "resolved",
+        "blocked"
+      ],
+      "title": "DependencyStatus",
+      "type": "string"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartyRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EventKind"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metadata",
+          "type": "object"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "raw_text": {
+          "minLength": 1,
+          "title": "Raw Text",
+          "type": "string"
+        },
+        "source": {
+          "description": "e.g. email:jordan@brand.example, note:creator",
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "deal_id",
+        "occurred_at",
+        "kind",
+        "source",
+        "raw_text"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "EventKind": {
+      "enum": [
+        "email_inbound",
+        "email_outbound",
+        "call_note",
+        "contract_update",
+        "payment_update",
+        "internal_note",
+        "system"
+      ],
+      "title": "EventKind",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "supports": {
+          "default": true,
+          "title": "Supports",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "event_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "FactChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        },
+        "change_type": {
+          "$ref": "#/$defs/FactChangeType"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "change_type"
+      ],
+      "title": "FactChange",
+      "type": "object"
+    },
+    "FactChangeType": {
+      "enum": [
+        "added",
+        "removed",
+        "value_changed",
+        "status_changed"
+      ],
+      "title": "FactChangeType",
+      "type": "string"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    },
+    "RankingChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after_rank": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Rank"
+        },
+        "after_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Score"
+        },
+        "before_rank": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before Rank"
+        },
+        "before_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before Score"
+        },
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id"
+      ],
+      "title": "RankingChange",
+      "type": "object"
+    },
+    "WaitingOn": {
+      "additionalProperties": false,
+      "properties": {
+        "party": {
+          "$ref": "#/$defs/PartyRole"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Since"
+        }
+      },
+      "required": [
+        "party",
+        "reason"
+      ],
+      "title": "WaitingOn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "diff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DecisionDiff"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "event": {
+      "$ref": "#/$defs/Event"
+    },
+    "state": {
+      "$ref": "#/$defs/DealState"
+    }
+  },
+  "required": [
+    "event",
+    "state"
+  ],
+  "title": "CreateEventResponse",
+  "type": "object"
+}

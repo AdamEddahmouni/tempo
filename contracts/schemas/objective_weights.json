@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "description": "Weights of the adaptive multi-objective ranking. Must sum to 1.",
+  "properties": {
+    "evidence_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Evidence Confidence",
+      "type": "number"
+    },
+    "expected_progress": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Expected Progress",
+      "type": "number"
+    },
+    "preference_fit": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Preference Fit",
+      "type": "number"
+    },
+    "relationship_risk": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Relationship Risk",
+      "type": "number"
+    },
+    "revenue_impact": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Revenue Impact",
+      "type": "number"
+    },
+    "time_to_effect": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Time To Effect",
+      "type": "number"
+    }
+  },
+  "required": [
+    "expected_progress",
+    "revenue_impact",
+    "relationship_risk",
+    "time_to_effect",
+    "evidence_confidence",
+    "preference_fit"
+  ],
+  "title": "ObjectiveWeights",
+  "type": "object"
+}

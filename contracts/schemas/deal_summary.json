@@ -1,0 +1,97 @@
+{
+  "$defs": {
+    "DealStage": {
+      "enum": [
+        "inbound",
+        "qualifying",
+        "proposal",
+        "negotiation",
+        "contract",
+        "production",
+        "payment",
+        "on_hold",
+        "closed_won",
+        "closed_lost"
+      ],
+      "title": "DealStage",
+      "type": "string"
+    },
+    "DealStatus": {
+      "enum": [
+        "active",
+        "stalled",
+        "at_risk",
+        "won",
+        "lost",
+        "archived"
+      ],
+      "title": "DealStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attention_reason": {
+      "title": "Attention Reason",
+      "type": "string"
+    },
+    "brand_name": {
+      "title": "Brand Name",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "Heuristic confidence",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "creator_name": {
+      "title": "Creator Name",
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/DealStage"
+    },
+    "status": {
+      "$ref": "#/$defs/DealStatus"
+    },
+    "urgency": {
+      "description": "Heuristic priority, not a calibrated probability",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Urgency",
+      "type": "number"
+    },
+    "value_cents": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value Cents"
+    }
+  },
+  "required": [
+    "id",
+    "creator_name",
+    "brand_name",
+    "stage",
+    "status",
+    "attention_reason",
+    "urgency",
+    "confidence"
+  ],
+  "title": "DealSummary",
+  "type": "object"
+}

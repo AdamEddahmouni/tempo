@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-18T20:10:00-05:00",
+  "project": "Adaptive Deal Intelligence",
+  "competition": "OVO Hack 48 - Track 3",
+  "coordination_note": "W0 is complete. W1-W10 are independently assignable. Dependencies below are task-level; a workstream does not need another workstream fully finished to start.",
+  "branch_pattern": "wp/<workstream>-<slug>",
+  "worktree_root": ".worktrees/",
+  "contract_change_process": "Open a contract change against W0-owned paths, bump schema_version on breaking changes, run backend tests, and notify dependent workstreams before merging.",
+  "workstreams": [
+    {
+      "id": "W0",
+      "name": "Shared architecture, project foundation, and contracts",
+      "status": "complete",
+      "depends_on": [],
+      "owns": [
+        "contracts/**",
+        "backend/app/domain/**",
+        "backend/app/interfaces/**",
+        "backend/app/providers/mock.py",
+        "backend/app/config.py",
+        "backend/app/store/schema.sql",
+        "backend/scripts/export_schemas.py",
+        "backend/tests/test_contracts.py",
+        "backend/tests/test_mock_provider.py",
+        "backend/tests/test_store_schema.py",
+        "docs/W0_FOUNDATION.md",
+        "docs/workstreams.json"
+      ],
+      "entry_tasks": [
+        {
+          "id": "W0-T1",
+          "deliverable": "Domain, decision, evaluation and API contracts",
+          "depends_on": []
+        },
+        {
+          "id": "W0-T2",
+          "deliverable": "Engine and LLM provider interfaces",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W0-T3",
+          "deliverable": "SQLite schema and versioned fixtures",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W0-T4",
+          "deliverable": "Ownership map, dependency graph and verification",
+          "depends_on": ["W0-T1", "W0-T2", "W0-T3"]
+        }
+      ],
+      "acceptance": ["20 contract tests pass", "40 JSON Schemas exported", "SQLite schema applies with foreign keys"],
+      "estimated_effort_hours": 1,
+      "required_capabilities": ["architecture", "schema design"],
+      "handoff": "All other workstreams may start against contracts and fixtures."
+    },
+    {
+      "id": "W1",
+      "name": "Core intelligence engine and state reconstruction",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "backend/app/context/**",
+        "backend/app/diagnosis/**",
+        "backend/app/pipeline.py",
+        "backend/tests/engine/**"
+      ],
+      "preserves": ["DealIntelligenceEngine protocol", "DealState and DiagnosisResult contracts"],
+      "entry_tasks": [
+        {
+          "id": "W1-T1",
+          "deliverable": "Event ingestion and claim extraction with evidence validation",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W1-T2",
+          "deliverable": "State reconstruction with fact-specific authority and preserved conflicts",
+          "depends_on": ["W1-T1"]
+        },
+        {
+          "id": "W1-T3",
+          "deliverable": "Blocker taxonomy rules plus LLM hypotheses with abstention",
+          "depends_on": ["W1-T2"]
+        },
+        {
+          "id": "W1-T4",
+          "deliverable": "Decision pipeline orchestration against the engine protocol",
+          "depends_on": ["W1-T3", "W2-T2"]
+        }
+      ],
+      "acceptance": [
+        "Reconstructs the usage-rights fixture with conflicts preserved",
+        "Diagnosis abstains when evidence is insufficient",
+        "Every material claim links to real evidence"
+      ],
+      "estimated_effort_hours": 10,
+      "required_capabilities": ["strong reasoning", "Python", "evidence discipline"],
+      "handoff": "Expose the pipeline via the engine protocol; W5 wires it to the API."
+    },
+    {
+      "id": "W2",
+      "name": "Constraint validation, adaptive ranking and feedback",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "backend/app/actions/**",
+        "backend/tests/actions/**"
+      ],
+      "preserves": ["ConstraintCheck, RankingResult, PreferenceSnapshot contracts", "hard constraints are never overridden by learned weights"],
+      "entry_tasks": [
+        {
+          "id": "W2-T1",
+          "deliverable": "Deterministic policy engine with explainable pass/warn/block results",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W2-T2",
+          "deliverable": "Multi-objective ranking with Pareto view and hard-block exclusion",
+          "depends_on": ["W2-T1"]
+        },
+        {
+          "id": "W2-T3",
+          "deliverable": "Bounded, scoped, explained preference update from feedback",
+          "depends_on": ["W2-T2"]
+        },
+        {
+          "id": "W2-T4",
+          "deliverable": "Re-evaluation diff after a new event",
+          "depends_on": ["W2-T3", "W1-T4"]
+        }
+      ],
+      "acceptance": [
+        "Blocked candidates never rank as recommended",
+        "Weights always sum to 1 and updates are bounded",
+        "A feedback can visibly change the recommendation",
+        "Fact updates and preference updates are reported separately"
+      ],
+      "estimated_effort_hours": 8,
+      "required_capabilities": ["optimization", "careful numeric reasoning", "Python"],
+      "handoff": "Expose rank/feedback/reevaluate through the engine protocol."
+    },
+    {
+      "id": "W3",
+      "name": "Synthetic data generation and ground-truth specification",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "backend/app/eval/generate.py",
+        "backend/app/eval/scenarios/**",
+        "data/eval/seeds/**"
+      ],
+      "preserves": ["ScenarioSpec and DatasetManifest contracts"],
+      "entry_tasks": [
+        {
+          "id": "W3-T1",
+          "deliverable": "Seeded generator from hidden spec to rendered events",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W3-T2",
+          "deliverable": "Blocker, conflict, red-herring and ambiguity templates",
+          "depends_on": ["W3-T1"]
+        },
+        {
+          "id": "W3-T3",
+          "deliverable": "Frozen dev/test dataset with manifest and template-family separation",
+          "depends_on": ["W3-T2", "W4-T1"]
+        }
+      ],
+      "acceptance": [
+        "Ground truth exists by construction, not hand-labeling",
+        "No template family spans dev and test",
+        "Dataset hash and split counts are recorded"
+      ],
+      "estimated_effort_hours": 6,
+      "required_capabilities": ["data generation", "domain modeling", "adversarial thinking"],
+      "handoff": "Publish the frozen manifest; W4 consumes it read-only."
+    },
+    {
+      "id": "W4",
+      "name": "Independent evaluation, baselines and benchmarks",
+      "status": "ready",
+      "depends_on": ["W0", "W3"],
+      "owns": [
+        "backend/app/eval/runners.py",
+        "backend/app/eval/metrics.py",
+        "backend/app/eval/report.py",
+        "backend/tests/eval/**",
+        "docs/EVALUATION.md"
+      ],
+      "preserves": ["PredictionRecord, MetricResult, EvalReport contracts"],
+      "entry_tasks": [
+        {
+          "id": "W4-T1",
+          "deliverable": "Split custody, leakage policy and frozen held-out set",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W4-T2",
+          "deliverable": "Baseline runners: rules-only and single-prompt LLM",
+          "depends_on": ["W4-T1", "W3-T3"]
+        },
+        {
+          "id": "W4-T3",
+          "deliverable": "Metrics and report: diagnosis, decision, evidence, constraints, adaptation, latency, cost",
+          "depends_on": ["W4-T2", "W2-T4"]
+        }
+      ],
+      "acceptance": [
+        "Held-out cases are frozen before optimization",
+        "Proposed-candidate and final-action violations are measured separately",
+        "Factual and preference adaptation are measured separately",
+        "Report states sample sizes and limitations and is marked internal"
+      ],
+      "estimated_effort_hours": 8,
+      "required_capabilities": ["statistics", "evaluation rigor", "skepticism"],
+      "handoff": "Publish the internal report; W6 renders it in the Intelligence lab."
+    },
+    {
+      "id": "W5",
+      "name": "Backend API, persistence and integration",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "backend/app/main.py",
+        "backend/app/api/routes/**",
+        "backend/app/store/repository.py",
+        "backend/app/store/migrations/**",
+        "backend/scripts/seed_db.py",
+        "backend/tests/api/**"
+      ],
+      "preserves": ["API contracts", "canonical SQLite schema"],
+      "entry_tasks": [
+        {
+          "id": "W5-T1",
+          "deliverable": "SQLite repositories and seed loader",
+          "depends_on": ["W0-T3"]
+        },
+        {
+          "id": "W5-T2",
+          "deliverable": "FastAPI routes implementing the API contracts",
+          "depends_on": ["W5-T1"]
+        },
+        {
+          "id": "W5-T3",
+          "deliverable": "Engine wiring with mock fallback and error envelope",
+          "depends_on": ["W5-T2", "W1-T4"]
+        },
+        {
+          "id": "W5-T4",
+          "deliverable": "Arena input adapter and answers.json CLI",
+          "depends_on": ["W5-T3"]
+        }
+      ],
+      "acceptance": [
+        "OpenAPI matches the contracts",
+        "The app runs locally with seed data",
+        "A model outage degrades to a deterministic path"
+      ],
+      "estimated_effort_hours": 6,
+      "required_capabilities": ["backend engineering", "FastAPI", "SQLite"],
+      "handoff": "Publish run commands; W6 and W9 consume them."
+    },
+    {
+      "id": "W6",
+      "name": "Frontend design and implementation",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": ["frontend/**"],
+      "preserves": ["API contracts", "branding centralized in a brand module"],
+      "entry_tasks": [
+        {
+          "id": "W6-T1",
+          "deliverable": "Vite/React/TS/Tailwind shell, routing and typed API client",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W6-T2",
+          "deliverable": "Operations queue and Deal workspace",
+          "depends_on": ["W6-T1"]
+        },
+        {
+          "id": "W6-T3",
+          "deliverable": "Decision workspace with evidence, comparison and approval",
+          "depends_on": ["W6-T1"]
+        },
+        {
+          "id": "W6-T4",
+          "deliverable": "Intelligence lab with benchmark and adaptation views",
+          "depends_on": ["W6-T1", "W4-T3"]
+        }
+      ],
+      "acceptance": [
+        "All four workflows work on fixtures before the API is ready",
+        "Distinctive design, no generic dashboard grid",
+        "Every claim shown as verified, inferred, conflicting or unknown"
+      ],
+      "estimated_effort_hours": 10,
+      "required_capabilities": ["frontend design taste", "React", "TypeScript", "Tailwind"],
+      "handoff": "Swap fixtures for live API responses without changing page structure."
+    },
+    {
+      "id": "W7",
+      "name": "Adaption SDK, MCP, inference and training experiments",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "backend/app/providers/adaption.py",
+        "backend/tests/providers/**",
+        "docs/ADAPTION.md",
+        "data/adaption/**"
+      ],
+      "preserves": ["LLMClient interface"],
+      "entry_tasks": [
+        {
+          "id": "W7-T1",
+          "deliverable": "Adaption provider adapter with graceful unavailability",
+          "depends_on": ["W0-T2"]
+        },
+        {
+          "id": "W7-T2",
+          "deliverable": "MCP connection for platform tools (user-authorized)",
+          "depends_on": ["W0-T2"]
+        },
+        {
+          "id": "W7-T3",
+          "deliverable": "Dataset/eval experiments with cost estimates",
+          "depends_on": ["W7-T1", "W3-T3", "W4-T3"]
+        },
+        {
+          "id": "W7-T4",
+          "deliverable": "Optional specialized training, only after baseline evidence",
+          "depends_on": ["W7-T3"]
+        }
+      ],
+      "acceptance": [
+        "No credits are spent without an estimate and authorization",
+        "Core system still works when Adaption is unavailable",
+        "Any trained model is judged on the frozen held-out set"
+      ],
+      "estimated_effort_hours": 6,
+      "required_capabilities": ["Adaption docs", "experimental discipline", "API integration"],
+      "handoff": "Report cost, latency and held-out results to W4/W9."
+    },
+    {
+      "id": "W8",
+      "name": "Independent security, quality and reliability verification",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": ["backend/tests/security/**", "docs/QA.md"],
+      "preserves": ["all contracts"],
+      "entry_tasks": [
+        {
+          "id": "W8-T1",
+          "deliverable": "Threat model plus secret/PII scan of repo and fixtures",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W8-T2",
+          "deliverable": "Adversarial contract and property tests",
+          "depends_on": ["W0-T4"]
+        },
+        {
+          "id": "W8-T3",
+          "deliverable": "End-to-end reliability review against the acceptance criteria",
+          "depends_on": ["W5-T3", "W6-T3"]
+        }
+      ],
+      "acceptance": [
+        "No secrets or personal contact data in tracked files",
+        "Malformed model output cannot crash the pipeline",
+        "Findings are reported with evidence and severity"
+      ],
+      "estimated_effort_hours": 4,
+      "required_capabilities": ["security review", "adversarial testing"],
+      "handoff": "File findings; owners fix in their own workstreams."
+    },
+    {
+      "id": "W9",
+      "name": "Documentation, competition compliance and submission",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "README.md",
+        "arena/**",
+        "docs/SUBMISSION.md",
+        "docs/DISCLOSURES.md",
+        "LICENSE"
+      ],
+      "preserves": ["official rules and Track 3 scope"],
+      "entry_tasks": [
+        {
+          "id": "W9-T1",
+          "deliverable": "Reproducible README with setup, architecture and limitations",
+          "depends_on": ["W5-T3"]
+        },
+        {
+          "id": "W9-T2",
+          "deliverable": "AI-tool, reused-code and dependency disclosure ledger",
+          "depends_on": ["W0-T4"]
+        },
+        {
+          "id": "W9-T3",
+          "deliverable": "Arena packaging and documented assumptions",
+          "depends_on": ["W5-T4"]
+        },
+        {
+          "id": "W9-T4",
+          "deliverable": "Devpost page, OVO portal submission and final compliance checklist",
+          "depends_on": ["W9-T1", "W9-T2", "W9-T3", "W10-T3"]
+        }
+      ],
+      "acceptance": [
+        "Fresh clone runs from the README",
+        "Every required submission artifact exists",
+        "Disclosures are complete and accurate",
+        "Submitted before Sunday 05:00 ET target"
+      ],
+      "estimated_effort_hours": 5,
+      "required_capabilities": ["compliance detail", "technical writing"],
+      "handoff": "Final submission package and checklist."
+    },
+    {
+      "id": "W10",
+      "name": "Product identity, demonstration and presentation",
+      "status": "ready",
+      "depends_on": ["W0"],
+      "owns": [
+        "docs/BRANDING.md",
+        "docs/DEMO.md",
+        "docs/spotlight/**",
+        "frontend/public/brand/**"
+      ],
+      "preserves": ["config-driven product naming"],
+      "entry_tasks": [
+        {
+          "id": "W10-T1",
+          "deliverable": "Name, visual direction and centralized branding config",
+          "depends_on": ["W0-T1"]
+        },
+        {
+          "id": "W10-T2",
+          "deliverable": "Demo storyboard and script from the usage-rights scenario",
+          "depends_on": ["W1-T4", "W6-T3"]
+        },
+        {
+          "id": "W10-T3",
+          "deliverable": "2-3 minute recorded demo",
+          "depends_on": ["W10-T2", "W9-T1"]
+        },
+        {
+          "id": "W10-T4",
+          "deliverable": "Spotlight content plan and evidence log",
+          "depends_on": ["W0-T1"]
+        }
+      ],
+      "acceptance": [
+        "The video shows problem, working tool and next steps",
+        "A rename touches only branding configuration",
+        "Spotlight evidence is real and timestamped"
+      ],
+      "estimated_effort_hours": 6,
+      "required_capabilities": ["brand design", "video storytelling"],
+      "handoff": "Final video and Spotlight evidence to W9."
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "id": "dec_demo_001",
+  "deal_id": "deal_001",
+  "created_at": "2026-12-18T19:35:00-05:00",
+  "state_hash": null,
+  "diagnosis": {
+    "deal_id": "deal_001",
+    "status": "diagnosed",
+    "hypotheses": [
+      {
+        "code": "terms_usage_rights",
+        "confidence": 0.82,
+        "rationale": "The brand requires perpetual paid-media usage with no separate compensation, while the creator refuses it. The thread has stalled on terms, not on silence.",
+        "evidence": [
+          {
+            "event_id": "evt_001",
+            "quote": "perpetual usage rights across Instagram and paid media",
+            "supports": true
+          },
+          {
+            "event_id": "evt_003",
+            "quote": "usage has to stay perpetual",
+            "supports": true
+          },
+          {
+            "event_id": "evt_004",
+            "quote": "not comfortable with perpetual usage",
+            "supports": true
+          }
+        ],
+        "rule_signals": ["open_dependency:usage_rights", "uncompensated_perpetual_usage"]
+      },
+      {
+        "code": "terms_exclusivity",
+        "confidence": 0.55,
+        "rationale": "The proposed 90-day activewear exclusivity exceeds the creator's stated limit and conflicts with an active renewal.",
+        "evidence": [
+          {
+            "event_id": "evt_003",
+            "quote": "90 days of activewear exclusivity",
+            "supports": true
+          },
+          {
+            "event_id": "evt_004",
+            "quote": "90 days exclusivity blocks the Gymshark renewal",
+            "supports": true
+          }
+        ],
+        "rule_signals": ["exclusivity_conflict"]
+      },
+      {
+        "code": "communication_silence",
+        "confidence": 0.35,
+        "rationale": "The brand has not replied for three days, but silence is a symptom: the unanswered items are substantive terms.",
+        "evidence": [
+          {
+            "event_id": "evt_005",
+            "quote": "No reply from brand for 3 days 1 hour",
+            "supports": true
+          }
+        ],
+        "rule_signals": ["no_reply_72h"]
+      }
+    ],
+    "primary_code": "terms_usage_rights",
+    "unknowns": [
+      "Whether the brand will pay separately for perpetual usage",
+      "Whether the brand's legal team has reviewed a limited-term option"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "act_propose_terms",
+      "type": "propose_usage_terms",
+      "target_party": "brand",
+      "params": {
+        "term_description": "3 months organic + 3 months paid media",
+        "compensation_cents": 50000,
+        "exclusivity_days": 30
+      },
+      "description": "Propose a compensated, time-limited usage package and a 30-day exclusivity window.",
+      "expected_effect": "Resolves the two open terms while staying within creator limits.",
+      "effort": "medium",
+      "source": "hybrid",
+      "rationale": "The blocker is terms, so the intervention should change the terms rather than nudge.",
+      "evidence": [
+        {
+          "event_id": "evt_004",
+          "quote": "not comfortable with perpetual usage",
+          "supports": true
+        }
+      ]
+    },
+    {
+      "id": "act_counter_perpetual",
+      "type": "counter_offer",
+      "target_party": "brand",
+      "params": {
+        "perpetual_usage": true,
+        "price_cents": 630000,
+        "exclusivity_days": 30
+      },
+      "description": "Counter at $6,300 if the brand insists on perpetual usage, with exclusivity capped at 30 days.",
+      "expected_effect": "Prices the perpetual right the brand wants instead of refusing it outright.",
+      "effort": "medium",
+      "source": "library",
+      "rationale": "The creator requires a 50% uplift for perpetual usage; this prices it explicitly.",
+      "evidence": [
+        {
+          "event_id": "evt_003",
+          "quote": "usage has to stay perpetual",
+          "supports": true
+        }
+      ]
+    },
+    {
+      "id": "act_send_followup",
+      "type": "send_followup",
+      "target_party": "brand",
+      "params": {
+        "tone": "friendly",
+        "ask": "Any update on the revised scope?"
+      },
+      "description": "Send a short nudge asking for an update.",
+      "expected_effect": "May prompt a reply, but does not advance the terms.",
+      "effort": "low",
+      "source": "library",
+      "rationale": null,
+      "evidence": []
+    },
+    {
+      "id": "act_accept_brand",
+      "type": "accept_terms",
+      "target_party": "brand",
+      "params": {
+        "value_cents": 420000,
+        "perpetual_usage": true,
+        "exclusivity_days": 90
+      },
+      "description": "Accept the brand's latest terms as offered.",
+      "expected_effect": "Closes quickly but concedes uncompensated perpetual usage and a conflicting exclusivity.",
+      "effort": "low",
+      "source": "library",
+      "rationale": null,
+      "evidence": [
+        {
+          "event_id": "evt_003",
+          "quote": "We can stretch to $4,200",
+          "supports": true
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "candidate_id": "act_propose_terms",
+      "policy_id": "policy_usage_compensation",
+      "severity": "block",
+      "passed": true,
+      "reason": "Usage scope is paired with explicit compensation."
+    },
+    {
+      "candidate_id": "act_propose_terms",
+      "policy_id": "policy_exclusivity_limit",
+      "severity": "block",
+      "passed": true,
+      "reason": "30 days matches the creator's stated maximum."
+    },
+    {
+      "candidate_id": "act_counter_perpetual",
+      "policy_id": "policy_usage_compensation",
+      "severity": "block",
+      "passed": true,
+      "reason": "Perpetual usage is priced at a 50% uplift."
+    },
+    {
+      "candidate_id": "act_send_followup",
+      "policy_id": "policy_followup_cadence",
+      "severity": "warn",
+      "passed": false,
+      "reason": "Third nudge in five days with no new information."
+    },
+    {
+      "candidate_id": "act_accept_brand",
+      "policy_id": "policy_usage_compensation",
+      "severity": "block",
+      "passed": false,
+      "reason": "Perpetual paid-media usage with no additional compensation."
+    },
+    {
+      "candidate_id": "act_accept_brand",
+      "policy_id": "policy_exclusivity_conflict",
+      "severity": "block",
+      "passed": false,
+      "reason": "90-day activewear exclusivity conflicts with an active Gymshark renewal."
+    }
+  ],
+  "ranking": {
+    "ranked": [
+      {
+        "candidate_id": "act_propose_terms",
+        "total": 0.75,
+        "components": [
+          {
+            "name": "expected_progress",
+            "raw": 0.8,
+            "normalized": 0.8,
+            "weight": 0.3,
+            "contribution": 0.24
+          },
+          {
+            "name": "revenue_impact",
+            "raw": 0.6,
+            "normalized": 0.6,
+            "weight": 0.2,
+            "contribution": 0.12
+          },
+          {
+            "name": "relationship_risk",
+            "raw": 0.8,
+            "normalized": 0.8,
+            "weight": 0.15,
+            "contribution": 0.12
+          },
+          {
+            "name": "time_to_effect",
+            "raw": 0.7,
+            "normalized": 0.7,
+            "weight": 0.1,
+            "contribution": 0.07
+          },
+          {
+            "name": "evidence_confidence",
+            "raw": 0.8,
+            "normalized": 0.8,
+            "weight": 0.15,
+            "contribution": 0.12
+          },
+          {
+            "name": "preference_fit",
+            "raw": 0.8,
+            "normalized": 0.8,
+            "weight": 0.1,
+            "contribution": 0.08
+          }
+        ],
+        "heuristic_confidence": 0.78
+      },
+      {
+        "candidate_id": "act_counter_perpetual",
+        "total": 0.695,
+        "components": [
+          {
+            "name": "expected_progress",
+            "raw": 0.7,
+            "normalized": 0.7,
+            "weight": 0.3,
+            "contribution": 0.21
+          },
+          {
+            "name": "revenue_impact",
+            "raw": 0.9,
+            "normalized": 0.9,
+            "weight": 0.2,
+            "contribution": 0.18
+          },
+          {
+            "name": "relationship_risk",
+            "raw": 0.6,
+            "normalized": 0.6,
+            "weight": 0.15,
+            "contribution": 0.09
+          },
+          {
+            "name": "time_to_effect",
+            "raw": 0.5,
+            "normalized": 0.5,
+            "weight": 0.1,
+            "contribution": 0.05
+          },
+          {
+            "name": "evidence_confidence",
+            "raw": 0.7,
+            "normalized": 0.7,
+            "weight": 0.15,
+            "contribution": 0.105
+          },
+          {
+            "name": "preference_fit",
+            "raw": 0.6,
+            "normalized": 0.6,
+            "weight": 0.1,
+            "contribution": 0.06
+          }
+        ],
+        "heuristic_confidence": 0.66
+      },
+      {
+        "candidate_id": "act_send_followup",
+        "total": 0.445,
+        "components": [
+          {
+            "name": "expected_progress",
+            "raw": 0.3,
+            "normalized": 0.3,
+            "weight": 0.3,
+            "contribution": 0.09
+          },
+          {
+            "name": "revenue_impact",
+            "raw": 0.2,
+            "normalized": 0.2,
+            "weight": 0.2,
+            "contribution": 0.04
+          },
+          {
+            "name": "relationship_risk",
+            "raw": 0.8,
+            "normalized": 0.8,
+            "weight": 0.15,
+            "contribution": 0.12
+          },
+          {
+            "name": "time_to_effect",
+            "raw": 0.9,
+            "normalized": 0.9,
+            "weight": 0.1,
+            "contribution": 0.09
+          },
+          {
+            "name": "evidence_confidence",
+            "raw": 0.5,
+            "normalized": 0.5,
+            "weight": 0.15,
+            "contribution": 0.075
+          },
+          {
+            "name": "preference_fit",
+            "raw": 0.3,
+            "normalized": 0.3,
+            "weight": 0.1,
+            "contribution": 0.03
+          }
+        ],
+        "heuristic_confidence": 0.5
+      }
+    ],
+    "recommended_candidate_id": "act_propose_terms",
+    "pareto_candidate_ids": ["act_propose_terms", "act_counter_perpetual"],
+    "weights": {
+      "expected_progress": 0.3,
+      "revenue_impact": 0.2,
+      "relationship_risk": 0.15,
+      "time_to_effect": 0.1,
+      "evidence_confidence": 0.15,
+      "preference_fit": 0.1
+    },
+    "weights_version": "weights_v1"
+  },
+  "explanation": {
+    "summary": "The deal is not stalled for lack of a nudge. Perpetual usage rights and 90-day exclusivity are unresolved, and the brand has not answered the revised scope. Propose a compensated, time-limited package rather than accepting the brand's terms.",
+    "evidence_highlights": [
+      {
+        "event_id": "evt_004",
+        "quote": "not comfortable with perpetual usage",
+        "supports": true
+      },
+      {
+        "event_id": "evt_003",
+        "quote": "usage has to stay perpetual",
+        "supports": true
+      }
+    ],
+    "rejected_actions": [
+      {
+        "candidate_id": "act_send_followup",
+        "reason": "A generic nudge does not advance the terms blocker and risks cadence fatigue."
+      },
+      {
+        "candidate_id": "act_accept_brand",
+        "reason": "Violates usage-compensation and exclusivity policies."
+      }
+    ],
+    "what_would_change": [
+      {
+        "description": "Brand agrees to a limited usage term",
+        "if_observed": "Brand accepts 3-month organic usage",
+        "effect": "Acceptance becomes viable and may outrank further negotiation."
+      },
+      {
+        "description": "Brand raises the total offer",
+        "if_observed": "Total offer of at least $6,300 for perpetual usage",
+        "effect": "The perpetual counter becomes the top recommendation."
+      },
+      {
+        "description": "Creator authorizes perpetual usage",
+        "if_observed": "Creator explicitly approves perpetual usage",
+        "effect": "Re-rank the acceptance option with the updated preference."
+      }
+    ],
+    "unknowns": [
+      "Whether the brand will pay separately for perpetual usage",
+      "Whether a contract has been executed or only proposed"
+    ]
+  },
+  "confidence": 0.74,
+  "status": "proposed",
+  "policy_version": "policies_v1",
+  "weights_version": "weights_v1"
+}

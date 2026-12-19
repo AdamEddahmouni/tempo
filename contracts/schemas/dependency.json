@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "DependencyKind": {
+      "enum": [
+        "usage_rights",
+        "contract_review",
+        "legal_review",
+        "creative_approval",
+        "budget_approval",
+        "payment",
+        "scheduling",
+        "content_delivery",
+        "other"
+      ],
+      "title": "DependencyKind",
+      "type": "string"
+    },
+    "DependencyStatus": {
+      "enum": [
+        "open",
+        "in_progress",
+        "resolved",
+        "blocked"
+      ],
+      "title": "DependencyStatus",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "supports": {
+          "default": true,
+          "title": "Supports",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "event_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "deal_id": {
+      "minLength": 1,
+      "title": "Deal Id",
+      "type": "string"
+    },
+    "due_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Due At"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/DependencyKind"
+    },
+    "owner": {
+      "$ref": "#/$defs/PartyRole"
+    },
+    "status": {
+      "$ref": "#/$defs/DependencyStatus",
+      "default": "open"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "deal_id",
+    "kind",
+    "owner",
+    "summary"
+  ],
+  "title": "Dependency",
+  "type": "object"
+}

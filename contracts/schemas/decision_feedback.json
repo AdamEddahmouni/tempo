@@ -1,0 +1,296 @@
+{
+  "$defs": {
+    "ActionCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "effort": {
+          "$ref": "#/$defs/EffortLevel",
+          "default": "low"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expected_effect": {
+          "title": "Expected Effect",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "source": {
+          "$ref": "#/$defs/CandidateSource",
+          "default": "library"
+        },
+        "target_party": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartyRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "$ref": "#/$defs/ActionType"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "description",
+        "expected_effect"
+      ],
+      "title": "ActionCandidate",
+      "type": "object"
+    },
+    "ActionType": {
+      "enum": [
+        "send_followup",
+        "request_clarification",
+        "propose_usage_terms",
+        "counter_offer",
+        "accept_terms",
+        "escalate_internal",
+        "schedule_call",
+        "prepare_redline",
+        "invoice_followup",
+        "wait_for_trigger",
+        "decline_politely"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "CandidateSource": {
+      "enum": [
+        "library",
+        "llm",
+        "hybrid"
+      ],
+      "title": "CandidateSource",
+      "type": "string"
+    },
+    "EffortLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "EffortLevel",
+      "type": "string"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+      "properties": {
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rationale"
+        },
+        "supports": {
+          "default": true,
+          "title": "Supports",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "event_id",
+        "quote"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "FeedbackReason": {
+      "enum": [
+        "too_aggressive",
+        "too_passive",
+        "wrong_blocker",
+        "wrong_action",
+        "policy_concern",
+        "insufficient_evidence",
+        "preference_changed",
+        "other"
+      ],
+      "title": "FeedbackReason",
+      "type": "string"
+    },
+    "FeedbackVerdict": {
+      "enum": [
+        "approve",
+        "reject",
+        "edit"
+      ],
+      "title": "FeedbackVerdict",
+      "type": "string"
+    },
+    "PartyRole": {
+      "enum": [
+        "creator",
+        "brand",
+        "manager",
+        "system"
+      ],
+      "title": "PartyRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "items": {},
+            "type": "array"
+          },
+          {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Context",
+      "type": "object"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "decision_id": {
+      "minLength": 1,
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "edited_action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ActionCandidate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    },
+    "reason_code": {
+      "$ref": "#/$defs/FeedbackReason"
+    },
+    "verdict": {
+      "$ref": "#/$defs/FeedbackVerdict"
+    }
+  },
+  "required": [
+    "id",
+    "decision_id",
+    "verdict",
+    "reason_code",
+    "created_at"
+  ],
+  "title": "DecisionFeedback",
+  "type": "object"
+}

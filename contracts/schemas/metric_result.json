@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "SystemName": {
+      "enum": [
+        "rules_only",
+        "llm_single_prompt",
+        "adaptive_engine",
+        "adaption_variant"
+      ],
+      "title": "SystemName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "metric": {
+      "minLength": 1,
+      "title": "Metric",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "sample_size": {
+      "minimum": 0,
+      "title": "Sample Size",
+      "type": "integer"
+    },
+    "system": {
+      "$ref": "#/$defs/SystemName"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    }
+  },
+  "required": [
+    "metric",
+    "system",
+    "value",
+    "sample_size"
+  ],
+  "title": "MetricResult",
+  "type": "object"
+}

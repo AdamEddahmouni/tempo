@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "deal_id": "deal_001",
+  "reconstructed_at": "2026-12-18T19:30:00-05:00",
+  "stage": "negotiation",
+  "status": "stalled",
+  "value_cents": 420000,
+  "waiting_on": [
+    {
+      "party": "brand",
+      "reason": "Reply to the revised scope and the usage-rights counter",
+      "since": "2026-12-15T14:05:00-05:00"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_usage_perpetual",
+      "deal_id": "deal_001",
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "value": true,
+      "status": "conflicting",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "event_id": "evt_001",
+          "quote": "perpetual usage rights across Instagram and paid media",
+          "supports": true,
+          "rationale": "Brand proposed perpetual usage"
+        },
+        {
+          "event_id": "evt_004",
+          "quote": "not comfortable with perpetual usage",
+          "supports": false,
+          "rationale": "Creator rejects perpetual usage without compensation"
+        }
+      ],
+      "authority": "No executed agreement: brand proposal vs creator refusal",
+      "valid_from": "2026-12-10T09:00:00-05:00",
+      "valid_to": null,
+      "note": "Conflict must stay visible until terms are agreed."
+    },
+    {
+      "id": "claim_usage_compensation",
+      "deal_id": "deal_001",
+      "subject": "usage_rights",
+      "predicate": "compensation_cents",
+      "value": 0,
+      "status": "inferred",
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "event_id": "evt_003",
+          "quote": "usage has to stay perpetual",
+          "supports": true,
+          "rationale": "Brand insists on perpetual usage without naming compensation"
+        }
+      ],
+      "authority": "Brand proposal; no compensation offered for perpetual usage",
+      "valid_from": "2026-12-15T14:05:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "claim_exclusivity_days",
+      "deal_id": "deal_001",
+      "subject": "exclusivity",
+      "predicate": "duration_days",
+      "value": 90,
+      "status": "conflicting",
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "event_id": "evt_003",
+          "quote": "90 days of activewear exclusivity",
+          "supports": true,
+          "rationale": "Brand proposed 90 days"
+        },
+        {
+          "event_id": "evt_004",
+          "quote": "90 days exclusivity blocks the Gymshark renewal",
+          "supports": false,
+          "rationale": "Creator reports a conflicting active deal"
+        }
+      ],
+      "authority": "Brand proposal conflicts with creator preference and an active category deal",
+      "valid_from": "2026-12-15T14:05:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "claim_budget",
+      "deal_id": "deal_001",
+      "subject": "budget",
+      "predicate": "cents",
+      "value": 420000,
+      "status": "verified",
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "event_id": "evt_003",
+          "quote": "We can stretch to $4,200",
+          "supports": true,
+          "rationale": "Latest written brand offer"
+        }
+      ],
+      "authority": "Brand's written offer; not a contract",
+      "valid_from": "2026-12-15T14:05:00-05:00",
+      "valid_to": null,
+      "note": "Earlier $4,000 offer is superseded but remains in history."
+    },
+    {
+      "id": "claim_waiting_on_brand",
+      "deal_id": "deal_001",
+      "subject": "deal",
+      "predicate": "waiting_on",
+      "value": "brand",
+      "status": "verified",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "event_id": "evt_005",
+          "quote": "No reply from brand for 3 days 1 hour",
+          "supports": true,
+          "rationale": "System inactivity observation"
+        }
+      ],
+      "authority": "System observation of message timestamps",
+      "valid_from": "2026-12-18T15:30:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "conflicts": [
+    {
+      "field": "usage_rights.perpetual",
+      "claim_ids": ["claim_usage_perpetual"],
+      "summary": "Brand requires perpetual usage; creator refuses it without additional compensation; no agreement is executed.",
+      "resolution": null
+    },
+    {
+      "field": "exclusivity.duration_days",
+      "claim_ids": ["claim_exclusivity_days"],
+      "summary": "Brand proposes 90 days; creator's max is 30 and an active Gymshark deal conflicts.",
+      "resolution": "Do not accept 90 days without creator and manager approval."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_usage",
+      "deal_id": "deal_001",
+      "kind": "usage_rights",
+      "owner": "brand",
+      "status": "open",
+      "summary": "Brand legal must confirm paid-media scope and perpetual-use compensation",
+      "due_at": "2026-12-19T12:00:00-05:00",
+      "evidence": [
+        {
+          "event_id": "evt_001",
+          "quote": "perpetual usage rights across Instagram and paid media",
+          "supports": true
+        },
+        {
+          "event_id": "evt_003",
+          "quote": "usage has to stay perpetual",
+          "supports": true
+        }
+      ]
+    },
+    {
+      "id": "dep_exclusivity",
+      "deal_id": "deal_001",
+      "kind": "contract_review",
+      "owner": "manager",
+      "status": "blocked",
+      "summary": "90-day activewear exclusivity conflicts with the creator's Gymshark renewal",
+      "due_at": null,
+      "evidence": [
+        {
+          "event_id": "evt_004",
+          "quote": "90 days exclusivity blocks the Gymshark renewal",
+          "supports": true
+        }
+      ]
+    }
+  ],
+  "commitments": [
+    {
+      "id": "com_push_back",
+      "deal_id": "deal_001",
+      "party": "manager",
+      "description": "Push back on perpetual usage or decline the deal",
+      "due_at": "2026-12-19T17:00:00-05:00",
+      "status": "open",
+      "evidence": [
+        {
+          "event_id": "evt_004",
+          "quote": "Please push back or walk.",
+          "supports": true
+        }
+      ]
+    }
+  ],
+  "unknowns": [
+    "Whether the brand will pay separately for perpetual usage",
+    "Whether a contract has been executed or only proposed"
+  ],
+  "confidence": 0.72,
+  "state_hash": null
+}

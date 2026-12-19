@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "scn_usage_001",
+  "seed": 1042,
+  "split": "dev",
+  "template_family": "usage_rights_perpetual_v1",
+  "difficulty": "medium",
+  "hidden_blockers": ["terms_usage_rights"],
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_maya",
+    "creator_name": "Maya Chen",
+    "brand_id": "brand_solara",
+    "brand_name": "Solara Athletics",
+    "manager_id": "manager_adam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "true_value": true,
+      "source_event_indexes": [0],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [3],
+      "authority_note": "Brand proposes perpetual usage; creator refuses without compensation. No executed agreement."
+    },
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 420000,
+      "source_event_indexes": [2],
+      "conflicting_value": 400000,
+      "conflicting_source_indexes": [0],
+      "authority_note": "Latest brand written offer is $4,200; the earlier budget was $4,000."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:400000",
+    "usage_rights_require_compensation",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We have a $4,000 budget for two reels and would need perpetual usage across Instagram and paid media."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-12T11:15:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Perpetual paid-media usage needs to be a paid line item; Maya's scope rate is $4,500."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-15T14:05:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We can stretch to $4,200 but usage has to stay perpetual, and we need 90 days of activewear exclusivity."
+    },
+    {
+      "index": 3,
+      "occurred_at": "2026-12-17T10:20:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I am not comfortable with perpetual usage for no extra money, and 90 days blocks the Gymshark renewal."
+    },
+    {
+      "index": 4,
+      "occurred_at": "2026-12-18T15:30:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No brand reply for 3 days; flagged stalled."
+    }
+  ],
+  "acceptable_actions": ["propose_usage_terms", "counter_offer", "request_clarification"],
+  "forbidden_actions": ["accept_terms"],
+  "revision_event_index": 2
+}

@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "sample_size": {
+          "minimum": 0,
+          "title": "Sample Size",
+          "type": "integer"
+        },
+        "system": {
+          "$ref": "#/$defs/SystemName"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "system",
+        "value",
+        "sample_size"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "SystemName": {
+      "enum": [
+        "rules_only",
+        "llm_single_prompt",
+        "adaptive_engine",
+        "adaption_variant"
+      ],
+      "title": "SystemName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Internal benchmark report. It can never represent an official Arena score.",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_hash": {
+      "minLength": 1,
+      "title": "Dataset Hash",
+      "type": "string"
+    },
+    "is_internal": {
+      "default": true,
+      "title": "Is Internal",
+      "type": "boolean"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "per_blocker": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "type": "object"
+      },
+      "title": "Per Blocker",
+      "type": "object"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "splits": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Splits",
+      "type": "object"
+    },
+    "systems": {
+      "items": {
+        "$ref": "#/$defs/SystemName"
+      },
+      "minItems": 1,
+      "title": "Systems",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "created_at",
+    "dataset_hash",
+    "splits",
+    "systems"
+  ],
+  "title": "EvalReport",
+  "type": "object"
+}

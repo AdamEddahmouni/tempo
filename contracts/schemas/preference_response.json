@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "ObjectiveWeights": {
+      "additionalProperties": false,
+      "description": "Weights of the adaptive multi-objective ranking. Must sum to 1.",
+      "properties": {
+        "evidence_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Evidence Confidence",
+          "type": "number"
+        },
+        "expected_progress": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Expected Progress",
+          "type": "number"
+        },
+        "preference_fit": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Preference Fit",
+          "type": "number"
+        },
+        "relationship_risk": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Relationship Risk",
+          "type": "number"
+        },
+        "revenue_impact": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Revenue Impact",
+          "type": "number"
+        },
+        "time_to_effect": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Time To Effect",
+          "type": "number"
+        }
+      },
+      "required": [
+        "expected_progress",
+        "revenue_impact",
+        "relationship_risk",
+        "time_to_effect",
+        "evidence_confidence",
+        "preference_fit"
+      ],
+      "title": "ObjectiveWeights",
+      "type": "object"
+    },
+    "PreferenceScope": {
+      "enum": [
+        "manager",
+        "creator",
+        "brand",
+        "deal",
+        "agency"
+      ],
+      "title": "PreferenceScope",
+      "type": "string"
+    },
+    "PreferenceSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "updates": {
+          "items": {
+            "$ref": "#/$defs/PreferenceUpdate"
+          },
+          "title": "Updates",
+          "type": "array"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "weights": {
+          "$ref": "#/$defs/ObjectiveWeights"
+        }
+      },
+      "required": [
+        "version",
+        "weights",
+        "updated_at"
+      ],
+      "title": "PreferenceSnapshot",
+      "type": "object"
+    },
+    "PreferenceUpdate": {
+      "additionalProperties": false,
+      "description": "One bounded, explainable change to a preference weight.",
+      "properties": {
+        "after": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "After",
+          "type": "number"
+        },
+        "before": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Before",
+          "type": "number"
+        },
+        "bounded": {
+          "default": true,
+          "title": "Bounded",
+          "type": "boolean"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "feedback_id": {
+          "minLength": 1,
+          "title": "Feedback Id",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "key": {
+          "description": "ObjectiveWeights field name",
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/PreferenceScope"
+        },
+        "scope_id": {
+          "minLength": 1,
+          "title": "Scope Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "feedback_id",
+        "scope",
+        "scope_id",
+        "key",
+        "before",
+        "after",
+        "explanation"
+      ],
+      "title": "PreferenceUpdate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "snapshot": {
+      "$ref": "#/$defs/PreferenceSnapshot"
+    }
+  },
+  "required": [
+    "snapshot"
+  ],
+  "title": "PreferenceResponse",
+  "type": "object"
+}

@@ -2,8 +2,8 @@
 
 > **Status:** pre-submission candidate, **not the final frozen submission**.
 > **Remote:** `https://github.com/AdamEddahmouni/tempo` (`main`, public).
-> **Source checkpoint:** `wp/w8-release @ 7a50955` (W8-R5 qualified release candidate).
-> **Publication base:** `origin/main @ 1503d4d`. No remote history was rewritten.
+> **Source checkpoint:** `wp/w8-release @ 05cc088` (W8-R6; runtime candidate `a00af81`).
+> **Publication base:** `origin/main @ 7c24035` (W8-R5 publication record). No remote history has been rewritten.
 
 This record documents what was published, what was deliberately excluded, how the
 publication was verified, and how later qualified checkpoints are integrated. The
@@ -15,7 +15,7 @@ internal development history, branches and worktrees remain local.
 |---|---|
 | Canonical repository | `AdamEddahmouni/tempo` (already renamed from `adaptive-deal-intelligence`; the old URL redirects) |
 | Visibility | Public; unchanged by this publication (no private repository was made public) |
-| Default branch | `main` at `1503d4d` before publication |
+| Default branch | `main` at `1503d4d` before the first publication; `7c24035` before the W8-R6 republication |
 | Relationship to W8-R5 | `117` commits ahead of `origin/main`, with `origin/main` as its merge base (`0` commits on the other side) |
 | Licence | None declared (proprietary, all rights reserved); unchanged |
 | Topics / description | Empty topics, pre-Tempo description; updated separately as repository metadata |
@@ -60,6 +60,7 @@ generator code. The held-out dataset itself remains sealed outside the repositor
 |---|---|---|
 | `3add1cf` | Integrated Tempo product: engine, API, frontend, contracts, public evaluation evidence, documentation | `wp/w8-release @ 7a50955`, curated and sanitized |
 | `9e68f14` | Regenerated participant `arena/answers.json` | Generated offline from `3add1cf` |
+| `0c2d68a` | W8-R6 increment: W11-R2 safety fixes, W4-R4 fresh-blind infrastructure, custody fix, regenerated Arena artefact, reconciled documentation and tests | `wp/w8-release @ 05cc088` (runtime candidate `a00af81`) |
 
 Later publication commits add this record and presentation fixes. Every
 publication commit names its source checkpoint in its message.
@@ -121,11 +122,11 @@ independently. They wait for W8 reconciliation.
 
 | Lane | Checkpoint | Status |
 |---|---|---|
-| W11 safety follow-up | `wp/w11-safety-final @ b9b3a2c` | Pending W8 reconciliation |
-| W4-R4 fresh blind evaluation | `wp/w4-fresh-blind @ ae5247c` | Pending W8 reconciliation |
-| W4 Phase 3 tooling | `wp/w4-final-prep @ 5a7cec5` | Pending W8 reconciliation |
-| W7 Phase 5B experiments | `wp/w7-phase5b @ 9556025` | Experimental; not release-qualified |
-| W9 submission copy | `wp/w9-compliance @ 8669fe3` | Pending W8 reconciliation |
+| W11 safety follow-up | `wp/w11-safety-final @ b9b3a2c` | Integrated by W8-R6 as `a98143b`; published in `0c2d68a` |
+| W4-R4 fresh blind evaluation | `wp/w4-fresh-blind @ 8449d85` | Integrated by W8-R6 as `bd488a4`; published in `0c2d68a` |
+| W4 Phase 3 tooling | `wp/w4-final-prep @ 5a7cec5` | Reviewed, not merged: it refactors to the older `w4_v1` workflow and conflicts with the R6 tree |
+| W7 Phase 5B experiments | `wp/w7-phase5b @ 9556025` | Experimental; not release-qualified and **not published** |
+| W9 submission copy | `wp/w9-compliance @ 8669fe3` | Reviewed, not merged; its current artifacts are already superseded by W4-R3-reconciled copies on `main` |
 | W14 training corpus | `wp/w14-training-corpus @ 8caab02` | Integrated; no newer checkpoint |
 | W10 media capture | `wp/w10-capture @ 7176115` | Integrated; final capture pending freeze |
 
@@ -137,7 +138,35 @@ independently. They wait for W8 reconciliation.
 - [x] First verified remote checkpoint
 - [x] Arena artefact regenerated from the published engine
 - [x] Repository presentation reconciled (README, docs, URLs)
+- [x] W8-R6 increment published incrementally with preserved history (`0c2d68a`)
 - [ ] Final Arena regeneration on official inputs or schema (if OVO publishes them)
 - [ ] Owner decision on the W4 safety HOLD
 - [ ] Final W10 media capture and demo link
 - [ ] Final freeze, release tag and submission publication
+
+## 10. W8-R6 incremental republication
+
+| Item | Value |
+|---|---|
+| Publication commit | `0c2d68a` on top of `7c24035` (fast-forward, no force-push) |
+| W8 source checkpoint | `wp/w8-release @ 05cc088` |
+| Runtime candidate | `a00af815890c2aca8d3ea136ad815e4c9b0d0e04` |
+| Engine code | `0eb00937a992c4dcd97cad5dea2ed2bcb4da2f85` |
+| Diff scope | 21 files: W11-R2 code + regressions, W4-R4 custody loader + tests, public manifest/protocol/freeze records, the regenerated Arena artefact, W8-R6/W11-R2/W4-R4/W10/W15 documentation, and README/EVALUATION/DEVPOST metric reconciliation |
+
+Pre-publication scans (same rules as §3): no personal filesystem paths, no credentials or private keys, no held-out inputs, truth, generators or case-level predictions. The fresh-blind custody directory in the repository contains only the public manifest. The only key-shaped strings are pre-existing deliberate fake test fixtures.
+
+Verification on the publication snapshot (`0c2d68a`):
+
+| Check | Result |
+|---|---|
+| Backend `pytest` (`rules_only`) | **758 passed, 15 skipped, 0 failed** |
+| Backend lint (`ruff check app tests scripts`) | Clean |
+| Frontend typecheck (`tsc --noEmit`) | Clean |
+| Frontend tests (Vitest) | **85/85** (7 files) |
+| Frontend production build | OK (441.40 kB JS / 126.64 kB gzip) |
+| Arena artefact (`--validate-only`) | **Valid** against the participant schema and the 6-scenario public corpus |
+| Relative documentation links | **264** links across **116** Markdown files resolve |
+| Secret and privacy scan | Clean; only deliberate fake test fixtures |
+
+This checkpoint carries **no** fresh blind qualification claim: the W4 fresh-blind run remains unauthorized here and is running independently, held-out safety remains **HOLD**, and model-assisted results remain historical (`884dfa8`). No release tag was created.

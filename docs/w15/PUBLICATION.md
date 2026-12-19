@@ -114,6 +114,21 @@ new qualified checkpoint:
 4. Re-run the verification suite.
 5. Push normally (never force) and verify the remote commit.
 
+### Pending handoffs at this publication
+
+These local checkpoints are **not** published and were not merged into `main`
+independently. They wait for W8 reconciliation.
+
+| Lane | Checkpoint | Status |
+|---|---|---|
+| W11 safety follow-up | `wp/w11-safety-final @ b9b3a2c` | Pending W8 reconciliation |
+| W4-R4 fresh blind evaluation | `wp/w4-fresh-blind @ ae5247c` | Pending W8 reconciliation |
+| W4 Phase 3 tooling | `wp/w4-final-prep @ 5a7cec5` | Pending W8 reconciliation |
+| W7 Phase 5B experiments | `wp/w7-phase5b @ 9556025` | Experimental; not release-qualified |
+| W9 submission copy | `wp/w9-compliance @ 8669fe3` | Pending W8 reconciliation |
+| W14 training corpus | `wp/w14-training-corpus @ 8caab02` | Integrated; no newer checkpoint |
+| W10 media capture | `wp/w10-capture @ 7176115` | Integrated; final capture pending freeze |
+
 ## 9. Publication readiness checklist
 
 - [x] Remote audit and history relationship established

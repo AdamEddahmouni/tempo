@@ -59,6 +59,7 @@ Tempo was built in parallel workstreams (W0–W13), each in its own git worktree
 | [w9/](w9/) | W9: compliance and submission copy |
 | [w12/](w12/) | W12: remediation |
 | [w13/](w13/) | W13: product language, repository organisation and presentation |
+| [w15/](w15/) | W15: GitHub publication record, safety audit and verification |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Cross-workstream release and commit provenance |
 
 Audit identifiers (`AUD-001` … `AUD-022`) and owner decisions (`D01` … `D13`) are tracked in the W8 release reports and [SUBMISSION.md](SUBMISSION.md).

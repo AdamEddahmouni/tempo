@@ -40,6 +40,18 @@
           "title": "Id",
           "type": "string"
         },
+        "modality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimModality"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "proposed, agreed, rejected, hearsay_relay, stated_fact or retracted"
+        },
         "note": {
           "anyOf": [
             {
@@ -51,6 +63,18 @@
           ],
           "default": null,
           "title": "Note"
+        },
+        "party": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartyRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Stakeholder asserting this position. Represent competing positions as one claim per party rather than blending them into a single value."
         },
         "predicate": {
           "description": "e.g. perpetual, cents, duration_days",
@@ -175,6 +199,19 @@
       ],
       "title": "ClaimConflict",
       "type": "object"
+    },
+    "ClaimModality": {
+      "description": "What kind of assertion a claim represents.\n\nSeparating a proposal from an agreed term (or a hearsay relay from a direct\nstatement) is required for fact-specific authority decisions.",
+      "enum": [
+        "proposed",
+        "agreed",
+        "rejected",
+        "hearsay_relay",
+        "stated_fact",
+        "retracted"
+      ],
+      "title": "ClaimModality",
+      "type": "string"
     },
     "ClaimStatus": {
       "enum": [
@@ -398,6 +435,18 @@
           "title": "Blocker Changes",
           "type": "array"
         },
+        "change_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "factual if the state hash changed, preference if only the weights version changed, noop if neither did. Producers should populate it explicitly."
+        },
         "deal_id": {
           "minLength": 1,
           "title": "Deal Id",
@@ -427,9 +476,57 @@
           "title": "Ranking Changes",
           "type": "array"
         },
+        "state_hash_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Hash After"
+        },
+        "state_hash_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Hash Before"
+        },
         "summary": {
           "title": "Summary",
           "type": "string"
+        },
+        "weights_version_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Version After"
+        },
+        "weights_version_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Version Before"
         }
       },
       "required": [
@@ -522,6 +619,17 @@
         "blocked"
       ],
       "title": "DependencyStatus",
+      "type": "string"
+    },
+    "DiffKind": {
+      "description": "What triggered a re-evaluation, so factual and preference changes never blur.",
+      "enum": [
+        "factual",
+        "preference",
+        "mixed",
+        "noop"
+      ],
+      "title": "DiffKind",
       "type": "string"
     },
     "Event": {

@@ -19,6 +19,7 @@
     "deal_summary": "deal_summary.json",
     "decision": "decision.json",
     "decision_diff": "decision_diff.json",
+    "decision_diff_response": "decision_diff_response.json",
     "decision_feedback": "decision_feedback.json",
     "decision_response": "decision_response.json",
     "dependency": "dependency.json",

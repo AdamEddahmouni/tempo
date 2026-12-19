@@ -1,5 +1,16 @@
 {
   "$defs": {
+    "DiffKind": {
+      "description": "What triggered a re-evaluation, so factual and preference changes never blur.",
+      "enum": [
+        "factual",
+        "preference",
+        "mixed",
+        "noop"
+      ],
+      "title": "DiffKind",
+      "type": "string"
+    },
     "FactChange": {
       "additionalProperties": false,
       "properties": {
@@ -136,6 +147,18 @@
       "title": "Blocker Changes",
       "type": "array"
     },
+    "change_kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiffKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "factual if the state hash changed, preference if only the weights version changed, noop if neither did. Producers should populate it explicitly."
+    },
     "deal_id": {
       "minLength": 1,
       "title": "Deal Id",
@@ -165,9 +188,57 @@
       "title": "Ranking Changes",
       "type": "array"
     },
+    "state_hash_after": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State Hash After"
+    },
+    "state_hash_before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State Hash Before"
+    },
     "summary": {
       "title": "Summary",
       "type": "string"
+    },
+    "weights_version_after": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weights Version After"
+    },
+    "weights_version_before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weights Version Before"
     }
   },
   "required": [

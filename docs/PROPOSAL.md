@@ -148,7 +148,7 @@ SQLite tables, JSON columns only where the shape is genuinely flexible:
 | `preferences` | id, scope, key, value_json, source, confidence, updated_at | Learned or stated preferences |
 | `policies` | id, scope, rule_key, params_json, severity, enabled | Business constraints |
 
-**Claim status is first-class:** `verified` (contract or explicit statement), `inferred` (derived), `conflicting` (sources disagree), `unknown` (asked but not answered). The UI always distinguishes them. Conflict resolution prefers contract > written brand statement > creator statement > inference, and preserves the losing claim as evidence rather than deleting it.
+**Claim status is first-class:** `verified` (contract or explicit statement), `inferred` (derived), `conflicting` (sources disagree), `unknown` (asked but not answered). The UI always distinguishes them. Authority is fact-specific - there is no universal source-precedence order: a signed agreement governs obligations, a creator governs their own preferences, a brand governs its own budget proposal, and system timestamps govern wait-time observations. Effective dates, agreement status, provenance and contradictory evidence are weighed per fact. Unresolved conflicts stay visible and trigger clarification; a losing claim is preserved as evidence rather than deleted.
 
 Simplest suitable structure: relational rows + JSON payloads. No graph database.
 
@@ -292,10 +292,10 @@ If any phase slips, cut from the Could list, never from the Must list.
 - Living context store with claim statuses.
 - Arena adapter + generated answers.json (or labeled example if no inputs).
 - Evaluation harness with rules-only, LLM-only and adaptive systems on held-out scenarios.
+- Adaptation from manager feedback with visible learned weights and adaptation delta in the lab.
 - Reproducible README, tests for core logic, demo video, Devpost + portal submissions, AI/reuse disclosure.
 
 **Should have**
-- Adaptation from manager feedback with visible learned weights and adaptation delta in the lab.
 - Intelligence lab UI reading real benchmark output.
 - 40+ synthetic scenarios and per-blocker breakdown.
 - Documented OpenAPI + engine CLI.

@@ -24,6 +24,8 @@ from app.domain.context import (
 from app.domain.eval import EvalReport
 from app.domain.intelligence import (
     ActionCandidate,
+    ActionType,
+    BlockerCode,
     Decision,
     DecisionDiff,
     DecisionFeedback,
@@ -43,6 +45,10 @@ class DealSummary(ContractModel):
     status: DealStatus
     value_cents: int | None = Field(default=None, ge=0)
     attention_reason: str
+    primary_blocker: BlockerCode | None = None
+    next_action: ActionType | None = None
+    next_due_at: AwareDatetime | None = None
+    changed_since_review: bool = False
     urgency: float = Field(
         ge=0, le=1, description="Heuristic priority, not a calibrated probability"
     )
@@ -59,6 +65,10 @@ class DealDetailResponse(ContractModel):
     creator: Creator
     brand: Brand
     state: DealState
+    latest_decision_id: str | None = Field(
+        default=None,
+        description="Current decision for read-only retrieval via GET /api/decisions/{id}",
+    )
 
 
 class TimelineResponse(ContractModel):
@@ -91,6 +101,10 @@ class DecisionResponse(ContractModel):
     decision: Decision
 
 
+class DecisionDiffResponse(ContractModel):
+    diff: DecisionDiff
+
+
 class FeedbackRequest(ContractModel):
     verdict: FeedbackVerdict
     reason_code: FeedbackReason
@@ -102,6 +116,10 @@ class FeedbackResponse(ContractModel):
     feedback: DecisionFeedback
     preferences: PreferenceSnapshot
     next_decision: Decision | None = None
+    diff: DecisionDiff | None = Field(
+        default=None,
+        description="Preference-driven diff (state hash fixed, weights version changed)",
+    )
 
 
 class PolicyListResponse(ContractModel):

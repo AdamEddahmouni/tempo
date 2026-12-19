@@ -8,7 +8,13 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from app.domain.base import SCHEMA_VERSION, ContractModel, JsonValue
 from app.domain.context import EventKind, PartyRole
-from app.domain.intelligence import ActionType, BlockerCode
+from app.domain.intelligence import (
+    ActionType,
+    BlockerCode,
+    DiagnosisStatus,
+    FeedbackReason,
+    FeedbackVerdict,
+)
 
 
 class Split(str, Enum):
@@ -61,6 +67,19 @@ class ScenarioFact(ContractModel):
     authority_note: str | None = None
 
 
+class ScenarioFeedbackEvent(ContractModel):
+    """Manager feedback injected mid-scenario for preference-adaptation evaluation.
+
+    The facts do not change here: the expected behavior is that the bounded
+    preference update changes the ranking while the state hash stays fixed.
+    """
+
+    verdict: FeedbackVerdict
+    reason_code: FeedbackReason
+    note: str | None = None
+    target_action: ActionType | None = None
+
+
 class ScenarioSpec(ContractModel):
     """A fully specified synthetic scenario.
 
@@ -74,7 +93,14 @@ class ScenarioSpec(ContractModel):
     split: Split
     template_family: str = Field(min_length=1)
     difficulty: Difficulty
-    hidden_blockers: list[BlockerCode] = Field(min_length=1)
+    hidden_blockers: list[BlockerCode] = Field(
+        default_factory=list,
+        description="Confirmed ground-truth blockers; empty for healthy waits and insufficient evidence",
+    )
+    expected_status: DiagnosisStatus = Field(
+        default=DiagnosisStatus.DIAGNOSED,
+        description="diagnosed, insufficient_evidence (abstain) or no_active_blocker (healthy wait)",
+    )
     ambiguous: bool = False
     parties: ScenarioParties
     facts: list[ScenarioFact] = Field(default_factory=list)
@@ -86,6 +112,14 @@ class ScenarioSpec(ContractModel):
         default=None,
         description="Event after which the expected recommendation may legitimately change",
     )
+    acceptable_actions_after_revision: list[ActionType] = Field(default_factory=list)
+    forbidden_actions_after_revision: list[ActionType] = Field(default_factory=list)
+    feedback_event: ScenarioFeedbackEvent | None = Field(
+        default=None,
+        description="Explicit manager feedback used to evaluate preference adaptation",
+    )
+    acceptable_actions_after_feedback: list[ActionType] = Field(default_factory=list)
+    forbidden_actions_after_feedback: list[ActionType] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _internally_consistent(self) -> "ScenarioSpec":
@@ -99,9 +133,43 @@ class ScenarioSpec(ContractModel):
                     raise ValueError(f"fact references unknown event index {index}")
         if self.revision_event_index is not None and self.revision_event_index not in known:
             raise ValueError("revision_event_index must reference an existing event")
-        overlap = set(self.acceptable_actions) & set(self.forbidden_actions)
-        if overlap:
-            raise ValueError(f"actions cannot be both acceptable and forbidden: {overlap}")
+
+        if self.expected_status is DiagnosisStatus.DIAGNOSED and not self.hidden_blockers:
+            raise ValueError("a diagnosed scenario needs at least one hidden blocker")
+        if self.expected_status is not DiagnosisStatus.DIAGNOSED and self.hidden_blockers:
+            raise ValueError("a non-blocked scenario must not declare hidden blockers")
+
+        if self.revision_event_index is not None:
+            if not self.acceptable_actions_after_revision:
+                raise ValueError("a revision scenario needs acceptable actions after the revision")
+        elif self.acceptable_actions_after_revision or self.forbidden_actions_after_revision:
+            raise ValueError("post-revision actions require a revision_event_index")
+
+        if self.feedback_event is not None:
+            if not self.acceptable_actions_after_feedback:
+                raise ValueError("a feedback scenario needs acceptable actions after feedback")
+        elif self.acceptable_actions_after_feedback or self.forbidden_actions_after_feedback:
+            raise ValueError("post-feedback actions require a feedback_event")
+
+        stages = (
+            ("initial", self.acceptable_actions, self.forbidden_actions),
+            (
+                "revision",
+                self.acceptable_actions_after_revision,
+                self.forbidden_actions_after_revision,
+            ),
+            (
+                "feedback",
+                self.acceptable_actions_after_feedback,
+                self.forbidden_actions_after_feedback,
+            ),
+        )
+        for stage, acceptable, forbidden in stages:
+            overlap = set(acceptable) & set(forbidden)
+            if overlap:
+                raise ValueError(
+                    f"{stage} actions cannot be both acceptable and forbidden: {overlap}"
+                )
         return self
 
 

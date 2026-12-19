@@ -1,9 +1,9 @@
 {
   "version": "weights_v2",
   "weights": {
-    "expected_progress": 0.33,
-    "revenue_impact": 0.2,
-    "relationship_risk": 0.12,
+    "expected_progress": 0.27,
+    "revenue_impact": 0.23,
+    "relationship_risk": 0.15,
     "time_to_effect": 0.1,
     "evidence_confidence": 0.15,
     "preference_fit": 0.1
@@ -16,20 +16,20 @@
       "scope_id": "manager_adam",
       "key": "expected_progress",
       "before": 0.3,
-      "after": 0.33,
+      "after": 0.27,
       "bounded": true,
-      "explanation": "The manager rejected a passive nudge in favor of advancing the blocker; expected-progress weight moved by one bounded step (+0.03)."
+      "explanation": "The manager asked for revenue recovery to outrank speed of progress; expected-progress weight moved by one bounded step (-0.03)."
     },
     {
       "id": "update_002",
       "feedback_id": "fb_001",
       "scope": "manager",
       "scope_id": "manager_adam",
-      "key": "relationship_risk",
-      "before": 0.15,
-      "after": 0.12,
+      "key": "revenue_impact",
+      "before": 0.2,
+      "after": 0.23,
       "bounded": true,
-      "explanation": "The stated reason prioritized progress over relationship caution; relationship-risk weight moved by the same step (-0.03) so the weights stay normalized."
+      "explanation": "Revenue-impact weight moved by the same bounded step (+0.03) so the weights stay normalized; the perpetual counter then overtakes the limited-usage proposal."
     }
   ],
   "updated_at": "2026-12-18T19:40:00-05:00"

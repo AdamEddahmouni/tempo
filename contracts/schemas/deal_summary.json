@@ -1,5 +1,42 @@
 {
   "$defs": {
+    "ActionType": {
+      "enum": [
+        "send_followup",
+        "request_clarification",
+        "propose_usage_terms",
+        "counter_offer",
+        "accept_terms",
+        "escalate_internal",
+        "schedule_call",
+        "prepare_redline",
+        "invoice_followup",
+        "wait_for_trigger",
+        "decline_politely",
+        "abstain_gather_evidence",
+        "verify_internal_conflict"
+      ],
+      "title": "ActionType",
+      "type": "string"
+    },
+    "BlockerCode": {
+      "enum": [
+        "communication_silence",
+        "missing_information",
+        "terms_usage_rights",
+        "terms_exclusivity",
+        "terms_compensation",
+        "contract_legal",
+        "budget_mismatch",
+        "payment_issue",
+        "scheduling_deadline",
+        "internal_approval",
+        "explicit_rejection",
+        "conflicting_information"
+      ],
+      "title": "BlockerCode",
+      "type": "string"
+    },
     "DealStage": {
       "enum": [
         "inbound",
@@ -39,6 +76,11 @@
       "title": "Brand Name",
       "type": "string"
     },
+    "changed_since_review": {
+      "default": false,
+      "title": "Changed Since Review",
+      "type": "boolean"
+    },
     "confidence": {
       "description": "Heuristic confidence",
       "maximum": 1,
@@ -54,6 +96,41 @@
       "minLength": 1,
       "title": "Id",
       "type": "string"
+    },
+    "next_action": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ActionType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "next_due_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Next Due At"
+    },
+    "primary_blocker": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BlockerCode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "stage": {
       "$ref": "#/$defs/DealStage"

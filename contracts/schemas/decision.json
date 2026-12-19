@@ -3,6 +3,18 @@
     "ActionCandidate": {
       "additionalProperties": false,
       "properties": {
+        "approval_tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApprovalTier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Human-approval tier; W6 renders it as a badge and no action is ever sent"
+        },
         "description": {
           "title": "Description",
           "type": "string"
@@ -69,6 +81,11 @@
           ],
           "default": null,
           "title": "Rationale"
+        },
+        "requires_creator_consent": {
+          "default": false,
+          "title": "Requires Creator Consent",
+          "type": "boolean"
         },
         "source": {
           "$ref": "#/$defs/CandidateSource",
@@ -146,9 +163,21 @@
         "prepare_redline",
         "invoice_followup",
         "wait_for_trigger",
-        "decline_politely"
+        "decline_politely",
+        "abstain_gather_evidence",
+        "verify_internal_conflict"
       ],
       "title": "ActionType",
+      "type": "string"
+    },
+    "ApprovalTier": {
+      "description": "How much human authority an action needs before it could ever be sent.",
+      "enum": [
+        "tier_a_internal",
+        "tier_b_external_info",
+        "tier_c_commercial_legal"
+      ],
+      "title": "ApprovalTier",
       "type": "string"
     },
     "BlockerCode": {
@@ -162,7 +191,9 @@
         "budget_mismatch",
         "payment_issue",
         "scheduling_deadline",
-        "internal_approval"
+        "internal_approval",
+        "explicit_rejection",
+        "conflicting_information"
       ],
       "title": "BlockerCode",
       "type": "string"
@@ -170,6 +201,18 @@
     "BlockerHypothesis": {
       "additionalProperties": false,
       "properties": {
+        "causal_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CausalRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "root_cause, interacting_root, secondary_consequence, symptom, contributing_factor, unknown_insufficient_evidence or terminal_non_stall"
+        },
         "code": {
           "$ref": "#/$defs/BlockerCode"
         },
@@ -197,6 +240,19 @@
           },
           "title": "Rule Signals",
           "type": "array"
+        },
+        "sub_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional fine-grained taxonomy label, e.g. terms_usage_rights_scope",
+          "title": "Sub Code"
         }
       },
       "required": [
@@ -214,6 +270,20 @@
         "hybrid"
       ],
       "title": "CandidateSource",
+      "type": "string"
+    },
+    "CausalRole": {
+      "description": "Orthogonal to the blocker category: explains what kind of factor it is.",
+      "enum": [
+        "root_cause",
+        "interacting_root",
+        "secondary_consequence",
+        "symptom",
+        "contributing_factor",
+        "unknown_insufficient_evidence",
+        "terminal_non_stall"
+      ],
+      "title": "CausalRole",
       "type": "string"
     },
     "ChangeTrigger": {
@@ -384,7 +454,8 @@
     "DiagnosisStatus": {
       "enum": [
         "diagnosed",
-        "insufficient_evidence"
+        "insufficient_evidence",
+        "no_active_blocker"
       ],
       "title": "DiagnosisStatus",
       "type": "string"
@@ -396,6 +467,16 @@
         "high"
       ],
       "title": "EffortLevel",
+      "type": "string"
+    },
+    "EngineMode": {
+      "description": "Honest statement of how much of the intelligence stack actually ran.",
+      "enum": [
+        "full",
+        "rules_only",
+        "partial"
+      ],
+      "title": "EngineMode",
       "type": "string"
     },
     "EvidenceRef": {
@@ -460,6 +541,7 @@
           "type": "number"
         },
         "relationship_risk": {
+          "description": "Relationship-safety score with higher-is-safer polarity: the normalized value encodes 1 - risk (1 = collaborative and trust-preserving, 0 = bridge-burning). The v1 field name is retained for compatibility; the UI must label it 'Relationship safety (higher = safer)'.",
           "maximum": 1,
           "minimum": 0,
           "title": "Relationship Risk",
@@ -639,8 +721,20 @@
       "title": "Deal Id",
       "type": "string"
     },
+    "degraded_reasons": {
+      "description": "Why the decision was produced in a degraded mode; required when mode is not full",
+      "items": {
+        "type": "string"
+      },
+      "title": "Degraded Reasons",
+      "type": "array"
+    },
     "diagnosis": {
       "$ref": "#/$defs/DiagnosisResult"
+    },
+    "engine_mode": {
+      "$ref": "#/$defs/EngineMode",
+      "default": "full"
     },
     "explanation": {
       "$ref": "#/$defs/DecisionExplanation"

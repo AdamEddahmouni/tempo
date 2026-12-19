@@ -12,7 +12,9 @@
         "prepare_redline",
         "invoice_followup",
         "wait_for_trigger",
-        "decline_politely"
+        "decline_politely",
+        "abstain_gather_evidence",
+        "verify_internal_conflict"
       ],
       "title": "ActionType",
       "type": "string"
@@ -28,7 +30,9 @@
         "budget_mismatch",
         "payment_issue",
         "scheduling_deadline",
-        "internal_approval"
+        "internal_approval",
+        "explicit_rejection",
+        "conflicting_information"
       ],
       "title": "BlockerCode",
       "type": "string"

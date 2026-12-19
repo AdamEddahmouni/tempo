@@ -8,17 +8,24 @@
       "status": "stalled",
       "value_cents": 420000,
       "attention_reason": "Usage-rights and exclusivity terms unresolved; brand silent for 3 days",
+      "primary_blocker": "terms_usage_rights",
+      "next_action": "propose_usage_terms",
+      "next_due_at": "2026-12-19T12:00:00-05:00",
+      "changed_since_review": true,
       "urgency": 0.82,
       "confidence": 0.72
     },
     {
       "id": "deal_002",
       "creator_name": "Priya Nair",
-      "brand_name": "Celsius",
+      "brand_name": "Solstice Beverage",
       "stage": "contract",
       "status": "at_risk",
       "value_cents": 250000,
       "attention_reason": "Contract redline overdue; payment terms unresolved",
+      "primary_blocker": "contract_legal",
+      "next_action": "prepare_redline",
+      "changed_since_review": false,
       "urgency": 0.65,
       "confidence": 0.58
     }

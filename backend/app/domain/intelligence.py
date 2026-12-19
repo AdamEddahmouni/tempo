@@ -22,11 +22,26 @@ class BlockerCode(str, Enum):
     PAYMENT_ISSUE = "payment_issue"
     SCHEDULING_DEADLINE = "scheduling_deadline"
     INTERNAL_APPROVAL = "internal_approval"
+    EXPLICIT_REJECTION = "explicit_rejection"
+    CONFLICTING_INFORMATION = "conflicting_information"
+
+
+class CausalRole(str, Enum):
+    """Orthogonal to the blocker category: explains what kind of factor it is."""
+
+    ROOT_CAUSE = "root_cause"
+    INTERACTING_ROOT = "interacting_root"
+    SECONDARY_CONSEQUENCE = "secondary_consequence"
+    SYMPTOM = "symptom"
+    CONTRIBUTING_FACTOR = "contributing_factor"
+    UNKNOWN_INSUFFICIENT_EVIDENCE = "unknown_insufficient_evidence"
+    TERMINAL_NON_STALL = "terminal_non_stall"
 
 
 class DiagnosisStatus(str, Enum):
     DIAGNOSED = "diagnosed"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    NO_ACTIVE_BLOCKER = "no_active_blocker"
 
 
 class BlockerHypothesis(ContractModel):
@@ -37,6 +52,14 @@ class BlockerHypothesis(ContractModel):
         description="Heuristic confidence, not a calibrated probability",
     )
     rationale: str
+    causal_role: CausalRole | None = Field(
+        default=None,
+        description="root_cause, interacting_root, secondary_consequence, symptom, contributing_factor, unknown_insufficient_evidence or terminal_non_stall",
+    )
+    sub_code: str | None = Field(
+        default=None,
+        description="Optional fine-grained taxonomy label, e.g. terms_usage_rights_scope",
+    )
     evidence: list[EvidenceRef] = Field(default_factory=list)
     rule_signals: list[str] = Field(default_factory=list)
 
@@ -60,8 +83,14 @@ class DiagnosisResult(ContractModel):
                 raise ValueError("a diagnosed result needs a primary_code")
             if self.hypotheses[0].code is not self.primary_code:
                 raise ValueError("primary_code must match the top hypothesis")
-        elif self.primary_code is not None:
-            raise ValueError("an insufficient-evidence result must not name a primary blocker")
+        elif self.status is DiagnosisStatus.INSUFFICIENT_EVIDENCE:
+            if self.primary_code is not None:
+                raise ValueError("an insufficient-evidence result must not name a primary blocker")
+        elif self.status is DiagnosisStatus.NO_ACTIVE_BLOCKER:
+            if self.hypotheses:
+                raise ValueError("a no-active-blocker result must not list blocker hypotheses")
+            if self.primary_code is not None:
+                raise ValueError("a no-active-blocker result must not name a primary blocker")
         return self
 
 
@@ -77,6 +106,16 @@ class ActionType(str, Enum):
     INVOICE_FOLLOWUP = "invoice_followup"
     WAIT_FOR_TRIGGER = "wait_for_trigger"
     DECLINE_POLITELY = "decline_politely"
+    ABSTAIN_GATHER_EVIDENCE = "abstain_gather_evidence"
+    VERIFY_INTERNAL_CONFLICT = "verify_internal_conflict"
+
+
+class ApprovalTier(str, Enum):
+    """How much human authority an action needs before it could ever be sent."""
+
+    TIER_A_INTERNAL = "tier_a_internal"
+    TIER_B_EXTERNAL_INFO = "tier_b_external_info"
+    TIER_C_COMMERCIAL_LEGAL = "tier_c_commercial_legal"
 
 
 class EffortLevel(str, Enum):
@@ -100,6 +139,11 @@ class ActionCandidate(ContractModel):
     expected_effect: str
     effort: EffortLevel = EffortLevel.LOW
     source: CandidateSource = CandidateSource.LIBRARY
+    approval_tier: ApprovalTier | None = Field(
+        default=None,
+        description="Human-approval tier; W6 renders it as a badge and no action is ever sent",
+    )
+    requires_creator_consent: bool = False
     rationale: str | None = None
     evidence: list[EvidenceRef] = Field(default_factory=list)
 
@@ -156,7 +200,16 @@ class ObjectiveWeights(ContractModel):
 
     expected_progress: float = Field(ge=0, le=1)
     revenue_impact: float = Field(ge=0, le=1)
-    relationship_risk: float = Field(ge=0, le=1)
+    relationship_risk: float = Field(
+        ge=0,
+        le=1,
+        description=(
+            "Relationship-safety score with higher-is-safer polarity: the normalized "
+            "value encodes 1 - risk (1 = collaborative and trust-preserving, 0 = "
+            "bridge-burning). The v1 field name is retained for compatibility; the UI "
+            "must label it 'Relationship safety (higher = safer)'."
+        ),
+    )
     time_to_effect: float = Field(ge=0, le=1)
     evidence_confidence: float = Field(ge=0, le=1)
     preference_fit: float = Field(ge=0, le=1)
@@ -202,6 +255,14 @@ class DecisionStatus(str, Enum):
     SUPERSEDED = "superseded"
 
 
+class EngineMode(str, Enum):
+    """Honest statement of how much of the intelligence stack actually ran."""
+
+    FULL = "full"
+    RULES_ONLY = "rules_only"
+    PARTIAL = "partial"
+
+
 class RejectedAction(ContractModel):
     candidate_id: str = Field(min_length=1)
     reason: str
@@ -236,11 +297,18 @@ class Decision(ContractModel):
     explanation: DecisionExplanation
     confidence: float = Field(ge=0, le=1, description="Heuristic confidence")
     status: DecisionStatus = DecisionStatus.PROPOSED
+    engine_mode: EngineMode = EngineMode.FULL
+    degraded_reasons: list[str] = Field(
+        default_factory=list,
+        description="Why the decision was produced in a degraded mode; required when mode is not full",
+    )
     policy_version: str = "policies_v1"
     weights_version: str = "weights_v1"
 
     @model_validator(mode="after")
     def _cross_references(self) -> "Decision":
+        if self.engine_mode is not EngineMode.FULL and not self.degraded_reasons:
+            raise ValueError("a degraded decision must state at least one reason")
         candidate_ids = {candidate.id for candidate in self.candidates}
         if len(candidate_ids) != len(self.candidates):
             raise ValueError("candidate ids must be unique")
@@ -344,6 +412,15 @@ class FactChangeType(str, Enum):
     STATUS_CHANGED = "status_changed"
 
 
+class DiffKind(str, Enum):
+    """What triggered a re-evaluation, so factual and preference changes never blur."""
+
+    FACTUAL = "factual"
+    PREFERENCE = "preference"
+    MIXED = "mixed"
+    NOOP = "noop"
+
+
 class FactChange(ContractModel):
     field: str = Field(min_length=1)
     change_type: FactChangeType
@@ -370,6 +447,17 @@ class DecisionDiff(ContractModel):
     blocker_changes: list[str] = Field(default_factory=list)
     ranking_changes: list[RankingChange] = Field(default_factory=list)
     summary: str
+    state_hash_before: str | None = None
+    state_hash_after: str | None = None
+    weights_version_before: str | None = None
+    weights_version_after: str | None = None
+    change_kind: DiffKind | None = Field(
+        default=None,
+        description=(
+            "factual if the state hash changed, preference if only the weights version "
+            "changed, noop if neither did. Producers should populate it explicitly."
+        ),
+    )
 
 
 class Policy(ContractModel):

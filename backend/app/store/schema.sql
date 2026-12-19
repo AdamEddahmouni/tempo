@@ -62,6 +62,8 @@ CREATE TABLE IF NOT EXISTS claims (
     predicate   TEXT NOT NULL,
     value_json  TEXT NOT NULL,
     status      TEXT NOT NULL,
+    modality    TEXT,
+    party       TEXT,
     confidence  REAL NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
     authority   TEXT,
     valid_from  TEXT,
@@ -105,6 +107,7 @@ CREATE TABLE IF NOT EXISTS decisions (
     state_hash     TEXT,
     status         TEXT NOT NULL,
     confidence     REAL NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
+    engine_mode    TEXT NOT NULL DEFAULT 'full',
     policy_version TEXT NOT NULL,
     weights_version TEXT NOT NULL,
     decision_json  TEXT NOT NULL

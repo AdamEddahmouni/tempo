@@ -2,11 +2,11 @@
   "id": "fb_001",
   "decision_id": "dec_demo_001",
   "verdict": "reject",
-  "reason_code": "too_passive",
-  "note": "A generic follow-up does not address the usage-rights blocker; push the terms instead.",
+  "reason_code": "preference_changed",
+  "note": "I want revenue recovery weighted above speed of progress; the perpetual counter is now worth pursuing.",
   "edited_action": null,
   "created_at": "2026-12-18T19:40:00-05:00",
   "context": {
-    "candidate_id": "act_send_followup"
+    "candidate_id": "act_propose_terms"
   }
 }

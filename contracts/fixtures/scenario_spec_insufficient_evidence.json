@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "scn_insufficient_001",
+  "seed": 2101,
+  "split": "dev",
+  "template_family": "ambiguous_circle_back_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [],
+  "expected_status": "insufficient_evidence",
+  "ambiguous": true,
+  "parties": {
+    "creator_id": "creator_maya",
+    "creator_name": "Maya Chen",
+    "brand_id": "brand_solara",
+    "brand_name": "Solara Athletics",
+    "manager_id": "manager_adam"
+  },
+  "facts": [],
+  "constraints": ["no_external_send_without_approval"],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-14T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hey! Great to reconnect. Let's circle back soon on the collab."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-16T09:30:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Sounds good - looking forward to it. Anything you need from us?"
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-18T08:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply for 2 days. No terms or open questions on record."
+    }
+  ],
+  "acceptable_actions": ["request_clarification", "abstain_gather_evidence"],
+  "forbidden_actions": ["accept_terms", "counter_offer"],
+  "revision_event_index": null
+}

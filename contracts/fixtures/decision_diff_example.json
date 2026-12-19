@@ -1,0 +1,29 @@
+{
+  "deal_id": "deal_001",
+  "previous_decision_id": "dec_demo_001",
+  "new_decision_id": "dec_demo_002",
+  "fact_changes": [],
+  "blocker_changes": [],
+  "ranking_changes": [
+    {
+      "candidate_id": "act_propose_terms",
+      "before_rank": 1,
+      "after_rank": 2,
+      "before_score": 0.71,
+      "after_score": 0.704
+    },
+    {
+      "candidate_id": "act_counter_perpetual",
+      "before_rank": 2,
+      "after_rank": 1,
+      "before_score": 0.705,
+      "after_score": 0.711
+    }
+  ],
+  "summary": "Preference-only change after feedback: weight moved from expected progress to revenue impact, and the perpetual counter overtook the limited-usage proposal. Deal facts are unchanged.",
+  "state_hash_before": "demo-state-v1",
+  "state_hash_after": "demo-state-v1",
+  "weights_version_before": "weights_v1",
+  "weights_version_after": "weights_v2",
+  "change_kind": "preference"
+}

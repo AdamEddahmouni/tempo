@@ -66,7 +66,7 @@
       "occurred_at": "2026-12-17T10:20:00-05:00",
       "kind": "internal_note",
       "actor": "creator",
-      "text": "I am not comfortable with perpetual usage for no extra money, and 90 days blocks the Gymshark renewal."
+      "text": "I am not comfortable with perpetual usage for no extra money, and 90 days blocks the Northpeak Gear renewal."
     },
     {
       "index": 4,
@@ -78,5 +78,7 @@
   ],
   "acceptable_actions": ["propose_usage_terms", "counter_offer", "request_clarification"],
   "forbidden_actions": ["accept_terms"],
-  "revision_event_index": 2
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": ["propose_usage_terms", "counter_offer"],
+  "forbidden_actions_after_revision": ["accept_terms", "send_followup"]
 }

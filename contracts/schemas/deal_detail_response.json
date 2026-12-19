@@ -111,6 +111,18 @@
           "title": "Id",
           "type": "string"
         },
+        "modality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimModality"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "proposed, agreed, rejected, hearsay_relay, stated_fact or retracted"
+        },
         "note": {
           "anyOf": [
             {
@@ -122,6 +134,18 @@
           ],
           "default": null,
           "title": "Note"
+        },
+        "party": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartyRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Stakeholder asserting this position. Represent competing positions as one claim per party rather than blending them into a single value."
         },
         "predicate": {
           "description": "e.g. perpetual, cents, duration_days",
@@ -246,6 +270,19 @@
       ],
       "title": "ClaimConflict",
       "type": "object"
+    },
+    "ClaimModality": {
+      "description": "What kind of assertion a claim represents.\n\nSeparating a proposal from an agreed term (or a hearsay relay from a direct\nstatement) is required for fact-specific authority decisions.",
+      "enum": [
+        "proposed",
+        "agreed",
+        "rejected",
+        "hearsay_relay",
+        "stated_fact",
+        "retracted"
+      ],
+      "title": "ClaimModality",
+      "type": "string"
     },
     "ClaimStatus": {
       "enum": [
@@ -1132,6 +1169,19 @@
     },
     "deal": {
       "$ref": "#/$defs/Deal"
+    },
+    "latest_decision_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Current decision for read-only retrieval via GET /api/decisions/{id}",
+      "title": "Latest Decision Id"
     },
     "state": {
       "$ref": "#/$defs/DealState"

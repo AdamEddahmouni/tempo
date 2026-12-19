@@ -1,6 +1,6 @@
 # W0 Foundation
 
-**Status:** Complete - foundation contracts, ownership map and public repository established.
+**Status:** Complete - foundation contracts, ownership map and public repository established; refinement 1 (W3/W6 P0 findings) applied.
 **Repository:** https://github.com/AdamEddahmouni/adaptive-deal-intelligence (public)
 **Branch:** `main` | **Remote:** `origin`
 **Prepared:** 2026-12-18 ~20:15 ET
@@ -41,6 +41,7 @@ Full registry and versioning rules: `contracts/README.md`.
 8. **Provider abstraction:** `LLMClient` supports Adaption, alternative providers and a deterministic mock. No hard dependency on a live model.
 9. **Transparent adaptation:** bounded, scoped, explained weight updates from explicit feedback. Hard constraints are never overridden by learned preferences.
 10. **Evaluation is independent and honest:** frozen held-out sets, template-family separation, ground truth by construction, internal-only labeling.
+11. **Held-out custody is separate from development data:** W3 owns development data; W4 exclusively authors, freezes and guards the held-out corpus outside shared checkouts. Implementation agents never see held-out answers while optimizing.
 
 ## 3. File ownership boundaries
 
@@ -49,8 +50,8 @@ Full registry and versioning rules: `contracts/README.md`.
 | W0 | `contracts/**`, `backend/app/domain/**`, `backend/app/interfaces/**`, `backend/app/providers/mock.py`, `backend/app/config.py`, `backend/app/store/schema.sql`, foundation tests and docs |
 | W1 | `backend/app/context/**`, `backend/app/diagnosis/**`, `backend/app/pipeline.py`, `backend/tests/engine/**` |
 | W2 | `backend/app/actions/**`, `backend/tests/actions/**` |
-| W3 | `backend/app/eval/generate.py`, `backend/app/eval/scenarios/**`, `data/eval/seeds/**` |
-| W4 | `backend/app/eval/runners.py`, `metrics.py`, `report.py`, `backend/tests/eval/**`, `docs/EVALUATION.md` |
+| W3 | `backend/app/eval/generate.py`, `backend/app/eval/scenarios/**`, `data/eval/seeds/**` (development corpus only) |
+| W4 | `backend/app/eval/runners.py`, `metrics.py`, `report.py`, `backend/tests/eval/**`, `docs/EVALUATION.md`, exclusive held-out corpus custody (private location) |
 | W5 | `backend/app/main.py`, `backend/app/api/routes/**`, `backend/app/store/repository.py`, migrations, seed script, API tests |
 | W6 | `frontend/**` |
 | W7 | `backend/app/providers/adaption.py`, provider tests, `docs/ADAPTION.md`, `data/adaption/**` |
@@ -112,6 +113,7 @@ Solid arrows are start dependencies; dotted arrows are interface-level dependenc
 - AI assistance is recorded in `docs/DISCLOSURES.md` and commit trailers where applicable.
 - Merge protocol: rebase on `main`, run `python -m pytest` in `backend/`, request review for contract changes, then fast-forward or PR merge.
 - Contract changes require: bumped `schema_version` if breaking, regenerated schemas, updated fixtures, and a note to dependent workstreams.
+- Migration of existing untracked work and integration steps are documented in `docs/WORKTREE_PLAYBOOK.md`. Never move files while their owning agent may still be writing.
 
 ## 7. Commands
 
@@ -136,10 +138,10 @@ cd frontend; npm install; npm run dev
 
 | Check | Result |
 |---|---|
-| Contract test suite | 20 passed (`python -m pytest`, backend) |
-| JSON Schemas exported | 40 contracts + `index.json` |
+| Contract test suite | 51 passed (`python -m pytest`, backend) |
+| JSON Schemas exported | 41 contracts + `index.json` |
 | SQLite schema | Applies cleanly; 16 expected tables; foreign keys enabled; version 1 |
-| Fixture validation | All 10 fixtures validate and round-trip |
+| Fixture validation | All 14 fixtures validate and round-trip |
 | Evidence grounding | Every fixture evidence quote exists in its referenced event |
 | Mock provider | Deterministic for all four LLM roles |
 | Toolchain | Python 3.10.11, Pydantic 2.14.1, pytest 9.1.1, Node 22.23.5, npm 11.12.1, git 2.55.0 |
@@ -183,4 +185,4 @@ Cross-cutting: assign held-out evaluation ground truth to an agent that is not o
 5. Record real progress in the commit message; disclose AI assistance.
 6. Report: branch, commit SHA, files changed, tests run, blockers, integration notes.
 
-W0 is now closed. The next assignment is W1/W2/W3/W4/W5/W6/W7/W8/W9/W10 work as allocated by the founder.
+W0 foundation is the current baseline. W1-W10 work is allocated by the founder. Refinement 1 applied the W3/W6 P0 contract findings; compatibility notes are in `contracts/README.md` and decisions in `docs/PROJECT_STATE.md`.

@@ -12,9 +12,21 @@
         "prepare_redline",
         "invoice_followup",
         "wait_for_trigger",
-        "decline_politely"
+        "decline_politely",
+        "abstain_gather_evidence",
+        "verify_internal_conflict"
       ],
       "title": "ActionType",
+      "type": "string"
+    },
+    "ApprovalTier": {
+      "description": "How much human authority an action needs before it could ever be sent.",
+      "enum": [
+        "tier_a_internal",
+        "tier_b_external_info",
+        "tier_c_commercial_legal"
+      ],
+      "title": "ApprovalTier",
       "type": "string"
     },
     "CandidateSource": {
@@ -87,6 +99,18 @@
   },
   "additionalProperties": false,
   "properties": {
+    "approval_tier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ApprovalTier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Human-approval tier; W6 renders it as a badge and no action is ever sent"
+    },
     "description": {
       "title": "Description",
       "type": "string"
@@ -153,6 +177,11 @@
       ],
       "default": null,
       "title": "Rationale"
+    },
+    "requires_creator_consent": {
+      "default": false,
+      "title": "Requires Creator Consent",
+      "type": "boolean"
     },
     "source": {
       "$ref": "#/$defs/CandidateSource",

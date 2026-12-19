@@ -1,0 +1,265 @@
+{
+  "$defs": {
+    "DecisionDiff": {
+      "additionalProperties": false,
+      "description": "What changed between two decision cycles for the same deal.",
+      "properties": {
+        "blocker_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocker Changes",
+          "type": "array"
+        },
+        "change_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiffKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "factual if the state hash changed, preference if only the weights version changed, noop if neither did. Producers should populate it explicitly."
+        },
+        "deal_id": {
+          "minLength": 1,
+          "title": "Deal Id",
+          "type": "string"
+        },
+        "fact_changes": {
+          "items": {
+            "$ref": "#/$defs/FactChange"
+          },
+          "title": "Fact Changes",
+          "type": "array"
+        },
+        "new_decision_id": {
+          "minLength": 1,
+          "title": "New Decision Id",
+          "type": "string"
+        },
+        "previous_decision_id": {
+          "minLength": 1,
+          "title": "Previous Decision Id",
+          "type": "string"
+        },
+        "ranking_changes": {
+          "items": {
+            "$ref": "#/$defs/RankingChange"
+          },
+          "title": "Ranking Changes",
+          "type": "array"
+        },
+        "state_hash_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Hash After"
+        },
+        "state_hash_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State Hash Before"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "weights_version_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Version After"
+        },
+        "weights_version_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Version Before"
+        }
+      },
+      "required": [
+        "deal_id",
+        "previous_decision_id",
+        "new_decision_id",
+        "summary"
+      ],
+      "title": "DecisionDiff",
+      "type": "object"
+    },
+    "DiffKind": {
+      "description": "What triggered a re-evaluation, so factual and preference changes never blur.",
+      "enum": [
+        "factual",
+        "preference",
+        "mixed",
+        "noop"
+      ],
+      "title": "DiffKind",
+      "type": "string"
+    },
+    "FactChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        },
+        "change_type": {
+          "$ref": "#/$defs/FactChangeType"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "change_type"
+      ],
+      "title": "FactChange",
+      "type": "object"
+    },
+    "FactChangeType": {
+      "enum": [
+        "added",
+        "removed",
+        "value_changed",
+        "status_changed"
+      ],
+      "title": "FactChangeType",
+      "type": "string"
+    },
+    "RankingChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after_rank": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Rank"
+        },
+        "after_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After Score"
+        },
+        "before_rank": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before Rank"
+        },
+        "before_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before Score"
+        },
+        "candidate_id": {
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id"
+      ],
+      "title": "RankingChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "diff": {
+      "$ref": "#/$defs/DecisionDiff"
+    }
+  },
+  "required": [
+    "diff"
+  ],
+  "title": "DecisionDiffResponse",
+  "type": "object"
+}

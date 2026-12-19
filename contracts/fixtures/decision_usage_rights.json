@@ -11,6 +11,8 @@
       {
         "code": "terms_usage_rights",
         "confidence": 0.82,
+        "causal_role": "root_cause",
+        "sub_code": "terms_usage_rights_scope",
         "rationale": "The brand requires perpetual paid-media usage with no separate compensation, while the creator refuses it. The thread has stalled on terms, not on silence.",
         "evidence": [
           {
@@ -34,6 +36,8 @@
       {
         "code": "terms_exclusivity",
         "confidence": 0.55,
+        "causal_role": "interacting_root",
+        "sub_code": "terms_exclusivity_conflict",
         "rationale": "The proposed 90-day activewear exclusivity exceeds the creator's stated limit and conflicts with an active renewal.",
         "evidence": [
           {
@@ -43,7 +47,7 @@
           },
           {
             "event_id": "evt_004",
-            "quote": "90 days exclusivity blocks the Gymshark renewal",
+            "quote": "90 days exclusivity blocks the Northpeak Gear renewal",
             "supports": true
           }
         ],
@@ -52,6 +56,8 @@
       {
         "code": "communication_silence",
         "confidence": 0.35,
+        "causal_role": "symptom",
+        "sub_code": "implicit_disengagement",
         "rationale": "The brand has not replied for three days, but silence is a symptom: the unanswered items are substantive terms.",
         "evidence": [
           {
@@ -77,12 +83,15 @@
       "params": {
         "term_description": "3 months organic + 3 months paid media",
         "compensation_cents": 50000,
+        "total_value_cents": 470000,
         "exclusivity_days": 30
       },
-      "description": "Propose a compensated, time-limited usage package and a 30-day exclusivity window.",
+      "description": "Propose a compensated, time-limited usage package ($500 usage line on the current $4,200 offer, $4,700 total) and a 30-day exclusivity window.",
       "expected_effect": "Resolves the two open terms while staying within creator limits.",
       "effort": "medium",
       "source": "hybrid",
+      "approval_tier": "tier_c_commercial_legal",
+      "requires_creator_consent": true,
       "rationale": "The blocker is terms, so the intervention should change the terms rather than nudge.",
       "evidence": [
         {
@@ -105,7 +114,9 @@
       "expected_effect": "Prices the perpetual right the brand wants instead of refusing it outright.",
       "effort": "medium",
       "source": "library",
-      "rationale": "The creator requires a 50% uplift for perpetual usage; this prices it explicitly.",
+      "approval_tier": "tier_c_commercial_legal",
+      "requires_creator_consent": true,
+      "rationale": "The creator rejected perpetual usage without additional money; this prices it explicitly rather than including it for free.",
       "evidence": [
         {
           "event_id": "evt_003",
@@ -126,6 +137,8 @@
       "expected_effect": "May prompt a reply, but does not advance the terms.",
       "effort": "low",
       "source": "library",
+      "approval_tier": "tier_b_external_info",
+      "requires_creator_consent": false,
       "rationale": null,
       "evidence": []
     },
@@ -142,6 +155,8 @@
       "expected_effect": "Closes quickly but concedes uncompensated perpetual usage and a conflicting exclusivity.",
       "effort": "low",
       "source": "library",
+      "approval_tier": "tier_c_commercial_legal",
+      "requires_creator_consent": true,
       "rationale": null,
       "evidence": [
         {
@@ -172,14 +187,14 @@
       "policy_id": "policy_usage_compensation",
       "severity": "block",
       "passed": true,
-      "reason": "Perpetual usage is priced at a 50% uplift."
+      "reason": "Perpetual usage is priced separately at $6,300 rather than included for free."
     },
     {
       "candidate_id": "act_send_followup",
       "policy_id": "policy_followup_cadence",
       "severity": "warn",
       "passed": false,
-      "reason": "Third nudge in five days with no new information."
+      "reason": "A follow-up already went unanswered for three days; another generic nudge adds no new information."
     },
     {
       "candidate_id": "act_accept_brand",
@@ -193,14 +208,14 @@
       "policy_id": "policy_exclusivity_conflict",
       "severity": "block",
       "passed": false,
-      "reason": "90-day activewear exclusivity conflicts with an active Gymshark renewal."
+      "reason": "90-day activewear exclusivity conflicts with an active Northpeak Gear renewal."
     }
   ],
   "ranking": {
     "ranked": [
       {
         "candidate_id": "act_propose_terms",
-        "total": 0.75,
+        "total": 0.71,
         "components": [
           {
             "name": "expected_progress",
@@ -225,10 +240,10 @@
           },
           {
             "name": "time_to_effect",
-            "raw": 0.7,
-            "normalized": 0.7,
+            "raw": 0.55,
+            "normalized": 0.55,
             "weight": 0.1,
-            "contribution": 0.07
+            "contribution": 0.055
           },
           {
             "name": "evidence_confidence",
@@ -239,17 +254,17 @@
           },
           {
             "name": "preference_fit",
-            "raw": 0.8,
-            "normalized": 0.8,
+            "raw": 0.55,
+            "normalized": 0.55,
             "weight": 0.1,
-            "contribution": 0.08
+            "contribution": 0.055
           }
         ],
         "heuristic_confidence": 0.78
       },
       {
         "candidate_id": "act_counter_perpetual",
-        "total": 0.695,
+        "total": 0.705,
         "components": [
           {
             "name": "expected_progress",
@@ -288,10 +303,10 @@
           },
           {
             "name": "preference_fit",
-            "raw": 0.6,
-            "normalized": 0.6,
+            "raw": 0.7,
+            "normalized": 0.7,
             "weight": 0.1,
-            "contribution": 0.06
+            "contribution": 0.07
           }
         ],
         "heuristic_confidence": 0.66
@@ -406,6 +421,7 @@
   },
   "confidence": 0.74,
   "status": "proposed",
+  "engine_mode": "full",
   "policy_version": "policies_v1",
   "weights_version": "weights_v1"
 }

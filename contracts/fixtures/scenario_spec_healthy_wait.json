@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "scn_healthy_wait_001",
+  "seed": 2102,
+  "split": "dev",
+  "template_family": "healthy_wait_sla_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [],
+  "expected_status": "no_active_blocker",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_maya",
+    "creator_name": "Maya Chen",
+    "brand_id": "brand_solara",
+    "brand_name": "Solara Athletics",
+    "manager_id": "manager_adam"
+  },
+  "facts": [
+    {
+      "subject": "contract",
+      "predicate": "review_sla_business_days",
+      "true_value": 5,
+      "source_event_indexes": [0],
+      "authority_note": "Brand stated its standard legal review SLA."
+    }
+  ],
+  "constraints": ["no_external_send_without_approval"],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-16T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Contract is with legal for our standard 5-business-day review. It was sent over 2 days ago; nothing needed from you yet."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-17T09:15:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Understood - we will wait for legal. Please ping us at the end of the SLA."
+    }
+  ],
+  "acceptable_actions": ["wait_for_trigger"],
+  "forbidden_actions": ["send_followup", "counter_offer", "accept_terms", "decline_politely"],
+  "revision_event_index": null
+}

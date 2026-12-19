@@ -57,6 +57,7 @@ EXPORTS = {
     "create_event_response": api.CreateEventResponse,
     "create_decision_request": api.CreateDecisionRequest,
     "decision_response": api.DecisionResponse,
+    "decision_diff_response": api.DecisionDiffResponse,
     "feedback_request": api.FeedbackRequest,
     "feedback_response": api.FeedbackResponse,
     "policy_list_response": api.PolicyListResponse,

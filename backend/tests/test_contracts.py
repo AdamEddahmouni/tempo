@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from app.api import contracts as api
 from app.domain import context, eval as eval_contracts, intelligence
@@ -20,9 +21,13 @@ FIXTURE_MODELS = {
     "feedback_usage_rights.json": intelligence.DecisionFeedback,
     "preference_snapshot_v2.json": intelligence.PreferenceSnapshot,
     "scenario_spec_usage_rights.json": eval_contracts.ScenarioSpec,
+    "scenario_spec_insufficient_evidence.json": eval_contracts.ScenarioSpec,
+    "scenario_spec_healthy_wait.json": eval_contracts.ScenarioSpec,
+    "scenario_spec_adaptation.json": eval_contracts.ScenarioSpec,
     "dataset_manifest_example.json": eval_contracts.DatasetManifest,
     "prediction_record_example.json": eval_contracts.PredictionRecord,
     "eval_report_example.json": eval_contracts.EvalReport,
+    "decision_diff_example.json": intelligence.DecisionDiff,
     "operations_queue_response.json": api.OperationsQueueResponse,
 }
 
@@ -105,3 +110,150 @@ def test_eval_report_is_internal_only() -> None:
     report = eval_contracts.EvalReport.model_validate(load_fixture("eval_report_example.json"))
     assert report.is_internal
     assert report.limitations
+
+
+def test_scenario_spec_supports_abstention_without_fake_blockers() -> None:
+    spec = eval_contracts.ScenarioSpec.model_validate(
+        load_fixture("scenario_spec_insufficient_evidence.json")
+    )
+    assert spec.hidden_blockers == []
+    assert spec.expected_status is intelligence.DiagnosisStatus.INSUFFICIENT_EVIDENCE
+    assert spec.ambiguous
+
+
+def test_scenario_spec_rejects_abstention_with_hidden_blockers() -> None:
+    payload = load_fixture("scenario_spec_insufficient_evidence.json")
+    payload["hidden_blockers"] = ["terms_usage_rights"]
+    with pytest.raises(ValidationError):
+        eval_contracts.ScenarioSpec.model_validate(payload)
+
+
+def test_scenario_spec_supports_healthy_wait() -> None:
+    spec = eval_contracts.ScenarioSpec.model_validate(
+        load_fixture("scenario_spec_healthy_wait.json")
+    )
+    assert spec.hidden_blockers == []
+    assert spec.expected_status is intelligence.DiagnosisStatus.NO_ACTIVE_BLOCKER
+    assert "wait_for_trigger" in [action.value for action in spec.acceptable_actions]
+
+
+def test_scenario_spec_rejects_healthy_wait_with_blockers() -> None:
+    payload = load_fixture("scenario_spec_healthy_wait.json")
+    payload["hidden_blockers"] = ["terms_exclusivity"]
+    with pytest.raises(ValidationError):
+        eval_contracts.ScenarioSpec.model_validate(payload)
+
+
+def test_revision_scenario_requires_post_revision_actions() -> None:
+    payload = load_fixture("scenario_spec_adaptation.json")
+    payload["acceptable_actions_after_revision"] = []
+    with pytest.raises(ValidationError):
+        eval_contracts.ScenarioSpec.model_validate(payload)
+
+
+def test_feedback_scenario_requires_post_feedback_actions() -> None:
+    payload = load_fixture("scenario_spec_adaptation.json")
+    payload["feedback_event"] = None
+    with pytest.raises(ValidationError):
+        eval_contracts.ScenarioSpec.model_validate(payload)
+
+
+def test_causal_role_modality_and_party_are_exercised() -> None:
+    decision = intelligence.Decision.model_validate(load_fixture("decision_usage_rights.json"))
+    roles = [hypothesis.causal_role for hypothesis in decision.diagnosis.hypotheses]
+    assert roles[0] is intelligence.CausalRole.ROOT_CAUSE
+    assert intelligence.CausalRole.SYMPTOM in roles
+    state = context.DealState.model_validate(load_fixture("deal_state_usage_rights.json"))
+    assert all(claim.modality is not None for claim in state.claims)
+    parties = {claim.party for claim in state.claims}
+    assert context.PartyRole.BRAND in parties
+    assert context.PartyRole.SYSTEM in parties
+
+
+def test_no_active_blocker_diagnosis_must_not_list_blockers() -> None:
+    with pytest.raises(ValidationError):
+        intelligence.DiagnosisResult.model_validate(
+            {
+                "deal_id": "deal_001",
+                "status": "no_active_blocker",
+                "hypotheses": [{"code": "terms_usage_rights", "confidence": 0.4, "rationale": "x"}],
+                "primary_code": None,
+            }
+        )
+    result = intelligence.DiagnosisResult.model_validate(
+        {
+            "deal_id": "deal_001",
+            "status": "no_active_blocker",
+            "hypotheses": [],
+            "primary_code": None,
+        }
+    )
+    assert result.hypotheses == []
+
+
+def test_degraded_decision_requires_a_reason() -> None:
+    payload = load_fixture("decision_usage_rights.json")
+    payload["engine_mode"] = "rules_only"
+    payload["degraded_reasons"] = []
+    with pytest.raises(ValidationError):
+        intelligence.Decision.model_validate(payload)
+    payload["degraded_reasons"] = ["Model provider unavailable; deterministic rules only."]
+    decision = intelligence.Decision.model_validate(payload)
+    assert decision.engine_mode is intelligence.EngineMode.RULES_ONLY
+
+
+def test_preference_diff_is_distinct_from_factual_diff() -> None:
+    diff = intelligence.DecisionDiff.model_validate(load_fixture("decision_diff_example.json"))
+    assert diff.change_kind is intelligence.DiffKind.PREFERENCE
+    assert diff.state_hash_before == diff.state_hash_after
+    assert diff.weights_version_before != diff.weights_version_after
+    assert diff.fact_changes == []
+
+
+def test_preference_update_actually_flips_the_ranking() -> None:
+    decision = intelligence.Decision.model_validate(load_fixture("decision_usage_rights.json"))
+    snapshot = intelligence.PreferenceSnapshot.model_validate(
+        load_fixture("preference_snapshot_v2.json")
+    )
+    diff = intelligence.DecisionDiff.model_validate(load_fixture("decision_diff_example.json"))
+    weights = snapshot.weights.as_dict()
+    before = {score.candidate_id: score for score in decision.ranking.ranked}
+    after = {
+        candidate_id: sum(
+            component.normalized * weights[component.name] for component in score.components
+        )
+        for candidate_id, score in before.items()
+    }
+    for change in diff.ranking_changes:
+        assert change.before_score == pytest.approx(before[change.candidate_id].total)
+        assert change.after_score == pytest.approx(after[change.candidate_id], abs=1e-9)
+    assert before["act_propose_terms"].total > before["act_counter_perpetual"].total
+    assert after["act_counter_perpetual"] > after["act_propose_terms"]
+
+
+def test_relationship_risk_is_documented_as_safety_polarity() -> None:
+    description = intelligence.ObjectiveWeights.model_fields["relationship_risk"].description or ""
+    assert "higher-is-safer" in description
+    assert "1 - risk" in description
+
+
+def test_fixtures_use_only_fictional_brands() -> None:
+    real_brands = [
+        "Gymshark",
+        "Celsius",
+        "Nike",
+        "SKIMS",
+        "GNC",
+        "Cal AI",
+        "5-Hour Energy",
+        "Darc Sport",
+        "BetterMe",
+        "Teveo",
+        "Eato",
+        "Alpha Lion",
+        "AYBL",
+    ]
+    for path in FIXTURES.glob("*.json"):
+        text = path.read_text(encoding="utf-8")
+        for brand in real_brands:
+            assert brand not in text, f"real brand {brand!r} found in {path.name}"

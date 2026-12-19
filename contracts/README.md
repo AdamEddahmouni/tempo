@@ -30,7 +30,7 @@ python scripts/export_schemas.py
 
 | Path | Contents |
 |---|---|
-| `schemas/` | Generated JSON Schemas (40 contracts) + `index.json` |
+| `schemas/` | Generated JSON Schemas (41 contracts) + `index.json` |
 | `fixtures/` | Versioned example payloads used by every workstream |
 
 ## Fixture registry
@@ -46,9 +46,29 @@ python scripts/export_schemas.py
 | `dataset_manifest_example.json` | `DatasetManifest` | Frozen-dataset metadata for leakage control |
 | `prediction_record_example.json` | `PredictionRecord` | One system's stored output |
 | `eval_report_example.json` | `EvalReport` | Internal benchmark report shape (illustrative values only) |
+| `decision_diff_example.json` | `DecisionDiff` | Preference-only diff: same state hash, new weights version, rank flip |
+| `scenario_spec_insufficient_evidence.json` | `ScenarioSpec` | Abstention with zero hidden blockers |
+| `scenario_spec_healthy_wait.json` | `ScenarioSpec` | Healthy wait with no active blocker |
+| `scenario_spec_adaptation.json` | `ScenarioSpec` | Revision-driven and feedback-driven adaptation |
 | `operations_queue_response.json` | `OperationsQueueResponse` | Frontend queue fixture |
 
 Fixtures are structural examples, **not benchmark results**. The evaluation report fixture is explicitly labeled illustrative and must never be cited as performance.
+
+## Refinement 1 compatibility notes (2026-12-18)
+
+All changes are additive or relaxations within `schema_version = 1`; nothing was renamed, removed or retyped.
+
+- **`relationship_risk` polarity:** the normalized value is relationship *safety* (`1 - risk`); higher is safer. The field name is kept for v1 compatibility, and the UI must label it "Relationship safety (higher = safer)". Do not mix raw risk and safety in one additive score.
+- **`Claim.party` and `Claim.modality`:** optional, but producers should populate them. Represent competing stakeholder positions as one claim per party (proposed / agreed / rejected / hearsay_relay / stated_fact / retracted) instead of blending values. Authority remains fact-specific.
+- **`ScenarioSpec.hidden_blockers` may be empty.** `expected_status` carries the ground truth: `diagnosed`, `insufficient_evidence` (abstain) or `no_active_blocker` (healthy wait). Never insert a placeholder blocker to satisfy validation.
+- **Post-revision / post-feedback action sets** are required whenever `revision_event_index` or `feedback_event` is present, so factual and preference adaptation are measured separately.
+- **`BlockerHypothesis.causal_role` and `sub_code`:** optional. Use `symptom` for silence/delay that is explained by a substantive blocker, and `root_cause` / `interacting_root` for what actually must be resolved.
+- **`Decision.engine_mode`:** `full`, `rules_only` or `partial`; any degraded mode must list `degraded_reasons`. Never present a degraded decision as a full one.
+- **`ActionCandidate.approval_tier` / `requires_creator_consent`:** optional badges for the human-approval workflow. No action is ever sent.
+- **`DealDetailResponse.latest_decision_id`** enables read-only retrieval of the current decision; `FeedbackResponse.diff` and `DecisionDiffResponse` expose diffs after feedback.
+- **Enum values are additive.** New `BlockerCode`, `ActionType` and `DiagnosisStatus` members may appear in later refinements; consumers should handle unknown-but-valid values gracefully rather than assuming the set is frozen.
+- **Draft message convention:** `ActionCandidate.params.draft_message` holds any prepared outbound text. It is simulated only.
+- **Held-out corpus:** not stored here. W4 owns and freezes it outside shared checkouts; only its manifest may be shared.
 
 ## Consumers
 

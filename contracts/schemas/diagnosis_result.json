@@ -11,7 +11,9 @@
         "budget_mismatch",
         "payment_issue",
         "scheduling_deadline",
-        "internal_approval"
+        "internal_approval",
+        "explicit_rejection",
+        "conflicting_information"
       ],
       "title": "BlockerCode",
       "type": "string"
@@ -19,6 +21,18 @@
     "BlockerHypothesis": {
       "additionalProperties": false,
       "properties": {
+        "causal_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CausalRole"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "root_cause, interacting_root, secondary_consequence, symptom, contributing_factor, unknown_insufficient_evidence or terminal_non_stall"
+        },
         "code": {
           "$ref": "#/$defs/BlockerCode"
         },
@@ -46,6 +60,19 @@
           },
           "title": "Rule Signals",
           "type": "array"
+        },
+        "sub_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional fine-grained taxonomy label, e.g. terms_usage_rights_scope",
+          "title": "Sub Code"
         }
       },
       "required": [
@@ -56,10 +83,25 @@
       "title": "BlockerHypothesis",
       "type": "object"
     },
+    "CausalRole": {
+      "description": "Orthogonal to the blocker category: explains what kind of factor it is.",
+      "enum": [
+        "root_cause",
+        "interacting_root",
+        "secondary_consequence",
+        "symptom",
+        "contributing_factor",
+        "unknown_insufficient_evidence",
+        "terminal_non_stall"
+      ],
+      "title": "CausalRole",
+      "type": "string"
+    },
     "DiagnosisStatus": {
       "enum": [
         "diagnosed",
-        "insufficient_evidence"
+        "insufficient_evidence",
+        "no_active_blocker"
       ],
       "title": "DiagnosisStatus",
       "type": "string"

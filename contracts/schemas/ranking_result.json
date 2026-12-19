@@ -59,6 +59,7 @@
           "type": "number"
         },
         "relationship_risk": {
+          "description": "Relationship-safety score with higher-is-safer polarity: the normalized value encodes 1 - risk (1 = collaborative and trust-preserving, 0 = bridge-burning). The v1 field name is retained for compatibility; the UI must label it 'Relationship safety (higher = safer)'.",
           "maximum": 1,
           "minimum": 0,
           "title": "Relationship Risk",

@@ -7,6 +7,13 @@
   "branch_pattern": "wp/<workstream>-<slug>",
   "worktree_root": ".worktrees/",
   "contract_change_process": "Open a contract change against W0-owned paths, bump schema_version on breaking changes, run backend tests, and notify dependent workstreams before merging.",
+  "heldout_custody": {
+    "owner": "W4",
+    "development_data_owner": "W3",
+    "rule": "W4 authors and freezes the independent held-out corpus. Raw held-out scenarios and answers are never stored in shared checkouts or the public repository during the build; only a DatasetManifest (hash, counts, template families) is shared.",
+    "access": "Held-out answers are limited to the founder and the W4 custody agent. Implementation agents (W1, W2, W3, W5, W6, W7) must never read them while optimizing.",
+    "leakage_control": "Template families are disjoint across splits; paraphrased variants of a dev family are treated as the same family."
+  },
   "workstreams": [
     {
       "id": "W0",
@@ -163,14 +170,14 @@
         },
         {
           "id": "W3-T3",
-          "deliverable": "Frozen dev/test dataset with manifest and template-family separation",
+          "deliverable": "Frozen dev dataset with manifest and template families disjoint from W4's held-out corpus",
           "depends_on": ["W3-T2", "W4-T1"]
         }
       ],
       "acceptance": [
         "Ground truth exists by construction, not hand-labeling",
         "No template family spans dev and test",
-        "Dataset hash and split counts are recorded"
+        "Dev dataset hash and split counts are recorded; held-out data is not authored here"
       ],
       "estimated_effort_hours": 6,
       "required_capabilities": ["data generation", "domain modeling", "adversarial thinking"],
@@ -186,13 +193,14 @@
         "backend/app/eval/metrics.py",
         "backend/app/eval/report.py",
         "backend/tests/eval/**",
-        "docs/EVALUATION.md"
+        "docs/EVALUATION.md",
+        "held-out corpus custody (private location, outside shared checkouts)"
       ],
       "preserves": ["PredictionRecord, MetricResult, EvalReport contracts"],
       "entry_tasks": [
         {
           "id": "W4-T1",
-          "deliverable": "Split custody, leakage policy and frozen held-out set",
+          "deliverable": "Split custody, leakage policy, and independently authored frozen held-out corpus",
           "depends_on": ["W0-T1"]
         },
         {

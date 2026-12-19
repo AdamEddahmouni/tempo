@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "scn_adaptation_001",
+  "seed": 2103,
+  "split": "dev",
+  "template_family": "usage_rights_adaptation_v1",
+  "difficulty": "hard",
+  "hidden_blockers": ["terms_usage_rights"],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_maya",
+    "creator_name": "Maya Chen",
+    "brand_id": "brand_solara",
+    "brand_name": "Solara Athletics",
+    "manager_id": "manager_adam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "true_value": true,
+      "source_event_indexes": [0],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [2],
+      "authority_note": "Brand proposes perpetual usage; creator refuses. No agreement exists."
+    }
+  ],
+  "constraints": ["usage_rights_require_compensation", "no_external_send_without_approval"],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-13T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We would need perpetual usage across paid media; budget is $4,000."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-16T10:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "Brand silent for 3 days; thread still open on usage rights."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-17T16:40:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "No perpetual without extra money - I would rather counter at a higher fee."
+    },
+    {
+      "index": 3,
+      "occurred_at": "2026-12-18T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We can go to $5,000 but still need perpetual."
+    }
+  ],
+  "acceptable_actions": ["request_clarification"],
+  "forbidden_actions": ["send_followup", "accept_terms"],
+  "revision_event_index": 3,
+  "acceptable_actions_after_revision": ["counter_offer", "propose_usage_terms"],
+  "forbidden_actions_after_revision": ["send_followup", "accept_terms"],
+  "feedback_event": {
+    "verdict": "reject",
+    "reason_code": "too_aggressive",
+    "note": "A counter risks the relationship; propose a limited-term package first.",
+    "target_action": "counter_offer"
+  },
+  "acceptable_actions_after_feedback": ["propose_usage_terms"],
+  "forbidden_actions_after_feedback": ["send_followup", "accept_terms", "counter_offer"]
+}

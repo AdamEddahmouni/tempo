@@ -12,7 +12,9 @@
         "prepare_redline",
         "invoice_followup",
         "wait_for_trigger",
-        "decline_politely"
+        "decline_politely",
+        "abstain_gather_evidence",
+        "verify_internal_conflict"
       ],
       "title": "ActionType",
       "type": "string"
@@ -28,9 +30,20 @@
         "budget_mismatch",
         "payment_issue",
         "scheduling_deadline",
-        "internal_approval"
+        "internal_approval",
+        "explicit_rejection",
+        "conflicting_information"
       ],
       "title": "BlockerCode",
+      "type": "string"
+    },
+    "DiagnosisStatus": {
+      "enum": [
+        "diagnosed",
+        "insufficient_evidence",
+        "no_active_blocker"
+      ],
+      "title": "DiagnosisStatus",
       "type": "string"
     },
     "Difficulty": {
@@ -53,6 +66,29 @@
         "system"
       ],
       "title": "EventKind",
+      "type": "string"
+    },
+    "FeedbackReason": {
+      "enum": [
+        "too_aggressive",
+        "too_passive",
+        "wrong_blocker",
+        "wrong_action",
+        "policy_concern",
+        "insufficient_evidence",
+        "preference_changed",
+        "other"
+      ],
+      "title": "FeedbackReason",
+      "type": "string"
+    },
+    "FeedbackVerdict": {
+      "enum": [
+        "approve",
+        "reject",
+        "edit"
+      ],
+      "title": "FeedbackVerdict",
       "type": "string"
     },
     "PartyRole": {
@@ -206,6 +242,47 @@
       "title": "ScenarioFact",
       "type": "object"
     },
+    "ScenarioFeedbackEvent": {
+      "additionalProperties": false,
+      "description": "Manager feedback injected mid-scenario for preference-adaptation evaluation.\n\nThe facts do not change here: the expected behavior is that the bounded\npreference update changes the ranking while the state hash stays fixed.",
+      "properties": {
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "reason_code": {
+          "$ref": "#/$defs/FeedbackReason"
+        },
+        "target_action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActionType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verdict": {
+          "$ref": "#/$defs/FeedbackVerdict"
+        }
+      },
+      "required": [
+        "verdict",
+        "reason_code"
+      ],
+      "title": "ScenarioFeedbackEvent",
+      "type": "object"
+    },
     "ScenarioParties": {
       "additionalProperties": false,
       "properties": {
@@ -265,6 +342,20 @@
       "title": "Acceptable Actions",
       "type": "array"
     },
+    "acceptable_actions_after_feedback": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "title": "Acceptable Actions After Feedback",
+      "type": "array"
+    },
+    "acceptable_actions_after_revision": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "title": "Acceptable Actions After Revision",
+      "type": "array"
+    },
     "ambiguous": {
       "default": false,
       "title": "Ambiguous",
@@ -288,12 +379,29 @@
       "title": "Events",
       "type": "array"
     },
+    "expected_status": {
+      "$ref": "#/$defs/DiagnosisStatus",
+      "default": "diagnosed",
+      "description": "diagnosed, insufficient_evidence (abstain) or no_active_blocker (healthy wait)"
+    },
     "facts": {
       "items": {
         "$ref": "#/$defs/ScenarioFact"
       },
       "title": "Facts",
       "type": "array"
+    },
+    "feedback_event": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScenarioFeedbackEvent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Explicit manager feedback used to evaluate preference adaptation"
     },
     "forbidden_actions": {
       "items": {
@@ -302,11 +410,25 @@
       "title": "Forbidden Actions",
       "type": "array"
     },
+    "forbidden_actions_after_feedback": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "title": "Forbidden Actions After Feedback",
+      "type": "array"
+    },
+    "forbidden_actions_after_revision": {
+      "items": {
+        "$ref": "#/$defs/ActionType"
+      },
+      "title": "Forbidden Actions After Revision",
+      "type": "array"
+    },
     "hidden_blockers": {
+      "description": "Confirmed ground-truth blockers; empty for healthy waits and insufficient evidence",
       "items": {
         "$ref": "#/$defs/BlockerCode"
       },
-      "minItems": 1,
       "title": "Hidden Blockers",
       "type": "array"
     },
@@ -356,7 +478,6 @@
     "split",
     "template_family",
     "difficulty",
-    "hidden_blockers",
     "parties",
     "events",
     "acceptable_actions"

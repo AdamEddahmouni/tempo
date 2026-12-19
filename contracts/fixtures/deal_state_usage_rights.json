@@ -20,6 +20,8 @@
       "predicate": "perpetual",
       "value": true,
       "status": "conflicting",
+      "modality": "proposed",
+      "party": "brand",
       "confidence": 0.6,
       "evidence": [
         {
@@ -47,6 +49,8 @@
       "predicate": "compensation_cents",
       "value": 0,
       "status": "inferred",
+      "modality": "proposed",
+      "party": "brand",
       "confidence": 0.55,
       "evidence": [
         {
@@ -68,6 +72,8 @@
       "predicate": "duration_days",
       "value": 90,
       "status": "conflicting",
+      "modality": "proposed",
+      "party": "brand",
       "confidence": 0.65,
       "evidence": [
         {
@@ -78,7 +84,7 @@
         },
         {
           "event_id": "evt_004",
-          "quote": "90 days exclusivity blocks the Gymshark renewal",
+          "quote": "90 days exclusivity blocks the Northpeak Gear renewal",
           "supports": false,
           "rationale": "Creator reports a conflicting active deal"
         }
@@ -95,6 +101,8 @@
       "predicate": "cents",
       "value": 420000,
       "status": "verified",
+      "modality": "stated_fact",
+      "party": "brand",
       "confidence": 0.8,
       "evidence": [
         {
@@ -116,6 +124,8 @@
       "predicate": "waiting_on",
       "value": "brand",
       "status": "verified",
+      "modality": "stated_fact",
+      "party": "system",
       "confidence": 0.9,
       "evidence": [
         {
@@ -141,7 +151,7 @@
     {
       "field": "exclusivity.duration_days",
       "claim_ids": ["claim_exclusivity_days"],
-      "summary": "Brand proposes 90 days; creator's max is 30 and an active Gymshark deal conflicts.",
+      "summary": "Brand proposes 90 days; creator's max is 30 and an active Northpeak Gear deal conflicts.",
       "resolution": "Do not accept 90 days without creator and manager approval."
     }
   ],
@@ -173,12 +183,12 @@
       "kind": "contract_review",
       "owner": "manager",
       "status": "blocked",
-      "summary": "90-day activewear exclusivity conflicts with the creator's Gymshark renewal",
+      "summary": "90-day activewear exclusivity conflicts with the creator's Northpeak Gear renewal",
       "due_at": null,
       "evidence": [
         {
           "event_id": "evt_004",
-          "quote": "90 days exclusivity blocks the Gymshark renewal",
+          "quote": "90 days exclusivity blocks the Northpeak Gear renewal",
           "supports": true
         }
       ]

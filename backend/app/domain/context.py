@@ -202,6 +202,21 @@ class ClaimStatus(str, Enum):
     UNKNOWN = "unknown"
 
 
+class ClaimModality(str, Enum):
+    """What kind of assertion a claim represents.
+
+    Separating a proposal from an agreed term (or a hearsay relay from a direct
+    statement) is required for fact-specific authority decisions.
+    """
+
+    PROPOSED = "proposed"
+    AGREED = "agreed"
+    REJECTED = "rejected"
+    HEARSAY_RELAY = "hearsay_relay"
+    STATED_FACT = "stated_fact"
+    RETRACTED = "retracted"
+
+
 class Claim(ContractModel):
     """One structured assertion extracted from the deal's evidence.
 
@@ -217,6 +232,17 @@ class Claim(ContractModel):
     predicate: str = Field(min_length=1, description="e.g. perpetual, cents, duration_days")
     value: JsonValue
     status: ClaimStatus
+    modality: ClaimModality | None = Field(
+        default=None,
+        description="proposed, agreed, rejected, hearsay_relay, stated_fact or retracted",
+    )
+    party: PartyRole | None = Field(
+        default=None,
+        description=(
+            "Stakeholder asserting this position. Represent competing positions as one "
+            "claim per party rather than blending them into a single value."
+        ),
+    )
     confidence: float = Field(ge=0, le=1)
     evidence: list[EvidenceRef] = Field(default_factory=list)
     authority: str | None = Field(

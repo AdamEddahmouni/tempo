@@ -88,7 +88,21 @@ publication commit names its source checkpoint in its message.
 - Internal evaluations are **not** official OVO Arena scores.
 - Experimental Adaption capabilities are not release-qualified.
 
-## 7. Incremental publication workflow
+## 7. Repository metadata proposal
+
+These settings are prepared but not applied without owner confirmation.
+
+| Setting | Proposed value |
+|---|---|
+| Description | `Tempo - adaptive deal intelligence for creator-brand partnerships. OVO Hack 48 Track 3, simulated human-reviewed prototype.` |
+| Topics | `ovo-hack-48`, `hackathon`, `tempo`, `deal-intelligence`, `creator-economy`, `fastapi`, `react`, `typescript`, `sqlite`, `adaption-labs`, `human-in-the-loop` |
+| Social preview | [`social-preview.png`](social-preview.png) (1280×640, regenerate with `make_social_preview.py`) |
+| Local remote URL | Still uses the old `adaptive-deal-intelligence` name, which GitHub redirects to `tempo`; update only with owner confirmation |
+
+The repository has already been renamed to `tempo` on GitHub. No visibility or
+licence change is proposed.
+
+## 8. Incremental publication workflow
 
 W8 remains the authoritative product-integration branch. W7, W11-R2, W14, W4-R4,
 W9 and W10 checkpoints are not merged into `main` independently. When W8 produces a
@@ -100,7 +114,7 @@ new qualified checkpoint:
 4. Re-run the verification suite.
 5. Push normally (never force) and verify the remote commit.
 
-## 8. Publication readiness checklist
+## 9. Publication readiness checklist
 
 - [x] Remote audit and history relationship established
 - [x] Safety audit of tree and newly reachable history

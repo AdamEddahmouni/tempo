@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_009",
+  "seed": 1848842493,
+  "split": "dev",
+  "template_family": "compound_legal_scope_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "contract_legal",
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_14",
+    "creator_name": "Noah Bennett",
+    "brand_id": "brand_dev_14",
+    "brand_name": "Stratos Retail",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "legal",
+      "predicate": "ai_training_clause",
+      "true_value": true,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        2
+      ],
+      "authority_note": "Unsigned legal boilerplate conflicts with creator IP/likeness policy."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:800000",
+    "policy_ai_likeness_training",
+    "creator_consent_required"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Commercial terms look great at $12,000 with 90-day paid usage. Sending standard legal paper over shortly."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Draft Section 9.3: All deliverables are work-for-hire owned by Company; Company may train generative AI models and produce synthetic voice or likeness variants in perpetuity without further compensation."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Absolutely no AI voice training and I keep underlying copyright — fix that clause or I'm out."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

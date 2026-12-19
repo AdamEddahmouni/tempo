@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_022",
+  "deal_id": "deal_dev_022",
+  "seed": 1918714519,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Intermediary Media Agency 'Ghosting Upward' for End Client Sign-Off",
+  "summary": "Third-party media rep hasn't answered for 5 days because end-client brand director is slow to approve creator casting.",
+  "archetype_id": "A03",
+  "template_family": "symptom_internal_approval_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "misleading_symptom"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "brand_internal_approval"
+  ],
+  "causal_roles": {
+    "internal_approval": "root_cause",
+    "communication_silence": "symptom"
+  },
+  "symptoms": [
+    "5 days without agency reply"
+  ],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:450000",
+    "policy_followup_cadence"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "send_followup",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "send_followup": "tier_b_external_info",
+    "request_clarification": "tier_b_external_info",
+    "wait_for_trigger": "tier_a_internal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "forwarded the deck to the end client's brand director — waiting on their final casting nod",
+      "supports": true,
+      "target": "blocker:internal_approval",
+      "rationale": "Agency intermediary lacks unilateral sign-off authority."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "proposed_fee",
+      "cents": 470000,
+      "event_index": 0,
+      "formatted_text": "$4,700"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

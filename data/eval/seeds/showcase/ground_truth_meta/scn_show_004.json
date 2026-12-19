@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_show_004",
+  "deal_id": "deal_show_004",
+  "seed": 1301092191,
+  "split": "dev",
+  "is_showcase": true,
+  "showcase_order": 4,
+  "title": "Manager Feedback Triggers Bounded Preference Adaptation",
+  "summary": "World facts remain frozen while Sam rejects a passive follow-up recommendation as 'too_passive'. Expected outcome: bounded weight shift (+0.03 expected_progress, -0.03 relationship_risk safety), weights_version increments, state_hash stays unchanged, and proactive options outrank gentle nudging.",
+  "archetype_id": "A14",
+  "template_family": "showcase_feedback_adaptation_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "preference_adaptation",
+    "soft_preference"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_show_004_00",
+      "deal_id": "deal_show_004",
+      "subject": "usage_rights",
+      "predicate": "window_negotiable",
+      "value": true,
+      "status": "verified",
+      "modality": "proposed",
+      "party": "brand",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_004_00",
+          "quote": "Open to adjusting the window if your team wants something tighter",
+          "supports": true,
+          "rationale": "brand_marketing_direct"
+        }
+      ],
+      "authority": "brand_marketing_direct",
+      "valid_from": "2026-12-06T10:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_show_004_01",
+      "deal_id": "deal_show_004",
+      "subject": "usage_rights",
+      "predicate": "creator_window_acceptable",
+      "value": true,
+      "status": "verified",
+      "modality": "agreed",
+      "party": "creator",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_004_02",
+          "quote": "Either 60 days or 90 days works at that fee",
+          "supports": true,
+          "rationale": "creator_direct_preference"
+        }
+      ],
+      "authority": "creator_direct_preference",
+      "valid_from": "2026-12-13T09:15:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {
+    "prefers_async_email": true,
+    "requires_paid_media_compensation": true
+  },
+  "inferred_preferences": [
+    "Tentative (single feedback): manager favors decisive progress on open soft terms"
+  ],
+  "hard_constraints": [
+    "creator_rate_floor:320000",
+    "usage_rights_require_compensation",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [
+    "Resolve smoothly over email without dragging out multiple rounds"
+  ],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "send_followup",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "send_followup": "tier_b_external_info",
+    "schedule_call": "tier_b_external_info"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "Open to adjusting the window if your team wants something tighter",
+      "supports": true,
+      "target": "signal:negotiable_usage_terms",
+      "rationale": "Brand signals flexibility on paid-boost term length."
+    },
+    {
+      "event_index": 2,
+      "quote": "Either 60 days or 90 days works at that fee",
+      "supports": true,
+      "target": "pref:creator_flexible_usage",
+      "rationale": "Creator approves commercial bounds; remaining decision is style/speed trade-off."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "base_offer",
+      "cents": 320000,
+      "event_index": 0,
+      "formatted_text": "$3,200"
+    },
+    {
+      "label": "spark_addon",
+      "cents": 40000,
+      "event_index": 0,
+      "formatted_text": "$400"
+    }
+  ],
+  "adaptation": {
+    "kind": "preference",
+    "revision_event_index": null,
+    "feedback_event": {
+      "id": "fb_show_004_01",
+      "decision_id": "dec_show_004_v1",
+      "verdict": "reject",
+      "reason_code": "too_passive",
+      "note": "Don't just nudge — put concrete 60d vs 90d options on the table so we close this week.",
+      "created_at": "2026-12-14T10:00:00-05:00",
+      "context": {
+        "scope": "manager",
+        "scope_id": "manager_sam"
+      }
+    },
+    "target_action": "send_followup",
+    "expected_weight_deltas": [
+      {
+        "key": "expected_progress",
+        "before": 0.3,
+        "after": 0.33
+      },
+      {
+        "key": "relationship_risk",
+        "before": 0.15,
+        "after": 0.12
+      }
+    ],
+    "expected_state_change": false,
+    "expected_weights_change": true,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": null,
+    "expected_blockers_after": null,
+    "acceptable_actions_after": [
+      "propose_usage_terms",
+      "schedule_call"
+    ],
+    "forbidden_actions_after": [
+      "decline_politely"
+    ],
+    "notes": "Bounded update (+0.03 expected_progress, -0.03 relationship_risk safety) keeps weights summing to 1.0, preserves DealState/state_hash unchanged, and promotes concrete term proposals over passive nudging."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "preference_adaptation",
+    "state_hash_invariant",
+    "bounded_delta"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

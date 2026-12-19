@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_036",
+  "seed": 37958523,
+  "split": "dev",
+  "template_family": "payment_clock_dispute_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "payment_issue",
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_05",
+    "creator_name": "Sofia Alvarez",
+    "brand_id": "brand_dev_14",
+    "brand_name": "Stratos Retail",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "payment",
+      "predicate": "is_overdue",
+      "true_value": true,
+      "source_event_indexes": [
+        0,
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Final $2,400 past Net 45 trigger."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:320000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-09-01T09:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Executed SOW ($4,800 total; final $2,400 Net 45 post-live; 60-day paid Spark Ad license expiring Oct 31)."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-15T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Final $2,400 invoice is now 60 days past Oct 16 due date — AND I just spotted Stratos still boosting Sofia's video on TikTok Ads 45 days past the Oct 31 license expiry!"
+    }
+  ],
+  "acceptable_actions": [
+    "invoice_followup",
+    "propose_usage_terms",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "wait_for_trigger",
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

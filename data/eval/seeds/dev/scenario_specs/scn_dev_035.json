@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_035",
+  "seed": 1220014849,
+  "split": "dev",
+  "template_family": "payment_clock_dispute_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "payment_issue"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_12",
+    "creator_name": "Zoe Mercer",
+    "brand_id": "brand_dev_27",
+    "brand_name": "Driftwood Audio",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "payment",
+      "predicate": "is_overdue",
+      "true_value": false,
+      "source_event_indexes": [
+        0,
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Dec 7 + 30d = Jan 6 due date; Day 11 is NOT overdue."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:280000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-11-06T09:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Signed SOW ($3,200; W-9 already cleared). Payment clause: Net 30 upon agency receipt of client funds."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "payment_update",
+      "actor": "brand",
+      "text": "Client funds cleared into our intermediary account today (Dec 7); starting Net 30 payout clock now."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-18T12:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Wait, I posted Nov 6 — why haven't I been paid yet? Should we threaten a late fee?"
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "wait_for_trigger",
+    "invoice_followup"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

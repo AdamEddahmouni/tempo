@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_10",
+    "name": "Jade Foster",
+    "niche": "cycling",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@jaderides",
+        "followers": 167000
+      }
+    ],
+    "rate_floor_cents": 340000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_17",
+    "name": "Peakline Apparel",
+    "category": "athleisure",
+    "contacts": [
+      {
+        "name": "Taylor Brooks",
+        "email": "taylor@peakline.example",
+        "role": "brand_manager"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_043",
+    "creator_id": "creator_dev_10",
+    "brand_id": "brand_dev_17",
+    "title": "Peakline Apparel x Jade Foster - Carve-Out Resolution",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 400000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d43_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-01-29T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": {
+        "category": "activewear",
+        "duration_days": 90,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-10T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_043_00",
+      "deal_id": "deal_dev_043",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:taylor@peakline.example",
+      "actor": "brand",
+      "raw_text": "Draft for $4,000 organic includes 90-day broad activewear exclusivity.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_043_01",
+      "deal_id": "deal_dev_043",
+      "occurred_at": "2026-12-06T09:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Blocks my Northpeak Gear renewal unless capped at 30 days and narrowed away from cycling jerseys.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_043_02",
+      "deal_id": "deal_dev_043",
+      "occurred_at": "2026-12-10T16:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:taylor@peakline.example",
+      "actor": "brand",
+      "raw_text": "Legal approved narrowing exclusivity to 30 days on compression socks only, explicitly excluding Northpeak Gear.",
+      "metadata": {}
+    }
+  ]
+}

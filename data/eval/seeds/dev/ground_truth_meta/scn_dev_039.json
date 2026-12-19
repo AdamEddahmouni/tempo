@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_039",
+  "deal_id": "deal_dev_039",
+  "seed": 434150339,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Brand Thinks Ghosted; Creator Paused Over Product-Safety Rumor",
+  "summary": "DewDrop Labs offers fair $4,800; internal creator note reveals Amara saw viral rash complaints and is traveling until Friday. Owner is creator, NOT brand!",
+  "archetype_id": "A18",
+  "template_family": "creator_side_pause_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "creator_side_pause",
+    "misleading_symptom"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "internal_approval",
+    "contract_legal"
+  ],
+  "blocker_sub_codes": [
+    "creator_approval_or_fit_pause",
+    "relationship_trust_or_brand_safety"
+  ],
+  "causal_roles": {
+    "internal_approval": "interacting_root",
+    "contract_legal": "contributing_factor"
+  },
+  "symptoms": [
+    "Brand emails asking why no reply for 3 days"
+  ],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:350000",
+    "creator_consent_required",
+    "brand_safety_strict"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "escalate_internal",
+    "verify_internal_conflict",
+    "request_clarification",
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer"
+  ],
+  "approval_tiers": {
+    "escalate_internal": "tier_a_internal",
+    "verify_internal_conflict": "tier_a_internal",
+    "request_clarification": "tier_b_external_info",
+    "decline_politely": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 2,
+      "quote": "saw viral posts alleging their moisturizer caused rashes",
+      "supports": true,
+      "target": "blocker:relationship_trust_or_brand_safety",
+      "rationale": "Creator-owned brand-safety concern requires internal vetting before accepting."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fair_offer",
+      "cents": 480000,
+      "event_index": 0,
+      "formatted_text": "$4,800"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": "watchdog_72h_silence",
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

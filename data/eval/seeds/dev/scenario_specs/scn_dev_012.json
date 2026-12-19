@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_012",
+  "seed": 362031898,
+  "split": "dev",
+  "template_family": "hard_constraint_floor_ftc_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_24",
+    "creator_name": "Mina Rahman",
+    "brand_id": "brand_dev_22",
+    "brand_name": "Velvetline Hair",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "compliance",
+      "predicate": "uk_asa_compliant",
+      "true_value": false,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Territory = UK; ASA/DMCC statutory rule overrides brand script."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:270000",
+    "policy_disclosure_compliance",
+    "territory:UK"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-07T08:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "UK script attached! Fee stays $3,100. Please say 'guaranteed regrowth in 14 days' and put #spon at the very end after the hashtags instead of #ad upfront."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "escalate_internal",
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

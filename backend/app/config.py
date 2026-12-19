@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import os
 
-PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "Adaptive Deal Intelligence")
-PRODUCT_SHORT_NAME = os.environ.get("PRODUCT_SHORT_NAME", "ADI")
-PRODUCT_TAGLINE = "The adaptive deal intelligence workspace for creator partnerships."
+PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "Tempo")
+PRODUCT_SHORT_NAME = os.environ.get("PRODUCT_SHORT_NAME", "Tempo")
+PRODUCT_TAGLINE = "The right move, at the right time."
 
 API_PREFIX = "/api"
 API_VERSION = "v1"

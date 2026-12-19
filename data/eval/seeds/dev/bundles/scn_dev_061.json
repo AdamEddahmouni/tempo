@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_19",
+    "name": "Owen Gallagher",
+    "niche": "camping",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@owensummits",
+        "followers": 198000
+      }
+    ],
+    "rate_floor_cents": 380000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "prefers_async_email": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_08",
+    "name": "Crestline Outdoors",
+    "category": "outdoor_apparel",
+    "contacts": [
+      {
+        "name": "Leo Martin",
+        "email": "legal@crestline.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_061",
+    "creator_id": "creator_dev_19",
+    "brand_id": "brand_dev_08",
+    "title": "Crestline Outdoors x Owen Gallagher - Explicit Escalation Preference",
+    "stage": "negotiation",
+    "status": "active",
+    "value_cents": 460000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d61_1",
+          "description": "1 YouTube integration",
+          "platform": "youtube",
+          "due_at": "2027-01-26T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "60d paid social add-on",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 60000,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T10:00:00-05:00",
+    "updated_at": "2026-12-08T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_061_00",
+      "deal_id": "deal_dev_061",
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:legal@crestline.example",
+      "actor": "brand",
+      "raw_text": "We're aligned at $4,600 ($4,000 base + $600 for 60d paid ads). Happy to finalize timing either over email or a quick 15-minute call tomorrow.",
+      "metadata": {}
+    }
+  ]
+}

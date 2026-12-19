@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "scn_show_001",
+  "seed": 445544414,
+  "split": "dev",
+  "template_family": "showcase_usage_rights_stall_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_show_nadia",
+    "creator_name": "Nadia Okafor",
+    "brand_id": "brand_show_luma",
+    "brand_name": "Luma Botanics",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 320000,
+      "source_event_indexes": [
+        0,
+        2
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Brand marketing states proposed total flat figure; finance PO budget line unconfirmed."
+    },
+    {
+      "subject": "usage_rights",
+      "predicate": "paid_media_compensation_cents",
+      "true_value": 0,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": 90000,
+      "conflicting_source_indexes": [
+        1
+      ],
+      "authority_note": "Unresolved commercial negotiation: brand asks $0 extra, manager quoted $900/6mo ($450/90d)."
+    },
+    {
+      "subject": "usage_rights",
+      "predicate": "duration_days",
+      "true_value": 180,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Brand requested 6-month paid social license; not yet agreed."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:280000",
+    "usage_rights_require_compensation",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-01T09:30:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hi Sam, we loved Nadia's morning ritual video. For our Winter Tonic launch we have $3,200 for 1 Reel and 3 Stories, including 6 months of Meta paid-media ads behind the post. Can we lock this before holiday cutoffs?"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-03T11:20:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Thanks Chris — Nadia is excited about Luma. Her $3,200 rate covers organic creation and posting; paid-media usage is quoted separately at $900 for 6 months (or $450 for 90 days). Does your team have a separate paid-social media line item?"
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-05T14:10:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Appreciate the breakdown. We were really hoping $3,200 covers the paid ads too — finance tracks creative and ad spend together on this launch and our PO template is already drafted as one flat line."
+    },
+    {
+      "index": 3,
+      "occurred_at": "2026-12-06T16:45:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I like the drink and would happily run paid ads for 90 days or 6 months, just not for free inside my organic rate. Happy to offer a lighter 90-day test tier if that helps their budget."
+    },
+    {
+      "index": 4,
+      "occurred_at": "2026-12-09T18:45:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply from brand for 74 hours. Deal marked stalled by inactivity rule."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

@@ -13,17 +13,27 @@ node_modules/
 dist/
 .vite/
 
-# Secrets and local state
+# Secrets, local databases, and private runtime state
 .env
 .env.*
 !.env.example
-backend/*.db
+*.pem
+*.key
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
 *.sqlite3
+.handoff/
 .freebuff/
 .worktrees/
 
 # Generated evaluation data (regenerate from seeds)
 data/eval/generated/
+
+# W4 sealed held-out evaluation corpus (truth + generators; never commit)
+data/eval/heldout/
 
 # OS / editor
 .DS_Store

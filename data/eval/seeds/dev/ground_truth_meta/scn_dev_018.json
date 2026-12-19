@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_018",
+  "deal_id": "deal_dev_018",
+  "seed": 795081160,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Gaming Brand Cap Cannot Fund Paid Media + 3 Videos",
+  "summary": "Mateo's floor is $5,500 organic; brand maxes out at $4,200 including paid amplification. Drop paid rights and trim to 1 YouTube segment or walk.",
+  "archetype_id": "A08",
+  "template_family": "budget_descope_zopa_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "budget_descope",
+    "compound_multi_blocker"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "budget_mismatch",
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "budget_ceiling_mismatch",
+    "terms_usage_rights_scope"
+  ],
+  "causal_roles": {
+    "budget_mismatch": "interacting_root",
+    "terms_usage_rights": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:550000",
+    "usage_rights_require_compensation"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "counter_offer",
+    "propose_usage_terms",
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "counter_offer": "tier_c_commercial_legal",
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "decline_politely": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "hard ceiling for Mateo's creator line is $4,200 total",
+      "supports": true,
+      "target": "blocker:budget_mismatch",
+      "rationale": "Hard cap sits $1,300 below creator base floor even before paid usage."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "hard_cap",
+      "cents": 420000,
+      "event_index": 0,
+      "formatted_text": "$4,200"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

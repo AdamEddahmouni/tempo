@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_026",
+  "deal_id": "deal_dev_026",
+  "seed": 1062993440,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Unanswered Product Availability & Brief Link",
+  "summary": "Kitchen brand gave budget ($3,300) and live date, but never sent product specs, tracking link, or confirmed whether vegetarian SKU is shipping.",
+  "archetype_id": "A04",
+  "template_family": "missing_info_intake_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "missing_info"
+  ],
+  "difficulty": "easy",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "missing_information"
+  ],
+  "blocker_sub_codes": [
+    "missing_required_info"
+  ],
+  "causal_roles": {
+    "missing_information": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:310000"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "request_clarification": "tier_b_external_info",
+    "send_followup": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "I'll send the brief, exact pan model, and promo code link once ready",
+      "supports": true,
+      "target": "blocker:missing_information",
+      "rationale": "Required brief parameters are missing; deal cannot move to contract."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 330000,
+      "event_index": 0,
+      "formatted_text": "$3,300"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

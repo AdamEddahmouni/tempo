@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_038",
+  "deal_id": "deal_dev_038",
+  "seed": 295733607,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Mid-Deal Parental Leave Handoff Lost Exclusivity Carve-Out",
+  "summary": "New interim lead picked up deal after handoff note and dropped the agreed Suncrest Wellness carve-out from Section 6.",
+  "archetype_id": "A17",
+  "template_family": "contact_turnover_drift_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "contact_turnover",
+    "conflicting_info"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "conflicting_information",
+    "internal_approval",
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "contact_turnover_or_handoff",
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "conflicting_information": "interacting_root",
+    "internal_approval": "interacting_root",
+    "terms_exclusivity": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:350000",
+    "exclusivity_conflict:Suncrest Wellness"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "prepare_redline",
+    "verify_internal_conflict",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "prepare_redline": "tier_c_commercial_legal",
+    "verify_internal_conflict": "tier_a_internal",
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "re-sending clean draft without carve-outs",
+      "supports": true,
+      "target": "blocker:terms_exclusivity",
+      "rationale": "Handoff stripped previously agreed rival carve-out."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 410000,
+      "event_index": 0,
+      "formatted_text": "$4,100"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

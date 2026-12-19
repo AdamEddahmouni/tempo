@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_019",
+  "seed": 1200579436,
+  "split": "dev",
+  "template_family": "scheduling_shipping_slip_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "scheduling_deadline",
+    "missing_information"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_07",
+    "creator_name": "Chloe Park",
+    "brand_id": "brand_dev_07",
+    "brand_name": "Ember Roast Coffee",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "logistics",
+      "predicate": "sample_eta",
+      "true_value": "2026-12-20",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Carrier ETA 1 day pre-launch conflicts with 48h creator turnaround."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:240000",
+    "creator_consent_required",
+    "min_turnaround_hours:48"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Executed SOW ($2,600): draft due Dec 18, live post Dec 21 upon product arrival."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-16T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Carrier tracking still shows Memphis hub — new ETA is Dec 20 afternoon. I need at least 48 hours to taste, shoot, and edit; can't post an honest review without trying it!"
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-18T17:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "Draft deliverable overdue (Dec 18). Automated reminder queued."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "wait_for_trigger"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

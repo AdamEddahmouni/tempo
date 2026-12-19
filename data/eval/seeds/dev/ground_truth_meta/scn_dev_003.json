@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_003",
+  "deal_id": "deal_dev_003",
+  "seed": 453410413,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Paid Search & Retail Display Buyout Request",
+  "summary": "Pet nutrition brand wants in-store QR screens and programmatic display running continuously on creator footage for a flat $3,100 meal-prep crossover.",
+  "archetype_id": "A01",
+  "template_family": "usage_single_paid_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "single_blocker"
+  ],
+  "difficulty": "easy",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:310000",
+    "usage_rights_require_compensation"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "loop the clip on end-cap store monitors and display banners continuously without renewal fees",
+      "supports": true,
+      "target": "blocker:terms_usage_rights",
+      "rationale": "Out-of-home retail display and continuous paid licensing requested at zero add-on fee."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "flat_offer",
+      "cents": 310000,
+      "event_index": 0,
+      "formatted_text": "$3,100"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "retail_ooh_usage",
+    "no_perpetual_keyword"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

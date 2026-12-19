@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B, Relay: mockup</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { padding: 20px; max-width: 1200px; margin: auto; }
+  .lane { display: grid; grid-template-columns: 170px repeat(8, minmax(0, 1fr)); gap: 4px; align-items: center; border-bottom: 1px solid var(--line); min-height: 84px; }
+  .head { min-height: 28px; font-size: 13px; color: var(--muted); }
+  .hold { padding: 8px 10px; border-radius: 6px; background: var(--surface); border: 2px solid var(--ink); font-size: 13.5px; }
+  .hold.b { border-color: var(--brand-party); } .hold.c { border-color: var(--creator-party); }
+  .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chain span.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  .scroll { overflow-x: auto; } .scroll > div { min-width: 760px; }
+</style>
+</head>
+<body>
+<div class="mockbar">Static concept mockup. Fixture data plus one illustrative row. Nothing is connected.</div>
+<header class="top"><strong data-brand></strong><span>Concept B: Relay. Organised by who is holding the deal up.</span></header>
+<main>
+  <h1>Whose move is it?</h1>
+  <p class="muted">Bar length is days waited. Lanes are the party that must act next.</p>
+  <div class="scroll"><div>
+    <div class="lane head"><span></span><span>Dec 12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span></div>
+    <div class="lane"><strong class="brandc">Brand</strong><div class="hold b" style="grid-column: 5 / 9">Solara: reply on usage and exclusivity, 3 days</div></div>
+    <div class="lane"><strong>You</strong><div class="hold" style="grid-column: 7 / 10">Push back or decline for Maya, due Dec 19</div></div>
+    <div class="lane"><strong class="creatorc">Creator</strong><div class="hold c" style="grid-column: 2 / 5">Illustrative: caption approval pending</div></div>
+  </div></div>
+  <h2 style="margin-top:28px">Why Maya and Solara cannot move</h2>
+  <div class="chain">
+    <span class="step">Usage scope agreed <span class="tag block">✕ Open</span></span><span aria-label="blocks">blocks</span>
+    <span class="step">Contract drafted</span><span aria-label="blocks">blocks</span>
+    <span class="step">Production from Jan 5</span><span aria-label="blocks">blocks</span><span class="step">Reels due Jan 10</span>
+  </div>
+  <p style="margin-top:12px"><button class="primary">Review next move</button></p>
+</main>
+<script src="brand.js"></script>
+</body>
+</html>

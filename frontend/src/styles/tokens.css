@@ -1,0 +1,119 @@
+/*
+ * Tempo Design System Tokens — Black, Charcoal & Violet Executive Workstation.
+ *
+ * Semantic discipline:
+ * - Surface elevation moves from obsidian (#09090d) -> recessed charcoal (#101018)
+ *   -> primary graphite (#151520) -> raised surface (#1d1d2c).
+ * - Colour communicates WHO (brand violet square, creator cyan circle),
+ *   WHETHER (block, warn, pass, info), or PRIMARY TEMPO ACTION (accent violet).
+ * - Type communicates WHOSE WORDS: serif (Newsreader) = verbatim quoted source;
+ *   sans (Schibsted Grotesk) = interface, analysis, and tabular figures.
+ * - All foreground/background pairs exceed WCAG 2.2 AA contrast (>= 4.5:1 text, >= 3:1 UI).
+ */
+@theme {
+  /* Two columns above 900px, single editorial column at 900px and below. */
+  --breakpoint-wide: 56.3125rem;
+
+  --color-*: initial;
+
+  /* Surfaces & depth */
+  --color-ground: #09090d;
+  --color-sunk: #101018;
+  --color-surface: #151520;
+  --color-elevated: #1d1d2c;
+  --color-hover: #252538;
+
+  /* Ink & typography */
+  --color-ink: #f4f3f8;
+  --color-muted: #a4a2ba;
+  --color-subtle: #8886a0;
+  --color-white: #ffffff;
+
+  /* Structural borders (line-strong >= 3.3:1 on surface) */
+  --color-line: #27273a;
+  --color-line-strong: #646488;
+
+  /* Tempo primary violet identity */
+  --color-accent: #7c3aed;
+  --color-accent-hover: #8b5cf6;
+  --color-accent-soft: #a78bfa;
+  --color-accent-bright: #c4b5fd;
+  --color-accent-bg: #1d1633;
+  --color-accent-border: #5b38b8;
+
+  /* Party encoding (shape + hue + luminance) */
+  --color-brand: #a78bfa;
+  --color-brand-bg: #21183a;
+  --color-brand-border: #6d45c9;
+  --color-creator: #38bdf8;
+  --color-creator-text: #7dd3fc;
+  --color-creator-bg: #0e2334;
+  --color-creator-border: #1e6088;
+
+  /* Status encoding (icon + word + colour) */
+  --color-block: #fca5a5;
+  --color-block-solid: #ef4444;
+  --color-block-bg: #2a1318;
+  --color-block-border: #7f222a;
+
+  --color-warn: #fcd34d;
+  --color-warn-solid: #f59e0b;
+  --color-warn-bg: #271d0a;
+  --color-warn-border: #784a0f;
+
+  --color-pass: #6ee7b7;
+  --color-pass-solid: #10b981;
+  --color-pass-bg: #0e261e;
+  --color-pass-border: #13654b;
+
+  --color-info: #c4b5fd;
+  --color-info-bg: #1d1730;
+  --color-info-border: #4c3396;
+
+  /* Verbatim quote highlight */
+  --color-mark: #3b2466;
+
+  /* Typography */
+  --font-sans: 'Schibsted Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-said: 'Newsreader Variable', Georgia, serif;
+
+  /* Type scale */
+  --text-*: initial;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.35;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.45;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.55;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.42;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.24;
+  --text-head: 2.0625rem;
+  --text-head--line-height: 1.1;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Motion tokens — intentional, state-communicating transitions */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-slow: 420ms;
+
+  /* Subtle elevation shadows for obsidian/graphite layering */
+  --shadow-sheet:
+    0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+    0 12px 32px -18px rgb(0 0 0 / 0.72);
+  --shadow-elevated:
+    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+    0 18px 40px -16px rgb(0 0 0 / 0.8);
+  --shadow-accent:
+    0 1px 0 0 rgb(196 181 253 / 0.14) inset,
+    0 14px 36px -18px rgb(124 58 237 / 0.32);
+  --shadow-dialog:
+    0 1px 0 0 rgb(255 255 255 / 0.08) inset,
+    0 32px 72px -12px rgb(0 0 0 / 0.88);
+}

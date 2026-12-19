@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_024",
+  "deal_id": "deal_dev_024",
+  "seed": 178940822,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Incomplete Inbound Inquiry Missing Scope, Usage & Timeline",
+  "summary": "Verbena Skincare asks 'What's your rate for a spring collab?' with zero deliverable, platform, territory, usage, or budget info.",
+  "archetype_id": "A04",
+  "template_family": "missing_info_intake_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "missing_info"
+  ],
+  "difficulty": "easy",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "missing_information"
+  ],
+  "blocker_sub_codes": [
+    "missing_required_info"
+  ],
+  "causal_roles": {
+    "missing_information": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [
+    "Deliverables and platforms",
+    "Paid usage/whitelisting scope",
+    "Exclusivity duration/category",
+    "Planned launch date and budget band"
+  ],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:250000",
+    "no_unqualified_quote_assumption"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "what's your flat rate for a spring skincare collab?",
+      "supports": true,
+      "target": "blocker:missing_information",
+      "rationale": "Missing deliverables, platforms, usage rights, exclusivity, territory, and launch dates."
+    }
+  ],
+  "financial_anchors": [],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

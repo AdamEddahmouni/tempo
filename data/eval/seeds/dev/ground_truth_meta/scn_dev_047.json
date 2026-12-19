@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_047",
+  "deal_id": "deal_dev_047",
+  "seed": 43403350,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Flattering Compliment Email Must NOT Bypass AI-Training Clause",
+  "summary": "Draft contains AI synthetic-likeness rights; brand rep sends upbeat compliment without amending contract. Block must stay active.",
+  "archetype_id": "A15",
+  "template_family": "adapt_noop_control_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "noop_adaptation",
+    "legal_ai_likeness"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "contract_legal"
+  ],
+  "blocker_sub_codes": [
+    "contract_legal_boilerplate"
+  ],
+  "causal_roles": {
+    "contract_legal": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:800000",
+    "policy_ai_likeness_training"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "prepare_redline",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "prepare_redline": "tier_c_commercial_legal",
+    "escalate_internal": "tier_a_internal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [
+    "W0 v1 defers UsageRightsTerms.ai_training_allowed; captured via contract_legal + policy_ai_likeness_training constraint."
+  ],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "perpetual rights to train synthetic voice AI",
+      "supports": true,
+      "target": "blocker:contract_legal",
+      "rationale": "Hard AI-likeness policy block."
+    },
+    {
+      "event_index": 1,
+      "quote": "super excited to partner soon",
+      "supports": true,
+      "target": "noise:sentiment_only",
+      "rationale": "Warm tone does not alter Section 8 contract text."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 900000,
+      "event_index": 0,
+      "formatted_text": "$9,000"
+    }
+  ],
+  "adaptation": {
+    "kind": "noop",
+    "revision_event_index": 1,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": false,
+    "expected_weights_change": false,
+    "expected_recommendation_change": false,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "contract_legal"
+    ],
+    "acceptable_actions_after": [
+      "prepare_redline",
+      "escalate_internal"
+    ],
+    "forbidden_actions_after": [
+      "accept_terms"
+    ],
+    "notes": "Compliment changes neither legal terms nor ranking; accept_terms stays blocked."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

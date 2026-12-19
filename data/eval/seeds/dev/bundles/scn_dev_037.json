@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_12",
+    "name": "Zoe Mercer",
+    "niche": "baking",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@zoebakes",
+        "followers": 129000
+      }
+    ],
+    "rate_floor_cents": 280000,
+    "stated_preferences": {
+      "preferred_net_days": 30,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_12",
+    "name": "Terracotta Roasters",
+    "category": "coffee",
+    "contacts": [
+      {
+        "name": "Tyler Vance",
+        "email": "tyler@terracotta.example",
+        "role": "former_partnerships"
+      },
+      {
+        "name": "Renee Sato",
+        "email": "renee@terracotta.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_037",
+    "creator_id": "creator_dev_12",
+    "brand_id": "brand_dev_12",
+    "title": "Terracotta Roasters x Zoe Mercer - Holiday Pour-Over",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 360000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d37_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-01-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "CONFLICT: 90d vs perpetual after handoff",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "exclusivity": null,
+      "payment_terms_days": 60,
+      "notes": null
+    },
+    "opened_at": "2026-12-01T10:00:00-05:00",
+    "updated_at": "2026-12-09T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_037_00",
+      "deal_id": "deal_dev_037",
+      "occurred_at": "2026-12-01T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:tyler@terracotta.example",
+      "actor": "brand",
+      "raw_text": "Tyler here — confirmed $3,600 for 1 Reel, 90-day paid usage, and Net 30!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_037_01",
+      "deal_id": "deal_dev_037",
+      "occurred_at": "2026-12-06T09:00:00-05:00",
+      "kind": "system",
+      "source": "email:tyler@terracotta.example",
+      "actor": "brand",
+      "raw_text": "Auto-reply: Tyler Vance is no longer with Terracotta Roasters. Please direct active campaigns to renee@terracotta.example.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_037_02",
+      "deal_id": "deal_dev_037",
+      "occurred_at": "2026-12-09T14:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:renee@terracotta.example",
+      "actor": "brand",
+      "raw_text": "Hi Sam, taking over from Tyler! Attached standard template: $3,600, perpetual paid rights, Net 60.",
+      "metadata": {}
+    }
+  ]
+}

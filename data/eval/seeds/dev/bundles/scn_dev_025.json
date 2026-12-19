@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_18",
+    "name": "Samira Patel",
+    "niche": "finance_edu",
+    "audience": [
+      {
+        "platform": "linkedin",
+        "handle": "@samiraclearmoney",
+        "followers": 118000
+      }
+    ],
+    "rate_floor_cents": 420000,
+    "stated_preferences": {
+      "disclosure_policy": "ftc_and_asa",
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_23",
+    "name": "Clearpath Books",
+    "category": "fintech_education",
+    "contacts": [
+      {
+        "name": "Sonia Bell",
+        "email": "compliance@clearpath.example",
+        "role": "compliance_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_025",
+    "creator_id": "creator_dev_18",
+    "brand_id": "brand_dev_23",
+    "title": "Clearpath Books x Samira Patel - Cross-Border Territory Check",
+    "stage": "qualifying",
+    "status": "stalled",
+    "value_cents": 440000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d25_1",
+          "description": "2 LinkedIn posts",
+          "platform": "linkedin",
+          "due_at": "2027-02-01T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T10:00:00-05:00",
+    "updated_at": "2026-12-10T12:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_025_00",
+      "deal_id": "deal_dev_025",
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:compliance@clearpath.example",
+      "actor": "brand",
+      "raw_text": "We'd like 2 LinkedIn posts at $4,400 for our budgeting workbook launch.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_025_01",
+      "deal_id": "deal_dev_025",
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Thanks Sonia — before drafting, please confirm target countries (US only or UK too?) and whether paid boosting is included.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_025_02",
+      "deal_id": "deal_dev_025",
+      "occurred_at": "2026-12-10T12:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:compliance@clearpath.example",
+      "actor": "brand",
+      "raw_text": "Checking on creative copy now, will revert soon — excited for this!",
+      "metadata": {}
+    }
+  ]
+}

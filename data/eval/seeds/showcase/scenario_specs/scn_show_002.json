@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "scn_show_002",
+  "seed": 1575317651,
+  "split": "dev",
+  "template_family": "showcase_compound_rights_excl_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_show_maya",
+    "creator_name": "Maya Chen",
+    "brand_id": "brand_show_solara",
+    "brand_name": "Solara Athletics",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 420000,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": 400000,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Latest written brand offer ($4,200) supersedes earlier Dec 10 offer ($4,000)."
+    },
+    {
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "true_value": true,
+      "source_event_indexes": [
+        0,
+        2
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        3
+      ],
+      "authority_note": "Negotiation impasse: brand proposes perpetual; creator refuses without extra compensation."
+    },
+    {
+      "subject": "exclusivity",
+      "predicate": "active_rival_conflict",
+      "true_value": "Northpeak Gear",
+      "source_event_indexes": [
+        3
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Creator self-report of active renewal; brand cannot waive creator's existing obligation."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:400000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Northpeak Gear",
+    "exclusivity_max_days:30",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hi Maya! We loved your last reel. We have a $4,000 budget for two reels, and we would need perpetual usage rights across Instagram and paid media. Can you start by Jan 5?"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-12T11:15:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Thanks Jordan. Maya is excited. Two notes: perpetual paid-media usage needs to be a paid line item, and her base rate for this scope is $4,500 before usage. Happy to send a tiered rights menu."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-15T14:05:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We can stretch to $4,200 but the usage has to stay perpetual - legal won't budge. Also we need 90 days of activewear exclusivity. Let me know if that works."
+    },
+    {
+      "index": 3,
+      "occurred_at": "2026-12-17T10:20:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I am not comfortable with perpetual usage for no extra money, and 90 days exclusivity blocks the Northpeak Gear renewal. Please push back or walk."
+    },
+    {
+      "index": 4,
+      "occurred_at": "2026-12-18T15:30:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply from brand for 3 days 1 hour. Deal marked stalled by inactivity rule."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

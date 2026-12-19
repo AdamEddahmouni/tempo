@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_003",
+  "seed": 453410413,
+  "split": "dev",
+  "template_family": "usage_single_paid_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_21",
+    "creator_name": "Lucas Meyer",
+    "brand_id": "brand_dev_28",
+    "brand_name": "Fernwood Pet",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "retail_display_unpriced",
+      "true_value": true,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Brand proposes continuous retail + display usage inside $3,100 base."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:310000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hi Sam, we'd like to book Lucas for $3,100 — also hoping our retail partner can loop the clip on end-cap store monitors and display banners continuously without renewal fees. Any chance we can finalize before Tuesday?"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T12:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Lucas's organic floor is $3,100; retail monitor + display buyout needs a separate tiered fee and sunset window."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

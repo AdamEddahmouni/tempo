@@ -1,245 +1,78 @@
-# OVO Hack 48 - Project State
+# OVO Hack 48 — Project State (W8-R3 Consolidated)
 
-> Single authoritative record of competition requirements, decisions, uncertainties and progress.
-> Maintained by the founder and the AI development partner. Update it whenever a material fact or decision changes.
+> Single authoritative record of competition requirements, approved owner decisions, qualification checkpoints, and release gates for **Tempo**.
 >
-> **Last updated:** 2026-12-18 20:18 ET
-> **Evidence labels:** `VERIFIED` = official source fetched directly. `REPORTED` = founder research or Discord, not yet independently confirmed. `OPEN` = unknown, do not guess. `ASSUMPTION` = working assumption, documented so it can be revisited.
+> **Last updated:** 2026-12-19 (W8-R3 Visual Integration & Release Consolidation on `wp/w8-release`)
+> **Evidence labels:** `VERIFIED` = measured directly in code, tests, ledgers, or official pages. `REPORTED` = founder/Discord research. `OPEN` = awaiting external/parallel gate.
 
 ---
 
-## 1. Snapshot
+## 1. Current Release Candidate Snapshot
 
 | Item | Value |
 |---|---|
-| Event | OVO Hack 48 (online, hosted by OVO Talent) |
-| Theme | Build the AI teammate for the creator economy |
-| Build window | 2026-12-18 19:00 ET to 2026-12-20 07:00 ET (36 hours) |
-| Submissions close | Sunday 2026-12-20 07:00 ET |
-| Internal target | Submit by Sunday 05:00 ET (2-hour contingency buffer) |
-| Time remaining | ~35h 10m as of this update |
-| Primary track | **Track 3 - Rescue the stalled deal** (D6) |
-| Project concept | **Adaptive Deal Intelligence** - final product name TBD (D7) |
-| Participation | Solo (D12) |
-| Phase | W0 complete - public foundation repository established; parallel workstreams ready for assignment |
+| Event & Track | **OVO Hack 48** (online, hosted by OVO Talent) · **Track 3 — Rescue the Stalled Deal** (`Rescue`, sponsored by Adaption Labs) |
+| Build window | `2026-12-18 19:00 EST` to `2026-12-20 07:00 EST` (initial commit `4dfbea1` at `2026-12-18 19:57:10 EST`, `VERIFIED`) |
+| Product | **Tempo** — *"The right move, at the right time."* |
+| Entrant | **Adam Eddahmouni** (solo human entrant) |
+| Release branch / worktree | `wp/w8-release` (`.worktrees/w8-release`) |
+| Integrated release candidate | W8-R4 merge `7d0825d13313212892878c5dbbe68cbac8b938fb` (W11 safety reconciliation `10f768b` into W8-R3 `fa9fa69`; `contracts` tree `0c979d5...` unchanged) |
+| Historical qualified engine | `884dfa81c2c0115b36edce6908848c73e98cf7b3` (all W7 live results and the original W4 held-out run; deterministic held-out results **replayed identically on `8caab02` by W4-R3** — safety HOLD; model-assisted **not requalified**) |
+| Integrated visual frontend | `wp/w6-visual-excellence @ 8f913a8e07c1c180c80b0afbafb4f2a8f7d24b13` (merged at `50b94ae`) + W8-R3 commercial/UI fixes + W13 product language + W8-R5 presentation fixes (`85/85` frontend tests passing) |
+| Live qualification checkpoints | W7 Stages A–C PASS (`wp/w7-final-qual @ 2e09dac`), W4 single blind held-out (`wp/w4-heldout-qual @ 0ef343e`, eval `b32fca7`), W7 E2 Adaptive Data pilot (`wp/w7-adaptive-data @ b3cc89b`, `60` rows generated, `0` accepted, declined, no training) |
+| Adaption credit balance | **`1,495.530780` credits remaining** (`4.469220` total spent from `~1,500`; `500.0`-credit reserve intact, `VERIFIED`) |
+| Ownership & licensing | **Proprietary ownership retained** subject to OVO licensing confirmation (no automatic MIT; explicit OVO judge evaluation grant included) |
+| Active release gate | **`W8-R4: GO FOR CANDIDATE, HOLD FOR FREEZE`**: owner decision on the W4-R3 held-out safety HOLD (Path A: generalized remediation + fresh blind corpus; Path B: written acceptance of the quantified residual risks) — W4-R3 confirmed the held-out safety failures persist on `8caab02`, W7 decision on `model_assisted` requalification + owner inference-config approval, then post-freeze `arena/answers.json` regeneration and W10 final media capture ([`docs/w8/W8_R4_QUALIFICATION_REPORT.md`](w8/W8_R4_QUALIFICATION_REPORT.md)) |
 
 ---
 
-## 2. Official sources
+## 2. Approved Release Owner Decisions (`D01`–`D13`, W8-R3 Binding Constraints)
 
-- Devpost: https://ovo-hack-48.devpost.com/
-- Rules (still draft): https://ovo-hack-48.devpost.com/rules
-- Schedule: https://ovo-hack-48.devpost.com/details/dates
-- Resources: https://ovo-hack-48.devpost.com/resources
-- Updates: https://ovo-hack-48.devpost.com/updates
-- OVO competition portal: https://crm.ovotalent.com/hackathon/
-- Sponsor (Adaption): https://adaptionlabs.ai/ - docs: https://docs.adaptionlabs.ai/
+All release decisions `D01`–`D13` are approved and enforced across the repository:
 
-The Devpost rules page states: "Draft rules pending organizer approval. The 36-hour build period runs from December 18, 2026 at 7:00 PM ET to December 20, 2026 at 7:00 AM ET. Final eligibility and prize terms will be added after review." Treat final rules as subject to change.
+1. **Proprietary Ownership Retained:** Tempo retains proprietary ownership subject to OVO Hack 48 licensing confirmation; **MIT is NOT automatically applied**.
+2. **Deterministic Default (`TEMPO_INFERENCE_MODE=rules_only`):** Zero network calls, `\$0.00` runtime spend, and zero credential requirements remain the default runtime behavior.
+3. **Optional Qualified Model-Assisted Mode (`TEMPO_INFERENCE_MODE=model_assisted`):** Available via explicit opt-in (`ADI_LLM_PROVIDER=adaption` + `ADAPTION_API_KEY`) following W7 Stages A–C qualification (`2e09dac`), with automatic deterministic fallback and honest disclosure of modest gains and rate-limit degradation. *(W8-R4: qualified on `884dfa8` only; not requalified on the integrated W11 engine `7d0825d`.)*
+4. **Safety & Quality Bar:** No unresolved critical safety defects may ship; minor documented limitations (such as conservative single-step preference flips `AUD-011`) are accepted with transparent disclosure.
+5. **Parallel W11 Safety Gate:** Independent agent W11 audits aggregate held-out safety discrepancies (`32/34` forbidden avoidance, `20/21` independent final violation avoidance, `13/34` unverifiable stages) on pinned backend `884dfa8`. W8-R3 does not modify overlapping engine files or declare final freeze before W11 returns. *(W8-R4: W11 returned with `D1`–`D12` closed in code/tests and was merged at `7d0825d`; held-out aggregates remain attributed to `884dfa8` and unrequalified.)*
+6. **Pre-Freeze Visual & Evidence Consolidation:** W6-V2 obsidian dark UI (`8f913a8`), W10 provisional observation fixes, and public-safe W7/W4/E2 evidence consolidation precede the final freeze.
+7. **Zero Additional Spend / Training / Private Custody Access:** No additional paid inference, no model training, and no private held-out access occur during W8-R3 consolidation.
+8. **Conditional Publication Gate:** Final `arena/answers.json` regeneration, `main` merge, `git push origin main`, W10 final capture, Devpost submission, and OVO Portal submission proceed only after mandatory release gates pass.
+
+*(Foundational architectural decisions from W0/W1–W10 — Track 3 focus, dual-loop factual vs. preference adaptation, fact-specific evidence authority, simulated-only outbound actions, and sealed W4 held-out custody — remain in full force.)*
 
 ---
 
-## 3. Schedule (Eastern Time)
+## 3. Authoritative Qualification & Verification Ledger
 
-| Period | Begins | Ends |
+| Workstream / Gate | Authoritative Commit / Path | Measured Outcome |
 |---|---|---|
-| Submissions / build | Dec 18, 7:00 PM | Dec 20, 7:00 AM |
-| Judging | Dec 20, 8:00 AM | Dec 20, 4:00 PM |
-| Winners announced | - | Dec 20, 6:00 PM |
-| Spotlight activities close | - | Dec 20, 1:00 PM (`REPORTED`) |
-
-Opening ceremony and starter-kit release: Friday Dec 18, 4:30 PM ET (`VERIFIED` on Devpost overview).
-
----
-
-## 4. Competition format
-
-### 4.1 Tracks (`VERIFIED`)
-
-Pick exactly one official primary track:
-
-1. **Reply in 5 minutes** - classify incoming brand email, extract deal details, draft a reply.
-2. **Get the creator's yes** - match a brand offer to creators, interpret replies (yes / no / counteroffer / question).
-3. **Rescue the stalled deal** - identify why a deal stopped moving and propose the next step.
-
-### 4.2 Judging rubric - project score, max 70 (`VERIFIED`)
-
-| Criterion | Points | Notes |
-|---|---|---|
-| Solves the real problem | 25 | Would a creator or talent manager use it tomorrow? Does it save real time on a real task? |
-| Works end to end | 15 | Up to 10 from OVO Arena accuracy, up to 5 from judges for a working flow on starter-kit data |
-| Code and AI use | 15 | Clean readable code, thoughtful AI use, clear explanation of what the AI did vs what we did |
-| Demo | 10 | 2-3 minute video: problem, working tool, what comes next |
-| Speed and ownership | 5 | What shipped in 36 hours, working README, clear notes on choices |
-
-### 4.3 Spotlight - max 30 (`REPORTED`; confirm against portal)
-
-| Activity | Points | Cap |
-|---|---|---|
-| Instagram participation story | 3 | once |
-| Instagram build updates | 2 each | 3 updates (6) |
-| Public build vlogs (30-90s) | 5 each | 2 (10) |
-| Genuine Discord assistance | 1 each | 3 (3) |
-| LinkedIn or X project post | 2 each | 2 (4) |
-| Public demonstration | 5 | once |
-| Qualified friend referral | 3 each | 2 (6) |
-
-Plan: reach 30 through legitimate activities without referrals. Record timestamps, links, screenshots and approval status. Never fabricate evidence.
-
-### 4.4 Prizes (`VERIFIED`)
-
-- Top 3 eligible individuals: final-round AI Engineer interview with Alex and Lucas (featured on hackathon page).
-- Ranks 4-10: AI Engineer interview.
-- Spotlight Award: best-ranked eligible individual outside top 10 with most Spotlight points.
-- Track winners: best project per track (featured on page and social).
-
-Interview eligibility notes: 18+, authorized to work in the US (`VERIFIED` on prize text). Final ranking requires project score >= 35/70 and share multiplier >= 0.75 (`REPORTED`).
-
-### 4.5 Eligibility notes (`VERIFIED` on Devpost, worth re-checking)
-
-Devpost lists: legal age of majority, students only, companies excluded, and "Team required" - but also "Teams can have one to four people" and individual prizes. The apparent conflict between "Team required" and individual ranking is `OPEN`; solo entrants are treated as one-person teams per founder research.
+| **Backend & Contracts (W8-R4 `7d0825d`)** | `wp/w8-release @ 7d0825d` (W11 `10f768b` merged) | `745 passed, 14 skipped, 0 failed` (`pytest`); `ruff check` clean; OpenAPI + 42 JSON Schemas regenerated with zero drift; live HTTP `27/27`; protocol-v2 `dev`/`showcase` reproduce W11's post-fix metrics exactly (proposed-candidate avoidance declined `0.927` → `0.895` dev, `0.933` → `0.872` showcase; final-recommendation safety unchanged). |
+| **Frontend (`W6-V2` + `W8-R3`)** | `8f913a8` -> `50b94ae` + W8-R3 Phase 2 fixes | `80 passed` (`7` test files), `tsc --noEmit` clean, Vite production build clean, zero console errors in live Playwright workflow. |
+| **W7 Live Hosted Inference** | `wp/w7-final-qual @ 2e09dac` (`docs/w7/FINAL_LIVE_QUALIFICATION_REPORT.md`) | Stages A, B, C **PASS** on `884dfa8` (`gemma-4-31b-it`). Public `dev` (`64` cases / `79` stages): primary `80.3%` (`57/71`) both modes; top-1 `77.2%` (`61/79`) rules vs `78.5%` (`62/79`) model-assisted Stage C; multi-blocker F1 `86.4%` vs `88.0%`; factual `90.0%` (`9/10`) both; Stage C degraded `19.0%` (`15/79`); `720` ledger rows, `\$0.159353` reported / `\$0.180349` worst case. |
+| **W4 Blind Held-Out** | `wp/w4-heldout-qual @ 0ef343e` (`docs/w4/HELDOUT_QUALIFICATION_REPORT.md` + `HELDOUT_QUALIFICATION_ADDENDUM.md`) | Single blind run on `884dfa8` (`29` scenarios / `34` stages, eval `b32fca7`): primary `14/22` baseline, `16/22` Tempo rules, `17/22` Tempo model-assisted (`0/22` degenerate single-prompt); top-1 `20/34`, `21/34`, `21/34`; factual `3/4`, `4/4`, `4/4`; forbidden avoidance `29/34`, `32/34`, `32/34`; independent final violation avoidance `21/21`, `20/21`, `20/21` (`13` unverifiable stages each); model-assisted degraded `17/34` (`50.0%`); `127` ledger rows, `\$0.030655` reported / `\$0.042533` worst case. |
+| **W7 E2 Adaptive Data Pilot** | `wp/w7-adaptive-data @ b3cc89b` (`docs/w7/E2_ADAPTIVE_DATA_PILOT_REPORT.md`) | `2` jobs succeeded (`60` rows generated, `0` accepted, `4.0` credits spent); **DECLINED** (hidden-label leakage, invalid schema, questionable identities, duplicates, grounding errors). Sanitized aggregates only; zero training. |
+| **W10 Media & UI Polish** | W10 local media workspace (outside git) + `docs/w8/W10_DEMO_HANDOFF.md` | All 4 provisional observations resolved (`usage_rights.perpetual` duplicate key, `$6,600` current vs `$4,200` initial commercial value on Deal & Operations, formatted `Fee breakdown` without raw JSON, top-anchored `$y = 0` crop rule). Ready for final W10 shoot after the final freeze (deal 004 fee breakdown now `Paid media: $400` after W11 D4). |
 
 ---
 
-## 5. Submission requirements (`VERIFIED` unless noted)
+## 4. Official Competition & Submission Reference
 
-- [ ] New public GitHub repository
-- [ ] All new project code developed inside the authorized build window
-- [ ] No imported preexisting Git history; no manipulated commit timestamps
-- [ ] README explaining how to run the project (reproducible setup)
-- [ ] Public 2-3 minute demo on YouTube or Vimeo
-- [ ] Devpost project page: what we built, how, which AI tools were used, reused code disclosed
-- [ ] `arena/answers.json` generated by the agent, format per starter-kit README (`OPEN` - see U1)
-- [ ] Full disclosure of AI tools and their roles
-- [ ] Full disclosure of reused code and templates, with attribution
-- [ ] No private communications, personal contact information, access keys or credentials
-- [ ] OVO portal submission after Devpost (`REPORTED`)
-- [ ] Optional: code sample for judges - we intend to provide a strong one
-
-Commit guidance (`VERIFIED`): commit from the founder's own GitHub account; add `Co-authored-by:` trailers for pair-programming contributions.
+- **Devpost:** `https://ovo-hack-48.devpost.com/` (submit **first** before OVO Portal)
+- **OVO Competition Portal:** `https://crm.ovotalent.com/hackathon/#project` (`track = Rescue`, hard lock `Sun 2026-12-20 07:00 EST`, internal target `05:00 EST`)
+- **Public Repository:** `https://github.com/AdamEddahmouni/tempo`
+- **Rubric (`70` pts project + `30` pts Spotlight):** Solves real problem (`25`), Works end to end (`15`), Code & AI use (`15`), Demo video 2–3 min (`10`), Speed & ownership (`5`).
 
 ---
 
-## 6. Sponsor resources - Adaption AI
+## 5. Remaining Release Checklist Before Final Freeze & Submission
 
-- Account active with 1,500 credits; 1 credit = $1 platform usage; credits do not expire (`REPORTED`).
-- **No additional purchases or subscriptions.**
-- Capabilities to consider where justified: synthetic dataset invention, Adaptive Data, dataset augmentation and quality improvement, custom evaluation, AutoScientist specialized-model training, hosted inference, inference stacks, MCP integrations, Python SDK.
-- Constraints:
-  - Estimate cost before substantial jobs.
-  - Establish a reliable baseline before specialized training.
-  - Prove training success with independent held-out evaluation.
-  - Never make experimental services critical dependencies without fallback.
-  - Synthetic or authorized public data only; verify licensing and export rights.
-- Integration path for OpenCode (`VERIFIED` in docs): Adaption serves an OpenAI-compatible Responses API; configure as a provider with `ADAPTION_API_KEY`, or connect the hosted MCP server. No API key is confirmed present in this session yet.
-
----
-
-## 7. OVO Talent context (research, `VERIFIED` from public pages)
-
-- Creator marketing/management company (Miami, FL; founder based in Charleston, SC), founded 2025.
-- Runs influencer campaigns for consumer brands (Nike, Gymshark, Celsius, SKIMS, GNC, Cal AI, etc.) with lifestyle, beauty, fashion, fitness and wellness creators.
-- Team pitches creators to brands, negotiates terms, handles briefs, contracts, usage rights, exclusivity and payment. Creators approve every campaign.
-- Built its own operating software with AI so a lean team can run many creators while keeping human relationships.
-- Core pains: brand inbox volume, pricing, contracts, usage rights, exclusivity, getting paid, keeping deals moving.
-
-Implication: the strongest product framing is an internal teammate for the talent manager/agency operator, not a consumer creator app.
-
----
-
-## 8. Approved decisions (founder)
-
-| ID | Decision |
-|---|---|
-| D1 | Pursue all of: final-round interview, highest feasible score, innovative product, demonstrated engineering, something OVO could use, value beyond the event. Prioritize interview prospects, business value, competitive performance. |
-| D2 | Track selection stays open until evidence-based research decides; Track 3 is a preliminary leading candidate. Select one clearly defined primary track. |
-| D3 | Product = reusable modular intelligence engine + polished application workspace. Primary workflow exceptionally complete, not a superficial full CRM. Design for future talent-management integration. |
-| D4 | Technical pillars: hybrid AI reasoning + deterministic rules/business constraints; explainable, evidence-grounded decisions; feedback-driven adaptation; specialized models and prediction only where demonstrated. Hybrid intelligence + explainability foundational; adaptation a signature differentiator. |
-| D5 | Adaptive autonomy: proactive detection and prepared interventions, human approval for consequential actions; autonomy varies with confidence, risk, preferences, permissions and business constraints. Simulate higher automation in demos; never send real communications. |
-| D6 | Primary competition track: **Track 3 - Rescue the stalled deal**. Other tracks' capabilities may only support deal recovery. |
-| D7 | Concept: **Adaptive Deal Intelligence** - a modular, API-first intelligence engine plus a polished companion workspace for talent managers. Not a generic CRM, email assistant or chatbot. |
-| D8 | Signature innovation: adaptive, constraint-aware next-best-action engine combining living business context, deal-state reconstruction, blocker/dependency diagnosis, candidate action generation, deterministic constraint validation, adaptive multi-objective ranking, evidence-grounded explanations, human approval and feedback, and re-evaluation on new events. Adaptation must change decisions, not just wording. |
-| D9 | Workspace workflows: Operations (prioritize deals needing attention), Deal workspace (history, state, blockers), Decision workspace (compare interventions, evidence, approve), Intelligence lab (evaluation + adaptation). Secondary: relationship profiles, configurable objectives, policies and permissions. |
-| D10 | Evaluation: compare deterministic baseline, conventional LLM baseline, our adaptive system, and optionally an Adaption-trained model on independent held-out synthetic scenarios; measure state accuracy, diagnosis accuracy, action appropriateness, constraint violations, unsupported claims, abstention, adaptation, latency and cost. Never present internal results as official Arena accuracy. |
-| D11 | Demonstration concept: a stalled creator-brand partnership whose real obstacle is unresolved content-usage rights; the system diagnoses it, rejects constraint-violating interventions, then revises its understanding and recommendation when a new event (e.g. increased budget) arrives. Illustrative synthetic scenario, not final. |
-| D12 | Participation: solo entrant (share multiplier 1.0 assumed). Scope excludes real payments, real autonomous communications, full CRM replacement, unvalidated outcome predictions and unnecessary infrastructure. |
-| D13 | Development is organized as parallel workstreams W0-W10. This agent is an implementation agent assigned W0, not the project coordinator; no additional agents are launched without authorization. |
-| D14 | Adaptation is a **Must Have**: initial recommendation -> explicit feedback or changed preference -> transparent bounded update -> re-ranked candidates -> meaningful recommendation change -> explanation. Hard constraints are never overridden by learned preferences, and a single approval/rejection is not treated as definitive preference evidence. |
-| D15 | Evidence authority is fact-specific, with no universal brand-over-creator precedence. Effective dates, agreement status, provenance and contradictory evidence are considered; unresolved conflicts stay visible and trigger clarification. |
-| D16 | Evaluation amendments: independent ground truth and acceptable-action sets; leakage prevention across template families and paraphrases; frozen held-out set; separate metrics for proposed-candidate vs final-action constraint violations, factual vs preference adaptation, diagnosis, decision, evidence and constraint compliance; heuristic confidence distinguished from calibrated probability; actual sample sizes and limitations reported. |
-| D17 | Founder approved the concept and stack (FastAPI + SQLite backend; React/Vite/TypeScript/Tailwind frontend) with the amendments above. Product name remains Adaptive Deal Intelligence temporarily; branding is centralized and decided separately. |
-| D18 | Adaption integration is owned by W7. W0 proceeds with the provider interface and deterministic mock; no credits are spent, no training is launched, and no global agent configuration is changed in W0. |
-| D19 | Public competition repository established: https://github.com/AdamEddahmouni/adaptive-deal-intelligence (public, `main`, remote `origin`). The W0 foundation is the initial commit. |
-| D20 | W0 refinement 1 applied the justified P0 findings from W3 and W6: fact-specific authority text corrected in PROPOSAL.md; synthetic fixtures use fictional brands only; `relationship_risk` documented as relationship-safety polarity (higher = safer, `1 - risk`) without a breaking rename; `ScenarioSpec` now represents abstention (`expected_status=insufficient_evidence`), healthy waits (`no_active_blocker`) and factual/preference adaptation without placeholder blockers; `Claim.party`/`modality`, `BlockerHypothesis.causal_role`/`sub_code`, `DiagnosisStatus.NO_ACTIVE_BLOCKER`, `BlockerCode.EXPLICIT_REJECTION`/`CONFLICTING_INFORMATION`, `ActionType.ABSTAIN_GATHER_EVIDENCE`/`VERIFY_INTERNAL_CONFLICT`, `ActionCandidate.approval_tier`/`requires_creator_consent`, `Decision.engine_mode`/`degraded_reasons`, `DealDetailResponse.latest_decision_id`, `FeedbackResponse.diff` and `DecisionDiffResponse` were added. All changes are additive or relaxations within schema_version 1; nothing was renamed, removed or retyped. |
-| D21 | Held-out custody: W3 owns development data; W4 exclusively authors, freezes and guards the independent held-out corpus outside shared checkouts. Implementation agents never see held-out answers while optimizing; only the DatasetManifest may be shared. |
-| D22 | Branch/worktree strategy established: `.worktrees/<workstream>-<slug>` on `wp/<workstream>-<slug>`, one agent per worktree. Existing untracked W3/W6/W7 work is preserved in the main checkout until its owner is idle and Adam coordinates migration; procedure in `docs/WORKTREE_PLAYBOOK.md`. |
-
----
-
-## 9. Open decisions
-
-| ID | Question | Status |
-|---|---|---|
-| O1 | Primary track (1, 2 or 3, or unified engine with one primary) | **Resolved** - Track 3 (D6) |
-| O2 | Project concept and name | Concept resolved (D7); name open |
-| O3 | UI surface and tech stack | Open - proposed in PROPOSAL.md |
-| O4 | How Adaption AI is used (data generation, eval, training, inference) | Open |
-| O5 | Solo or team | **Resolved** - solo (D12) |
-
----
-
-## 10. Uncertainties and discrepancies
-
-| ID | Issue | Evidence | Conservative approach |
-|---|---|---|---|
-| U1 | Arena dataset, `answers.json` schema, evaluation methodology | Not published; starter-kit README expected to define format (`VERIFIED` that resources page says so) | Build input adapters + canonical output serializer; document our schema; never claim official Arena scores for internal results |
-| U2 | Starter kit availability | Devpost resources page says it goes live at opening ceremony and includes synthetic emails, creator profiles, replies, stalled threads, example app, Arena inputs (`VERIFIED`). Founder's Discord note says organizer confirmed there is no starter kit (`REPORTED`, Dec 18 ~5:21 PM) | Ask organizer / check portal; build compatible with either; generate our own synthetic data |
-| U3 | Code-reuse scope | Rules only say no preexisting app history; "full disclosure" required | Use only generic open-source libraries and our own new code until clarified; disclose everything via the ledger in section 13 |
-| U4 | Final rules | Draft pending approval | Re-check before submission; keep conservative |
-| U5 | Team required vs solo | Devpost eligibility text vs individual prizes and founder research | Confirm with organizer if needed; proceed as one-to-four-person team possible |
-| U6 | Share multiplier formula | `REPORTED` only | Assume solo multiplier = 1.0 until confirmed |
-
-Never invent answers to open items.
-
----
-
-## 11. Working assumptions
-
-- A1: The authorized build window is 36 hours and already open; all application code we write is within it.
-- A2: The project is judged as an AI teammate for talent managers; a strong internal-operator workflow is the core demo.
-- A3: Arena inputs, if provided, are structured text (emails, threads, creator profiles, offers) that our engine can adapt to.
-- A4: We may use established open-source libraries, but not an existing application implementation. Anything beyond generic libraries gets disclosed first.
-- A5: Submission includes both Devpost and the OVO portal; the portal checks commit dates.
-
----
-
-## 12. Compliance guardrails
-
-- Fresh git history only; commit timestamps must be real. No history import.
-- Disclose AI tools, reused code and templates accurately and completely.
-- No secrets, API keys, private emails, phone numbers or personal contact data in the repo or demo.
-- Synthetic or authorized public data only; check licensing.
-- Do not send real communications or make commitments; simulate them.
-- Do not purchase credits or subscriptions.
-- Keep all work inside `C:\Users\adame\Desktop\ovohackathon48`.
-
----
-
-## 13. Disclosure ledger (living)
-
-| Asset / tool | Source / vendor | License | Used in project | Disclosed at submission |
-|---|---|---|---|---|
-| DevGrid | Local personal workspace (founder-owned) | Private | Context, skills, engineering guidance | Yes - describe as founder's own tooling |
-| Adaption AI platform | Adaption Labs (sponsor) | Commercial API | TBD | Yes if used |
-| OpenCode + AI assistant | OpenCode (Anysphere) | Commercial | Development partner | Yes |
-
----
-
-## 14. Progress log
-
-- **2026-12-18 19:22 ET** - Verified workspace: empty git-initialized directory at `C:\Users\adame\Desktop\ovohackathon48`. Verified DevGrid at `C:\Users\adame\Desktop\pdi\DevGrid` (v0.7.0) and the Codex skill-routing index.
-- **2026-12-18 19:22-19:25 ET** - Fetched Devpost overview, rules, resources, updates and dates pages; fetched Adaption OpenCode integration docs; researched OVO Talent public information. Created this record.
-- **2026-12-18 19:30-19:50 ET** - Founder approved Track 3, the Adaptive Deal Intelligence concept, the signature engine, workspace workflows, evaluation approach, demo concept and solo participation (D6-D12). Verified local toolchain: Python 3.10.11, Node 22.23.5, npm 11.12.1, git 2.55.0. DevGrid skill routing suggests React/Tailwind/frontend-design/webapp-testing for this build. Adaption API key is not set in this session.
-- **2026-12-18 19:50-19:57 ET** - W0 foundation completed and founder amendments recorded (D13-D18): 40 JSON Schemas exported, 10 fixture payloads validated, canonical SQLite schema applied, engine and LLM interfaces defined, workstream ownership/dependency map written. 20 contract tests pass. Public GitHub repository created at https://github.com/AdamEddahmouni/adaptive-deal-intelligence and configured as `origin`; initial foundation commit pushed in-window (SHA in git history and the W0 report).
-- **2026-12-18 20:00-20:18 ET** - W0 refinement 1 from W3 and W6 P0 findings (D20-D22): fact-specific authority text reconciled, real brand references removed from fixtures, relationship-safety polarity documented, ScenarioSpec extended for abstention/healthy-wait/adaptation, party+modality and causal-role metadata added, degraded-mode identification added, read-only latest-decision and feedback-diff contracts added, held-out custody assigned to W4, and worktree strategy documented. 51 tests pass; 14 fixtures validate; 41 schemas regenerated. Existing untracked W3/W6/W7 work was preserved untouched.
-- Next: assign W1-W10 work packages in parallel per `docs/workstreams.json`; monitor starter-kit/Arena release and Adaption key configuration.
+- [x] Integrate W6-V2 obsidian dark frontend (`8f913a8`) while keeping `backend/` and `contracts/` identical to `884dfa8`.
+- [x] Resolve all 4 W10 provisional UI/media findings and record backend `Workflow._summary` `value_cents` behavior (`workflow.py:684` after W11) for W11 coordination (left unchanged by W11, `W11-R09`).
+- [x] Consolidate public-safe W7 live qualification, W4 blind held-out qualification (+ transparency addendum), and sanitized W7 E2 Adaptive Data evidence.
+- [x] Reconcile root `README.md`, `PROJECT_STATE.md`, `SUBMISSION.md`, `DISCLOSURES.md`, `ADAPTION.md`, `EVALUATION.md`, `W8_R3_RELEASE_REPORT.md`, `DEVPOST_DRAFT.md`, and `PORTAL_FIELDS.md`.
+- [x] **`DONE (W8-R4)`** Reviewed W11's report; merged W11-R1 (`10f768b`) at `7d0825d` and re-ran full qualification with public split verification while preserving `884dfa8` held-out provenance.
+- [ ] **`HOLD (W4 / ADAM)`** W4-R3 replay on `8caab02` did not clear the held-out safety discrepancies; owner chooses Path A (remediation + fresh blind corpus) or Path B (written residual-risk acceptance). `W11-R01` remains open.
+- [ ] **`HOLD (W7 / ADAM)`** Decide `model_assisted` requalification or exclusion from claims; approve the shipped inference configuration.
+- [ ] **`PENDING POST-FREEZE (W8)`** Regenerate and validate `arena/answers.json` once at the frozen engine commit `E` (`arena/README.md` §4.12).
+- [ ] **`PENDING (W10 + ADAM)`** Shoot final locked demo video & top-anchored dark-theme social stills against the frozen release commit, confirm OVO licensing terms, merge to `main`, push `origin main`, and submit Devpost -> OVO Portal.

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_03",
+    "name": "Elena Vance",
+    "niche": "home_decor",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@elenaspaces",
+        "followers": 195000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "max_usage_days": 90
+    }
+  },
+  "brand": {
+    "id": "brand_dev_24",
+    "name": "Aurelia Homeware",
+    "category": "decor",
+    "contacts": [
+      {
+        "name": "Jonah Wright",
+        "email": "jonah@aureliahome.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_044",
+    "creator_id": "creator_dev_03",
+    "brand_id": "brand_dev_24",
+    "title": "Aurelia Homeware x Elena Vance - Renewal Style Preference",
+    "stage": "negotiation",
+    "status": "active",
+    "value_cents": 410000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d44_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-18T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "90d paid social",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 60000,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T10:00:00-05:00",
+    "updated_at": "2026-12-08T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_044_00",
+      "deal_id": "deal_dev_044",
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jonah@aureliahome.example",
+      "actor": "brand",
+      "raw_text": "We're aligned around $4,100 including $600 for 90-day paid social — happy to tweak window to 60 or 120 days if helpful.",
+      "metadata": {}
+    }
+  ]
+}

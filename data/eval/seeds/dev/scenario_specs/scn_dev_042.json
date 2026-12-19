@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_042",
+  "seed": 562844456,
+  "split": "dev",
+  "template_family": "adapt_fact_revision_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "budget_mismatch"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_06",
+    "creator_name": "Tariq Hassan",
+    "brand_id": "brand_dev_06",
+    "brand_name": "Compass Luggage",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 520000,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": 430000,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Finance release supersedes Dec 4 ceiling."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:500000",
+    "creator_consent_required"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Current ceiling is strictly $4,300 for 2 YouTube segments."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Tariq needs $5,000 for 2 full integrations; alternatively we can scope 1 integration at $3,500."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-12T14:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "A paused flight released funds — Finance approved $5,200 for the full 2-integration package!"
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "accept_terms",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_revision": [
+    "decline_politely"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

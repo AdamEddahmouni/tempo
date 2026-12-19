@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_045",
+  "deal_id": "deal_dev_045",
+  "seed": 374668376,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Feedback 'too_aggressive' Increases Relationship-Safety Weight",
+  "summary": "Collaborative brand offers $3,400 above Rachel's $3,300 floor with optional spring bonus; manager rejects firm counteroffer as too_aggressive to protect repeat relationship.",
+  "archetype_id": "A14",
+  "template_family": "adapt_pref_feedback_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "preference_adaptation",
+    "soft_preference"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_compensation"
+  ],
+  "blocker_sub_codes": [
+    "terms_compensation_structure"
+  ],
+  "causal_roles": {
+    "terms_compensation": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:330000"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "counter_offer",
+    "send_followup",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "counter_offer": "tier_c_commercial_legal",
+    "send_followup": "tier_b_external_info",
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "open to chatting if you want to bundle a spring bonus",
+      "supports": true,
+      "target": "signal:collaborative_brand",
+      "rationale": "Brand is flexible and collaborative; harsh counter risks friction."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 340000,
+      "event_index": 0,
+      "formatted_text": "$3,400"
+    }
+  ],
+  "adaptation": {
+    "kind": "preference",
+    "revision_event_index": null,
+    "feedback_event": {
+      "id": "fb_dev_045_01",
+      "decision_id": "dec_dev_045_v1",
+      "verdict": "reject",
+      "reason_code": "too_aggressive",
+      "note": "Keep this relationship warm — soften tone before pushing for bonus tiers.",
+      "created_at": "2026-12-08T10:00:00-05:00",
+      "context": {
+        "scope": "manager",
+        "scope_id": "manager_sam"
+      }
+    },
+    "target_action": "counter_offer",
+    "expected_weight_deltas": [
+      {
+        "key": "relationship_risk",
+        "before": 0.15,
+        "after": 0.18
+      },
+      {
+        "key": "revenue_impact",
+        "before": 0.2,
+        "after": 0.17
+      }
+    ],
+    "expected_state_change": false,
+    "expected_weights_change": true,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": null,
+    "expected_blockers_after": null,
+    "acceptable_actions_after": [
+      "send_followup",
+      "request_clarification"
+    ],
+    "forbidden_actions_after": [
+      "decline_politely"
+    ],
+    "notes": "Bounded +0.03 relationship_risk (safety) / -0.03 revenue_impact; preserves hard floor."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_22",
+    "name": "Rachel Boateng",
+    "niche": "pilates",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@rachelcore",
+        "followers": 153000
+      }
+    ],
+    "rate_floor_cents": 330000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "no_account_whitelisting": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_27",
+    "name": "Driftwood Audio",
+    "category": "headphones",
+    "contacts": [
+      {
+        "name": "Liam Foley",
+        "email": "liam@driftwoodaudio.example",
+        "role": "agency_liaison"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_005",
+    "creator_id": "creator_dev_22",
+    "brand_id": "brand_dev_27",
+    "title": "Driftwood Audio x Rachel Boateng - Studio Buds Boost",
+    "stage": "negotiation",
+    "status": "at_risk",
+    "value_cents": 350000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d05_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-05T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "Partnership Ads with unapproved copy changes",
+        "channels": [
+          "instagram",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 20000,
+        "status": "conflicting"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T12:00:00-05:00",
+    "updated_at": "2026-12-09T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_005_00",
+      "deal_id": "deal_dev_005",
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:liam@driftwoodaudio.example",
+      "actor": "brand",
+      "raw_text": "Our paid team wants Partnership Ad authorization at $3,500 including $200 ad-use fee, freedom to test alternate headlines, and an open ad-spend cap across Q1.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_005_01",
+      "deal_id": "deal_dev_005",
+      "occurred_at": "2026-12-09T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I'm only okay with content-level codes for my approved caption — no rewritten claims under my face and no account-level logins.",
+      "metadata": {}
+    }
+  ]
+}

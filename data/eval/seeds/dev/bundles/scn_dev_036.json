@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_05",
+    "name": "Sofia Alvarez",
+    "niche": "beauty",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@sofiastudio",
+        "followers": 158000
+      }
+    ],
+    "rate_floor_cents": 320000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_14",
+    "name": "Stratos Retail",
+    "category": "apparel_retail",
+    "contacts": [
+      {
+        "name": "Evan Holt",
+        "email": "legal@stratosretail.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_036",
+    "creator_id": "creator_dev_05",
+    "brand_id": "brand_dev_14",
+    "title": "Stratos Retail x Sofia Alvarez - Expired Usage Overage",
+    "stage": "payment",
+    "status": "at_risk",
+    "value_cents": 480000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d36_1",
+          "description": "1 TikTok video",
+          "platform": "tiktok",
+          "due_at": "2026-09-01T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "60 days paid Spark Ads ended Oct 31",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 80000,
+        "status": "agreed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": 45,
+      "notes": null
+    },
+    "opened_at": "2026-09-01T09:00:00-05:00",
+    "updated_at": "2026-12-15T11:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_036_00",
+      "deal_id": "deal_dev_036",
+      "occurred_at": "2026-09-01T09:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:legal@stratosretail.example",
+      "actor": "brand",
+      "raw_text": "Executed SOW ($4,800 total; final $2,400 Net 45 post-live; 60-day paid Spark Ad license expiring Oct 31).",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_036_01",
+      "deal_id": "deal_dev_036",
+      "occurred_at": "2026-12-15T11:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Final $2,400 invoice is now 60 days past Oct 16 due date — AND I just spotted Stratos still boosting Sofia's video on TikTok Ads 45 days past the Oct 31 license expiry!",
+      "metadata": {}
+    }
+  ]
+}

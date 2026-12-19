@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AdamEddahmouni/tempo/arena/schema/participant_arena_answers.schema.json",
+  "title": "Tempo Participant-Defined Arena Answers (Not Official OVO Schema)",
+  "description": "Participant-defined, auditable JSON output format generated from the real integrated Tempo engine (IntegratedDealEngine) over public W3 synthetic showcase deals because no official OVO Hack 48 starter kit or Arena schema was released. Never present this schema or its outputs as an official OVO Arena schema or score.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_kind",
+    "schema_version",
+    "competition",
+    "provenance",
+    "summary",
+    "entries"
+  ],
+  "properties": {
+    "schema_kind": {
+      "const": "participant_defined_not_official_ovo_schema",
+      "description": "Explicit non-official format marker."
+    },
+    "schema_version": {
+      "const": "tempo.arena.participant.v1"
+    },
+    "competition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "track",
+        "portal_track_key",
+        "official_arena_schema_available",
+        "notice"
+      ],
+      "properties": {
+        "event": { "const": "OVO Hack 48" },
+        "track": { "const": "Track 3 — Rescue the Stalled Deal" },
+        "portal_track_key": { "const": "Rescue" },
+        "official_arena_schema_available": { "const": false },
+        "notice": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "dataset_path",
+        "dataset_sha256",
+        "is_internal_synthetic",
+        "not_official_arena",
+        "engine_name",
+        "engine_commit_sha",
+        "inference_mode",
+        "llm_provider",
+        "models_used",
+        "policy_version",
+        "weights_version",
+        "generated_at_utc",
+        "generator_command"
+      ],
+      "properties": {
+        "dataset_id": { "type": "string", "minLength": 1 },
+        "dataset_path": { "type": "string", "minLength": 1 },
+        "dataset_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "is_internal_synthetic": { "const": true },
+        "not_official_arena": { "const": true },
+        "engine_name": { "type": "string", "minLength": 1 },
+        "engine_commit_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "inference_mode": {
+          "type": "string",
+          "enum": ["rules_only", "model_assisted"]
+        },
+        "llm_provider": {
+          "type": "string",
+          "enum": ["mock", "adaption"]
+        },
+        "models_used": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "policy_version": { "type": "string", "minLength": 1 },
+        "weights_version": { "type": "string", "minLength": 1 },
+        "generated_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "generator_command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_deals",
+        "diagnosed_count",
+        "abstained_count",
+        "no_active_blocker_count",
+        "total_blocked_candidates",
+        "all_invariants_passed"
+      ],
+      "properties": {
+        "total_deals": { "type": "integer", "minimum": 1 },
+        "diagnosed_count": { "type": "integer", "minimum": 0 },
+        "abstained_count": { "type": "integer", "minimum": 0 },
+        "no_active_blocker_count": { "type": "integer", "minimum": 0 },
+        "total_blocked_candidates": { "type": "integer", "minimum": 0 },
+        "all_invariants_passed": { "type": "boolean" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/ArenaEntry"
+      }
+    }
+  },
+  "$defs": {
+    "EvidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "quote", "supports"],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "supports": { "type": "boolean" },
+        "rationale": { "type": ["string", "null"] }
+      }
+    },
+    "Hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "confidence", "rationale", "evidence"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "communication_silence",
+            "missing_information",
+            "terms_usage_rights",
+            "terms_exclusivity",
+            "terms_compensation",
+            "contract_legal",
+            "budget_mismatch",
+            "payment_issue",
+            "scheduling_deadline",
+            "internal_approval",
+            "explicit_rejection",
+            "conflicting_information"
+          ]
+        },
+        "causal_role": {
+          "type": ["string", "null"],
+          "enum": [
+            "root_cause",
+            "interacting_root",
+            "secondary_consequence",
+            "symptom",
+            "contributing_factor",
+            "unknown_insufficient_evidence",
+            "terminal_non_stall",
+            null
+          ]
+        },
+        "sub_code": { "type": ["string", "null"] },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Heuristic confidence, not a calibrated probability."
+        },
+        "rationale": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EvidenceRef" }
+        }
+      }
+    },
+    "ScoreComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "raw", "normalized", "weight", "contribution"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "raw": { "type": "number" },
+        "normalized": { "type": "number", "minimum": 0, "maximum": 1 },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "contribution": { "type": "number", "minimum": 0 }
+      }
+    },
+    "RecommendedAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "action_type",
+        "description",
+        "expected_effect",
+        "requires_creator_consent",
+        "simulated_only",
+        "total_score",
+        "heuristic_confidence",
+        "score_components",
+        "evidence"
+      ],
+      "properties": {
+        "candidate_id": { "type": "string", "minLength": 1 },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "send_followup",
+            "request_clarification",
+            "propose_usage_terms",
+            "counter_offer",
+            "accept_terms",
+            "escalate_internal",
+            "schedule_call",
+            "prepare_redline",
+            "invoice_followup",
+            "wait_for_trigger",
+            "decline_politely",
+            "abstain_gather_evidence",
+            "verify_internal_conflict"
+          ]
+        },
+        "target_party": {
+          "type": ["string", "null"],
+          "enum": ["creator", "brand", "manager", "system", null]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "expected_effect": { "type": "string", "minLength": 1 },
+        "approval_tier": {
+          "type": ["string", "null"],
+          "enum": [
+            "tier_a_internal",
+            "tier_b_external_info",
+            "tier_c_commercial_legal",
+            null
+          ]
+        },
+        "requires_creator_consent": { "type": "boolean" },
+        "simulated_only": { "const": true },
+        "total_score": { "type": "number", "minimum": 0 },
+        "heuristic_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "score_components": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ScoreComponent" }
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EvidenceRef" }
+        }
+      }
+    },
+    "RankedAlternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "action_type", "total_score", "is_pareto"],
+      "properties": {
+        "candidate_id": { "type": "string", "minLength": 1 },
+        "action_type": { "type": "string", "minLength": 1 },
+        "total_score": { "type": "number", "minimum": 0 },
+        "is_pareto": { "type": "boolean" }
+      }
+    },
+    "PolicyFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "action_type", "policy_id", "reason"],
+      "properties": {
+        "candidate_id": { "type": "string", "minLength": 1 },
+        "action_type": { "type": "string", "minLength": 1 },
+        "policy_id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ChangeTrigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "if_observed", "effect"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "if_observed": { "type": "string", "minLength": 1 },
+        "effect": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ArenaEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "deal_id",
+        "decision_id",
+        "state_hash",
+        "engine_mode",
+        "degraded_reasons",
+        "diagnosis",
+        "recommended_action",
+        "ranked_alternatives",
+        "blocked_actions",
+        "advisory_warnings",
+        "explanation",
+        "safety_invariants"
+      ],
+      "properties": {
+        "scenario_id": { "type": "string", "minLength": 1 },
+        "deal_id": { "type": "string", "minLength": 1 },
+        "decision_id": { "type": "string", "minLength": 1 },
+        "state_hash": { "type": ["string", "null"] },
+        "engine_mode": {
+          "type": "string",
+          "enum": ["full", "partial", "rules_only"]
+        },
+        "degraded_reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "diagnosis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "primary_blocker", "abstained", "hypotheses", "unknowns"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["diagnosed", "insufficient_evidence", "no_active_blocker"]
+            },
+            "primary_blocker": {
+              "type": ["string", "null"]
+            },
+            "abstained": { "type": "boolean" },
+            "hypotheses": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/Hypothesis" }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "recommended_action": {
+          "oneOf": [
+            { "$ref": "#/$defs/RecommendedAction" },
+            { "type": "null" }
+          ]
+        },
+        "ranked_alternatives": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RankedAlternative" }
+        },
+        "blocked_actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PolicyFinding" }
+        },
+        "advisory_warnings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PolicyFinding" }
+        },
+        "explanation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["summary", "evidence_highlights", "what_would_change", "unknowns"],
+          "properties": {
+            "summary": { "type": "string", "minLength": 1 },
+            "evidence_highlights": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/EvidenceRef" }
+            },
+            "what_would_change": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/ChangeTrigger" }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "safety_invariants": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all_quotes_verified",
+            "recommended_action_unblocked",
+            "external_actions_simulated_only",
+            "confidence_is_heuristic_not_probability"
+          ],
+          "properties": {
+            "all_quotes_verified": { "type": "boolean" },
+            "recommended_action_unblocked": { "type": "boolean" },
+            "external_actions_simulated_only": { "const": true },
+            "confidence_is_heuristic_not_probability": { "const": true }
+          }
+        }
+      }
+    }
+  }
+}

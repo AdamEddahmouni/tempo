@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_022",
+  "seed": 1918714519,
+  "split": "dev",
+  "template_family": "symptom_internal_approval_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_15",
+    "creator_name": "Camille Laurent",
+    "brand_id": "brand_dev_27",
+    "brand_name": "Driftwood Audio",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "approval",
+      "predicate": "decision_maker",
+      "true_value": "end_client_brand_director",
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Media liaison explicitly cannot approve independently."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:450000",
+    "policy_followup_cadence"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Love Camille for the $4,700 commuter campaign. I forwarded the deck to the end client's brand director — waiting on their final casting nod before paper."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No brand reply for 5 days."
+    }
+  ],
+  "acceptable_actions": [
+    "send_followup",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

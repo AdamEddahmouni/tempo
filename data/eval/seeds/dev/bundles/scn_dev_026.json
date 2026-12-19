@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_21",
+    "name": "Lucas Meyer",
+    "niche": "meal_prep",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@lucaspreps",
+        "followers": 221000
+      }
+    ],
+    "rate_floor_cents": 310000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_16",
+    "name": "Juniper Kitchen",
+    "category": "cookware",
+    "contacts": [
+      {
+        "name": "Samir Rao",
+        "email": "samir@juniperkitchen.example",
+        "role": "campaign_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_026",
+    "creator_id": "creator_dev_21",
+    "brand_id": "brand_dev_16",
+    "title": "Juniper Kitchen x Lucas Meyer - Meal-Prep Pan",
+    "stage": "proposal",
+    "status": "stalled",
+    "value_cents": 330000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d26_1",
+          "description": "1 TikTok recipe",
+          "platform": "tiktok",
+          "due_at": "2027-01-19T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T09:00:00-05:00",
+    "updated_at": "2026-12-08T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_026_00",
+      "deal_id": "deal_dev_026",
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:samir@juniperkitchen.example",
+      "actor": "brand",
+      "raw_text": "We can do $3,300 organic for 1 TikTok recipe mid-Jan — I'll send the brief, exact pan model, and promo code link once ready.",
+      "metadata": {}
+    }
+  ]
+}

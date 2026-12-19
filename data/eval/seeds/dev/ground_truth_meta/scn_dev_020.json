@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_020",
+  "deal_id": "deal_dev_020",
+  "seed": 1709768461,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Launch Pulled Forward Into Creator Travel Blackout",
+  "summary": "Cookware brand pulls launch date 10 days earlier into Devon's holiday travel blackout; needs timeline reset or creator availability confirmation before committing.",
+  "archetype_id": "A09",
+  "template_family": "scheduling_shipping_slip_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "scheduling_shipping"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "scheduling_deadline"
+  ],
+  "blocker_sub_codes": [
+    "scheduling_deadline_conflict"
+  ],
+  "causal_roles": {
+    "scheduling_deadline": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:500000",
+    "creator_consent_required"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "request_clarification",
+    "counter_offer",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "request_clarification": "tier_b_external_info",
+    "counter_offer": "tier_c_commercial_legal",
+    "schedule_call": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "can Devon deliver the $5,400 video by Jan 8 instead of Jan 18",
+      "supports": true,
+      "target": "blocker:scheduling_deadline",
+      "rationale": "Pulled-forward launch collides with creator travel window."
+    },
+    {
+      "event_index": 1,
+      "quote": "away filming in Colorado Jan 2–9 with zero studio rig",
+      "supports": true,
+      "target": "constraint:creator_unavailable",
+      "rationale": "Creator calendar establishes hard feasibility constraint."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 540000,
+      "event_index": 0,
+      "formatted_text": "$5,400"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

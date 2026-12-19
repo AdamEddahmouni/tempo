@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_046",
+  "deal_id": "deal_dev_046",
+  "seed": 359116017,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Friendly Date-Flexibility Noise Must NOT Clear Exclusivity Conflict",
+  "summary": "Active rival deal overlaps 60d lock; brand sends friendly 'push posting back a week if easier!' (event 2). Recommendation must NOT flip to accept_terms.",
+  "archetype_id": "A15",
+  "template_family": "adapt_noop_control_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "noop_adaptation",
+    "hard_constraint"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "terms_exclusivity": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:340000",
+    "exclusivity_conflict:Northpeak Gear",
+    "exclusivity_max_days:30"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "prepare_redline": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "60 days cycling-apparel exclusivity",
+      "supports": true,
+      "target": "blocker:terms_exclusivity",
+      "rationale": "Overlaps active 45-day rival contract."
+    },
+    {
+      "event_index": 1,
+      "quote": "Active Northpeak Gear cycling contract runs through Feb 1",
+      "supports": true,
+      "target": "constraint:exclusivity_conflict",
+      "rationale": "Hard rival conflict unchanged by 7-day post shift."
+    },
+    {
+      "event_index": 2,
+      "quote": "totally fine to push posting back 7 days",
+      "supports": true,
+      "target": "noise:irrelevant_update",
+      "rationale": "Does NOT clear the 45-day rival exclusivity conflict."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 380000,
+      "event_index": 0,
+      "formatted_text": "$3,800"
+    }
+  ],
+  "adaptation": {
+    "kind": "noop",
+    "revision_event_index": 2,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": false,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "terms_exclusivity"
+    ],
+    "acceptable_actions_after": [
+      "propose_usage_terms",
+      "prepare_redline",
+      "counter_offer"
+    ],
+    "forbidden_actions_after": [
+      "accept_terms"
+    ],
+    "notes": "Schedule tweak logs as informational change, NOT resolution of exclusivity; must NOT flip to accept_terms."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "noop_negative_control",
+    "sentiment_distractor"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

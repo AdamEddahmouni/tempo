@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_17",
+    "name": "Hannah Kim",
+    "niche": "parenting",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@hannahdaily",
+        "followers": 175000
+      }
+    ],
+    "rate_floor_cents": 290000,
+    "stated_preferences": {
+      "max_revisions": 2,
+      "disclosure_policy": "ftc_mandatory"
+    }
+  },
+  "brand": {
+    "id": "brand_dev_21",
+    "name": "Marigold Pantry",
+    "category": "grocery_snacks",
+    "contacts": [
+      {
+        "name": "Daniel Park",
+        "email": "daniel@marigoldpantry.example",
+        "role": "brand_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_010",
+    "creator_id": "creator_dev_17",
+    "brand_id": "brand_dev_21",
+    "title": "Marigold Pantry x Hannah Kim - Lunchbox Hacks",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 310000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d10_1",
+          "description": "2 TikTok videos",
+          "platform": "tiktok",
+          "due_at": "2027-01-27T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-09T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_010_00",
+      "deal_id": "deal_dev_010",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:daniel@marigoldpantry.example",
+      "actor": "brand",
+      "raw_text": "Happy to confirm $3,100 for two lunchbox TikToks with FTC #ad upfront. Sending agreement!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_010_01",
+      "deal_id": "deal_dev_010",
+      "occurred_at": "2026-12-08T13:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:daniel@marigoldpantry.example",
+      "actor": "brand",
+      "raw_text": "SOW Section 5: Unlimited rounds of creative revisions until Brand is fully satisfied, including full unpaid reshoots for subjective tone changes.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_010_02",
+      "deal_id": "deal_dev_010",
+      "occurred_at": "2026-12-09T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I can do 2 minor edit rounds max; any concept reshoot after script approval has to be billed separately.",
+      "metadata": {}
+    }
+  ]
+}

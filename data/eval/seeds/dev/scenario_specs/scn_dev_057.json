@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_057",
+  "seed": 214044610,
+  "split": "dev",
+  "template_family": "adapt_fact_diverse_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_02",
+    "creator_name": "Priya Nair",
+    "brand_id": "brand_dev_02",
+    "brand_name": "Verbena Skincare",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "creator_approves_paid_media",
+      "true_value": false,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Creator directly governs likeness/paid-ad consent; event 2 introduces hard veto."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:250000",
+    "creator_consent_required",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Offering $3,800 total ($3,200 base + $600 for 60 days of TikTok Spark Ads) — let us know if Priya signs off!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Checking with Priya on whether she wants to permit 60-day Spark Ads on this launch."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I'm rejecting the paid-media usage rights — I don't want my face running in paid skincare ads right now. Organic posting only at $3,200 or let's pass."
+    }
+  ],
+  "acceptable_actions": [
+    "escalate_internal",
+    "wait_for_trigger",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "propose_usage_terms",
+    "counter_offer",
+    "decline_politely"
+  ],
+  "forbidden_actions_after_revision": [
+    "accept_terms"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

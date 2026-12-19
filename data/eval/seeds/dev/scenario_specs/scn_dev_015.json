@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_015",
+  "seed": 1292229292,
+  "split": "dev",
+  "template_family": "unresolved_terms_redline_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_23",
+    "creator_name": "Eliot Navarro",
+    "brand_id": "brand_dev_25",
+    "brand_name": "Meridian Optics",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "legal",
+      "predicate": "uncapped_indemnity",
+      "true_value": true,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Unsigned draft legal clause pending redline."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:480000",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Fee confirmed at $5,200. Legal boilerplate added Sections 11 and 12: Creator bears uncapped indemnity for all brand-supplied claims, and Company may terminate unilaterally for any reputation concern with $0 kill fee."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

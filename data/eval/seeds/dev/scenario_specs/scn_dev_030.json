@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_030",
+  "seed": 1758371371,
+  "split": "dev",
+  "template_family": "superseded_offer_chain_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "budget_mismatch"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_15",
+    "creator_name": "Camille Laurent",
+    "brand_id": "brand_dev_24",
+    "brand_name": "Aurelia Homeware",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 440000,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": 320000,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Same authorized party superseded $3,200 and $3,800 with $4,400 (AGM valid_to)."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:450000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-01T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Starting offer for 2 Reels: $3,200 organic."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-04T12:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Revising upward — we can do $3,800 organic."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-08T15:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Best and final on this brief: $4,400 organic, Net 30."
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "escalate_internal",
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

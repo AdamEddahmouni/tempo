@@ -77,11 +77,13 @@
       "type": "string"
     },
     "raw_text": {
+      "maxLength": 65536,
       "minLength": 1,
       "title": "Raw Text",
       "type": "string"
     },
     "source": {
+      "maxLength": 512,
       "minLength": 1,
       "title": "Source",
       "type": "string"

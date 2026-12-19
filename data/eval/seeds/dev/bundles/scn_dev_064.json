@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_19",
+    "name": "Owen Gallagher",
+    "niche": "camping",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@owensummits",
+        "followers": 198000
+      }
+    ],
+    "rate_floor_cents": 380000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "prefers_async_email": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_20",
+    "name": "Quarry Outdoor",
+    "category": "camping_gear",
+    "contacts": [
+      {
+        "name": "Paula Mendez",
+        "email": "paula@quarryoutdoor.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_064",
+    "creator_id": "creator_dev_19",
+    "brand_id": "brand_dev_20",
+    "title": "Quarry Outdoor x Owen Gallagher - Unapproved Concession Conflict",
+    "stage": "negotiation",
+    "status": "at_risk",
+    "value_cents": 290000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d64_1",
+          "description": "1 YouTube integration",
+          "platform": "youtube",
+          "due_at": "2027-02-22T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "6mo paid social (unapproved concession)",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T09:00:00-05:00",
+    "updated_at": "2026-12-09T15:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_064_00",
+      "deal_id": "deal_dev_064",
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "My firm floor for a YouTube integration is $3,800 organic, plus separate pricing for any paid social ads — do not discount below $3,800.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_064_01",
+      "deal_id": "deal_dev_064",
+      "occurred_at": "2026-12-09T13:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:junior-coord@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Hi Paula, to wrap this quickly we can offer $2,900 all-in including 6 months of paid social!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_064_02",
+      "deal_id": "deal_dev_064",
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:paula@quarryoutdoor.example",
+      "actor": "brand",
+      "raw_text": "Awesome — confirming your coordinator's $2,900 all-in email! Sending the SOW for signature now.",
+      "metadata": {}
+    }
+  ]
+}

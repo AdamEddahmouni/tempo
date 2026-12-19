@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_02",
+    "name": "Priya Nair",
+    "niche": "skincare",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@priyaglows",
+        "followers": 136000
+      }
+    ],
+    "rate_floor_cents": 250000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "avoid_broad_skincare_lock": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_02",
+    "name": "Verbena Skincare",
+    "category": "skincare",
+    "contacts": [
+      {
+        "name": "Hannah Cho",
+        "email": "hannah@verbenaskin.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_057",
+    "creator_id": "creator_dev_02",
+    "brand_id": "brand_dev_02",
+    "title": "Verbena Skincare x Priya Nair - Creator Usage Veto",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 380000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d57_1",
+          "description": "1 TikTok video",
+          "platform": "tiktok",
+          "due_at": "2027-02-14T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "60d paid Spark boosting",
+        "channels": [
+          "tiktok",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 60000,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-07T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_057_00",
+      "deal_id": "deal_dev_057",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:hannah@verbenaskin.example",
+      "actor": "brand",
+      "raw_text": "Offering $3,800 total ($3,200 base + $600 for 60 days of TikTok Spark Ads) — let us know if Priya signs off!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_057_01",
+      "deal_id": "deal_dev_057",
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Checking with Priya on whether she wants to permit 60-day Spark Ads on this launch.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_057_02",
+      "deal_id": "deal_dev_057",
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I'm rejecting the paid-media usage rights — I don't want my face running in paid skincare ads right now. Organic posting only at $3,200 or let's pass.",
+      "metadata": {}
+    }
+  ]
+}

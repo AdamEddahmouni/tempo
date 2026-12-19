@@ -171,7 +171,7 @@ class DealBundle(ContractModel):
     events: list[Event] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _consistent_ids(self) -> "DealBundle":
+    def _consistent_ids(self) -> DealBundle:
         if self.deal.creator_id != self.creator.id:
             raise ValueError("deal.creator_id must match creator.id")
         if self.deal.brand_id != self.brand.id:
@@ -333,7 +333,7 @@ class DealState(ContractModel):
     state_hash: str | None = None
 
     @model_validator(mode="after")
-    def _conflicts_reference_known_claims(self) -> "DealState":
+    def _conflicts_reference_known_claims(self) -> DealState:
         known = {claim.id for claim in self.claims}
         for conflict in self.conflicts:
             missing = [claim_id for claim_id in conflict.claim_ids if claim_id not in known]

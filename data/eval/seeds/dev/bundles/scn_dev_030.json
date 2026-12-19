@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_15",
+    "name": "Camille Laurent",
+    "niche": "fashion",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@camilleedits",
+        "followers": 242000
+      }
+    ],
+    "rate_floor_cents": 450000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "no_raw_footage_free": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_24",
+    "name": "Aurelia Homeware",
+    "category": "decor",
+    "contacts": [
+      {
+        "name": "Jonah Wright",
+        "email": "jonah@aureliahome.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_030",
+    "creator_id": "creator_dev_15",
+    "brand_id": "brand_dev_24",
+    "title": "Aurelia Homeware x Camille Laurent - Throw Blanket Drop",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 440000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d30_1",
+          "description": "2 Instagram Reels",
+          "platform": "instagram",
+          "due_at": "2027-02-01T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-01T09:00:00-05:00",
+    "updated_at": "2026-12-08T15:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_030_00",
+      "deal_id": "deal_dev_030",
+      "occurred_at": "2026-12-01T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jonah@aureliahome.example",
+      "actor": "brand",
+      "raw_text": "Starting offer for 2 Reels: $3,200 organic.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_030_01",
+      "deal_id": "deal_dev_030",
+      "occurred_at": "2026-12-04T12:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jonah@aureliahome.example",
+      "actor": "brand",
+      "raw_text": "Revising upward — we can do $3,800 organic.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_030_02",
+      "deal_id": "deal_dev_030",
+      "occurred_at": "2026-12-08T15:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jonah@aureliahome.example",
+      "actor": "brand",
+      "raw_text": "Best and final on this brief: $4,400 organic, Net 30.",
+      "metadata": {}
+    }
+  ]
+}

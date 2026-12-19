@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_060",
+  "deal_id": "deal_dev_060",
+  "seed": 627543664,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Apparently Stalled Deal Transitions Into Legitimate Healthy Wait",
+  "summary": "Starts stalled after 76h watchdog alert with no review ETA; event 2 confirms clean LOI is in scheduled 5-business-day legal review due Dec 22, flipping status to no_active_blocker.",
+  "archetype_id": "A13b",
+  "template_family": "adapt_fact_diverse_v1",
+  "template_version": "2.0.0",
+  "categories": [
+    "factual_adaptation",
+    "healthy_wait",
+    "misleading_symptom"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "brand_internal_approval"
+  ],
+  "causal_roles": {
+    "internal_approval": "root_cause",
+    "communication_silence": "symptom"
+  },
+  "symptoms": [
+    "76h watchdog silence prior to SLA confirmation"
+  ],
+  "uncertain_info": [],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_dev_060_00",
+      "deal_id": "deal_dev_060",
+      "subject": "sla",
+      "predicate": "countersign_due_date",
+      "value": "2026-12-22",
+      "status": "verified",
+      "modality": "stated_fact",
+      "party": "brand",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_060_02",
+          "quote": "entered our standard 5-business-day signature queue this morning and will return countersigned by Tuesday Dec 22",
+          "supports": true,
+          "rationale": "brand_signature_queue_confirmation"
+        }
+      ],
+      "authority": "brand_signature_queue_confirmation",
+      "valid_from": "2026-12-15T09:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:260000",
+    "policy_followup_cadence"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "send_followup",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "send_followup": "tier_b_external_info",
+    "request_clarification": "tier_b_external_info",
+    "wait_for_trigger": "tier_a_internal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [
+    "Post-revision DealStatus.WAITING_NORMAL is deferred in W0 v1; represented via expected_status_after='no_active_blocker'."
+  ],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "No reply from brand for 76 hours",
+      "supports": true,
+      "target": "symptom:communication_silence",
+      "rationale": "Unexplained 76h silence with unknown review ETA initially warrants a check-in."
+    },
+    {
+      "event_index": 2,
+      "quote": "entered our standard 5-business-day signature queue this morning and will return countersigned by Tuesday Dec 22",
+      "supports": true,
+      "target": "revision:healthy_wait_confirmed",
+      "rationale": "Explicit agreed SLA transitions deal from stalled to no_active_blocker."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 310000,
+      "event_index": 0,
+      "formatted_text": "$3,100"
+    },
+    {
+      "label": "confirmed_sow",
+      "cents": 310000,
+      "event_index": 2,
+      "formatted_text": "$3,100"
+    }
+  ],
+  "adaptation": {
+    "kind": "factual",
+    "revision_event_index": 2,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": "no_active_blocker",
+    "expected_blockers_after": [],
+    "acceptable_actions_after": [
+      "wait_for_trigger"
+    ],
+    "forbidden_actions_after": [
+      "send_followup",
+      "counter_offer",
+      "accept_terms",
+      "decline_politely"
+    ],
+    "notes": "Brand confirmation of a clean Dec 22 signature SLA resolves the apparent stall; nudging now violates responsible cadence."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

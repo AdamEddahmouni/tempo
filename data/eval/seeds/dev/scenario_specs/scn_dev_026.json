@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_026",
+  "seed": 1062993440,
+  "split": "dev",
+  "template_family": "missing_info_intake_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "missing_information"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_21",
+    "creator_name": "Lucas Meyer",
+    "brand_id": "brand_dev_16",
+    "brand_name": "Juniper Kitchen",
+    "manager_id": "manager_sam"
+  },
+  "facts": [],
+  "constraints": [
+    "creator_rate_floor:310000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We can do $3,300 organic for 1 TikTok recipe mid-Jan — I'll send the brief, exact pan model, and promo code link once ready."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

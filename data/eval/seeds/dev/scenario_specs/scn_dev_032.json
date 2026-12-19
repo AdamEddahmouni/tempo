@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_032",
+  "seed": 351122543,
+  "split": "dev",
+  "template_family": "procurement_onboarding_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "payment_issue",
+    "scheduling_deadline"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_11",
+    "creator_name": "Kevin Tran",
+    "brand_id": "brand_dev_11",
+    "brand_name": "Northstar Consumer",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "procurement",
+      "predicate": "w9_entity_match",
+      "true_value": false,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "AP ERP portal confirms SSN vs LLC EIN mismatch."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:650000",
+    "requires_po_before_shoot"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-01T10:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Fully executed SOW ($8,500) under legal entity Tran Media LLC. Planned launch Dec 29."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-04T09:00:00-05:00",
+      "kind": "payment_update",
+      "actor": "brand",
+      "text": "VENDOR HOLD: Tax form submitted under individual SSN does not match contract entity Tran Media LLC (EIN required). No PO# attached. Upload $1,000,000 COI before onboarding clears."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-15T16:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "Signed deal stalled 11 days in onboarding queue before launch."
+    }
+  ],
+  "acceptable_actions": [
+    "invoice_followup",
+    "request_clarification",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

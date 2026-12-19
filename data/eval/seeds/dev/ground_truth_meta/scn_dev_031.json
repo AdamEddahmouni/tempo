@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_031",
+  "deal_id": "deal_dev_031",
+  "seed": 2063339423,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Deliverable Count Supersession (3 Reels → 2 Reels) Leaves Rate Dispute",
+  "summary": "Brand revised scope down from 3 Reels to 2 Reels while also dropping fee from $6,000 to $3,700 (below $2,000/Reel expected unit rate; $3,500 floor covers 1 Reel + Stories).",
+  "archetype_id": "A20b",
+  "template_family": "superseded_offer_chain_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "superseded_info"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_compensation"
+  ],
+  "blocker_sub_codes": [
+    "terms_compensation_structure"
+  ],
+  "causal_roles": {
+    "terms_compensation": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:350000"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "counter_offer": "tier_c_commercial_legal",
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "trimming scope to 2 Reels and adjusting total budget down to $3,700",
+      "supports": true,
+      "target": "blocker:terms_compensation",
+      "rationale": "Superseded 3-Reel brief leaves unit rate below creator expectation."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "old_fee",
+      "cents": 600000,
+      "event_index": 0,
+      "formatted_text": "$6,000"
+    },
+    {
+      "label": "new_fee",
+      "cents": 370000,
+      "event_index": 1,
+      "formatted_text": "$3,700"
+    },
+    {
+      "label": "old_unit",
+      "cents": 200000,
+      "event_index": 2,
+      "formatted_text": "$2,000"
+    },
+    {
+      "label": "new_unit",
+      "cents": 185000,
+      "event_index": 2,
+      "formatted_text": "$1,850"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

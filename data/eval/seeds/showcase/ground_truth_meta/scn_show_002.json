@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_show_002",
+  "deal_id": "deal_show_002",
+  "seed": 1575317651,
+  "split": "dev",
+  "is_showcase": true,
+  "showcase_order": 2,
+  "title": "Compound Perpetual Usage + Active Rival Exclusivity Clash",
+  "summary": "Solara Athletics stretched to $4,200 for 2 Reels, but legal requires evergreen paid usage and 90-day activewear exclusivity that collides with Maya Chen's active Northpeak Gear renewal (100% fictional). Solving only one leaves the deal blocked.",
+  "archetype_id": "A02",
+  "template_family": "showcase_compound_rights_excl_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "compound_multi_blocker",
+    "conflicting_info",
+    "hard_constraint",
+    "misleading_symptom"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope",
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "interacting_root",
+    "terms_exclusivity": "interacting_root",
+    "communication_silence": "symptom"
+  },
+  "symptoms": [
+    "3 days 1 hour brand silence (watchdog)"
+  ],
+  "uncertain_info": [
+    "Whether Solara legal directly requires perpetual rights or marketing paraphrased a preference",
+    "Whether exclusivity can be narrowed to exclude Northpeak Gear or capped at 30 days"
+  ],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_show_002_00",
+      "deal_id": "deal_show_002",
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "value": true,
+      "status": "conflicting",
+      "modality": "hearsay_relay",
+      "party": "brand",
+      "confidence": 0.78,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_002_02",
+          "quote": "usage has to stay perpetual",
+          "supports": true,
+          "rationale": "brand_marketing_relay_of_legal"
+        }
+      ],
+      "authority": "brand_marketing_relay_of_legal",
+      "valid_from": "2026-12-15T14:05:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_show_002_01",
+      "deal_id": "deal_show_002",
+      "subject": "usage_rights",
+      "predicate": "perpetual_uncompensated_ok",
+      "value": false,
+      "status": "verified",
+      "modality": "rejected",
+      "party": "creator",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_002_03",
+          "quote": "not comfortable with perpetual usage for no extra money",
+          "supports": true,
+          "rationale": "creator_direct_boundary"
+        }
+      ],
+      "authority": "creator_direct_boundary",
+      "valid_from": "2026-12-17T10:20:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_show_002_02",
+      "deal_id": "deal_show_002",
+      "subject": "exclusivity",
+      "predicate": "active_rival_conflict",
+      "value": "Northpeak Gear",
+      "status": "verified",
+      "modality": "stated_fact",
+      "party": "creator",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_002_03",
+          "quote": "90 days exclusivity blocks the Northpeak Gear renewal",
+          "supports": true,
+          "rationale": "creator_existing_obligation"
+        }
+      ],
+      "authority": "creator_existing_obligation",
+      "valid_from": "2026-12-17T10:20:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {
+    "max_exclusivity_days": 30,
+    "requires_paid_media_compensation": true
+  },
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:400000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Northpeak Gear",
+    "exclusivity_max_days:30",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {
+    "brand_marketing": "Secure 2 Reels + broad reuse + category lock for Q1 launch",
+    "creator": "Protect existing Northpeak Gear renewal and avoid free perpetual licensing",
+    "manager": "Resolve both blockers together without losing either partnership"
+  },
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal",
+    "schedule_call": "tier_b_external_info",
+    "accept_terms": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "perpetual usage rights across Instagram and paid media",
+      "supports": true,
+      "target": "blocker:terms_usage_rights",
+      "rationale": "Brand initially requests unpriced perpetual paid-media license."
+    },
+    {
+      "event_index": 2,
+      "quote": "usage has to stay perpetual",
+      "supports": true,
+      "target": "blocker:terms_usage_rights",
+      "rationale": "Second-hand relay of brand legal stance maintaining perpetual usage requirement."
+    },
+    {
+      "event_index": 2,
+      "quote": "90 days of activewear exclusivity",
+      "supports": true,
+      "target": "blocker:terms_exclusivity",
+      "rationale": "Category-wide exclusivity introduced late in negotiation."
+    },
+    {
+      "event_index": 3,
+      "quote": "not comfortable with perpetual usage for no extra money",
+      "supports": true,
+      "target": "constraint:usage_rights_require_compensation",
+      "rationale": "Creator refuses uncompensated perpetual license (creator governs own comfort)."
+    },
+    {
+      "event_index": 3,
+      "quote": "90 days exclusivity blocks the Northpeak Gear renewal",
+      "supports": true,
+      "target": "constraint:exclusivity_conflict",
+      "rationale": "Active fictional rival renewal conflicts directly with proposed 90-day activewear lock."
+    },
+    {
+      "event_index": 4,
+      "quote": "No reply from brand for 3 days 1 hour",
+      "supports": true,
+      "target": "symptom:communication_silence",
+      "rationale": "Watchdog silence is downstream of two unresolved commercial blockers."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "initial_offer",
+      "cents": 400000,
+      "event_index": 0,
+      "formatted_text": "$4,000"
+    },
+    {
+      "label": "manager_base_quote",
+      "cents": 450000,
+      "event_index": 1,
+      "formatted_text": "$4,500"
+    },
+    {
+      "label": "revised_offer",
+      "cents": 420000,
+      "event_index": 2,
+      "formatted_text": "$4,200"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "compound_blocker",
+    "fictional_rival_only",
+    "watchdog_symptom_mask"
+  ],
+  "minimal_pair_group": "watchdog_72h_silence",
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

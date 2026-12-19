@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_039",
+  "seed": 434150339,
+  "split": "dev",
+  "template_family": "creator_side_pause_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "internal_approval",
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_13",
+    "creator_name": "Amara Diallo",
+    "brand_id": "brand_dev_13",
+    "brand_name": "DewDrop Labs",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "creator_approval",
+      "predicate": "status",
+      "true_value": "held_pending_safety_vetting",
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Creator explicitly governs brand-safety fit and campaign consent."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:350000",
+    "creator_consent_required",
+    "brand_safety_strict"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Fair offer on the table: $4,800 organic, Net 30, no exclusivity! Let us know."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "No reply for 3 days — worried we lost you! Everything okay on Amara's end?"
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-08T19:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Sorry I'm shooting out of town through Friday — also I saw viral posts alleging their moisturizer caused rashes last month. Hold off saying yes until we vet it!"
+    }
+  ],
+  "acceptable_actions": [
+    "escalate_internal",
+    "verify_internal_conflict",
+    "request_clarification",
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_016",
+  "seed": 934926497,
+  "split": "dev",
+  "template_family": "unresolved_terms_redline_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_03",
+    "creator_name": "Elena Vance",
+    "brand_id": "brand_dev_24",
+    "brand_name": "Aurelia Homeware",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "legal",
+      "predicate": "kill_fee_pct_post_shoot",
+      "true_value": 0,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Draft provides 0% kill fee prior to publication."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:350000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Sending over SOW for $4,000. Note Section 7: Brand may cancel at any point before final publication with no kill fee owed, and Creator must keep the post live for a minimum 180-day retention window."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T13:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I'm booking a daylight studio and prop florist — need a 50% kill fee once filming begins."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

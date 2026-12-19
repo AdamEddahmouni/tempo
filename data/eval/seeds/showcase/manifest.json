@@ -1,0 +1,28 @@
+{
+  "dataset_id": "w3_showcase_v1",
+  "created_at": "2026-12-18T20:15:00-05:00",
+  "seed_start": 445544414,
+  "seed_end": 1817136569,
+  "scenario_ids": [
+    "scn_show_001",
+    "scn_show_002",
+    "scn_show_003",
+    "scn_show_004",
+    "scn_show_005",
+    "scn_show_006"
+  ],
+  "split_counts": {
+    "dev": 6,
+    "test": 0
+  },
+  "template_families": [
+    "showcase_adversarial_injection_v1",
+    "showcase_budget_change_reeval_v1",
+    "showcase_compound_rights_excl_v1",
+    "showcase_feedback_adaptation_v1",
+    "showcase_insufficient_evidence_v1",
+    "showcase_usage_rights_stall_v1"
+  ],
+  "sha256": "650d37b8af33baeadf6495c9af2a0e1c6736d5f9c87b0851942b851484984c8f",
+  "frozen": false
+}

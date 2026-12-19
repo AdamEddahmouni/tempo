@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_17",
+    "name": "Hannah Kim",
+    "niche": "parenting",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@hannahdaily",
+        "followers": 175000
+      }
+    ],
+    "rate_floor_cents": 290000,
+    "stated_preferences": {
+      "max_revisions": 2,
+      "disclosure_policy": "ftc_mandatory"
+    }
+  },
+  "brand": {
+    "id": "brand_dev_28",
+    "name": "Fernwood Pet",
+    "category": "pet_nutrition",
+    "contacts": [
+      {
+        "name": "Elena Cruz",
+        "email": "elena@fernwoodpet.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_053",
+    "creator_id": "creator_dev_17",
+    "brand_id": "brand_dev_28",
+    "title": "Fernwood Pet x Hannah Kim - Post-Holiday Check-In",
+    "stage": "on_hold",
+    "status": "active",
+    "value_cents": 320000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d53_1",
+          "description": "1 TikTok video",
+          "platform": "tiktok",
+          "due_at": "2027-02-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-10T10:00:00-05:00",
+    "updated_at": "2026-12-11T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_053_00",
+      "deal_id": "deal_dev_053",
+      "occurred_at": "2026-12-10T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:elena@fernwoodpet.example",
+      "actor": "brand",
+      "raw_text": "Everything looks aligned around $3,200 — let's hold off over the holidays and pick this back up Jan 12 when our new brand manager starts.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_053_01",
+      "deal_id": "deal_dev_053",
+      "occurred_at": "2026-12-11T09:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Sounds perfect — marking Jan 12 on our calendar and wishing your team happy holidays!",
+      "metadata": {}
+    }
+  ]
+}

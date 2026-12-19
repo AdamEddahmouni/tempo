@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_047",
+  "seed": 43403350,
+  "split": "dev",
+  "template_family": "adapt_noop_control_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_14",
+    "creator_name": "Noah Bennett",
+    "brand_id": "brand_dev_14",
+    "brand_name": "Stratos Retail",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "legal",
+      "predicate": "ai_training_clause",
+      "true_value": true,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "No amended contract delivered; AI block remains active."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:800000",
+    "policy_ai_likeness_training"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "SOW ($9,000) Section 8 grants perpetual rights to train synthetic voice AI on delivered audio."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hey team, everyone here loved Noah's mic shootout video — super excited to partner soon!"
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": 1,
+  "acceptable_actions_after_revision": [
+    "prepare_redline",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_revision": [
+    "accept_terms"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

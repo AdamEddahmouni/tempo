@@ -1,7 +1,7 @@
 # W0 Foundation
 
 **Status:** Complete - foundation contracts, ownership map and public repository established; refinement 1 (W3/W6 P0 findings) applied.
-**Repository:** https://github.com/AdamEddahmouni/adaptive-deal-intelligence (public)
+**Repository:** https://github.com/AdamEddahmouni/tempo (public)
 **Branch:** `main` | **Remote:** `origin`
 **Prepared:** 2026-12-18 ~20:15 ET
 **Authority:** `docs/PROJECT_STATE.md` (decisions), `docs/workstreams.json` (machine-readable workstreams).

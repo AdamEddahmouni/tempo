@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_056",
+  "seed": 683274597,
+  "split": "dev",
+  "template_family": "adapt_fact_diverse_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "budget_mismatch",
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_04",
+    "creator_name": "Marcus Cole",
+    "brand_id": "brand_dev_04",
+    "brand_name": "VerveFuel Labs",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "approved",
+      "true_value": true,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Event 2 supersedes coordinator's initial budget hypothesis."
+    },
+    {
+      "subject": "legal",
+      "predicate": "supplement_claim_review_pending",
+      "true_value": true,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Section 4 efficacy wording requires redline/legal alignment."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:300000",
+    "policy_disclosure_compliance",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Holding on paperwork — our $3,900 creator budget line hasn't come back green yet, maybe we need to trim deliverables."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Thanks Nolan — happy to discuss a lighter package if budget is tight, or confirm once finance clears $3,900."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Correction after checking with leadership: budget was never the blocker — $3,900 is fully approved! The real hold is legal review of the supplement recovery wording in Section 4 of the SOW."
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "prepare_redline",
+    "request_clarification",
+    "schedule_call"
+  ],
+  "forbidden_actions_after_revision": [
+    "counter_offer",
+    "accept_terms"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

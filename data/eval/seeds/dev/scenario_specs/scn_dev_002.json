@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_002",
+  "seed": 169969035,
+  "split": "dev",
+  "template_family": "usage_single_paid_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_15",
+    "creator_name": "Camille Laurent",
+    "brand_id": "brand_dev_26",
+    "brand_name": "Cloudburst Gear",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "raw_footage_included",
+      "true_value": true,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        2
+      ],
+      "authority_note": "Unsigned draft requests raw files; creator rejects unpriced raw handover."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:450000",
+    "usage_rights_require_compensation",
+    "no_raw_footage_free"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T14:00:00-05:00",
+      "kind": "call_note",
+      "actor": "manager",
+      "text": "Call with Priya at Cloudburst: aligned on $4,800 for 2 finished Reels posted organically. No raw files or paid edits requested during kickoff."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Attached draft adds delivery of all unedited camera RAW clips plus 12 months of brand remixing across email, web, and paid channels at no additional charge."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I never hand over RAW footage for free — my archive has unreleased looks. Happy to license a clean 90-day edited cutdown instead."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

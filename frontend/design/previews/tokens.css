@@ -1,0 +1,56 @@
+/* W6 design tokens. Colour says WHO (brand, creator) or WHETHER (block, warn, pass). Never decoration.
+   Type says WHOSE WORDS: serif = quoted from a source event; sans = the interface or the engine. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Schibsted+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --ground: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #16202b;
+  --muted: #4e5b68;
+  --line: #d3dae1;
+  --brand-party: #6b3fa0;
+  --creator-party: #0079b0;
+  --block: #b3261e;
+  --block-bg: #fdecea;
+  --warn: #7a4f00;
+  --warn-bg: #fff2cf;
+  --pass: #1b6b3a;
+  --pass-bg: #e5f4ea;
+  --mark: #fff0b8;
+  --ui: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --said: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.45 var(--ui); }
+/* No tabular-nums: in this face it also widens full stops and commas. */
+h1 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+h3 { font-size: 15px; margin: 0 0 4px; }
+p { margin: 0 0 8px; max-width: 74ch; }
+a { color: var(--ink); }
+button, select, textarea, input { font: inherit; color: inherit; }
+button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 6px; background: var(--surface); cursor: pointer; }
+button.primary { background: var(--ink); color: #fff; }
+button.quiet { border-color: var(--line); }
+:focus-visible { outline: 3px solid var(--creator-party); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.said { font-family: var(--said); font-size: 17px; line-height: 1.5; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.mockbar { background: var(--warn-bg); color: var(--warn); padding: 6px 16px; font-size: 13px; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top strong { margin-right: 8px; }
+.tag { display: inline-block; font-size: 12.5px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; }
+.tag.block { background: var(--block-bg); color: var(--block); border-color: var(--block); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.tag.pass { background: var(--pass-bg); color: var(--pass); border-color: var(--pass); }
+/* Claim status is shape + word, never colour alone. */
+.tag.verified { border: 1px solid var(--ink); }
+.tag.inferred { border: 1px dashed var(--ink); }
+.tag.conflicting { border: 3px double var(--ink); }
+.tag.unknown { border: 1px dotted var(--ink); color: var(--muted); }
+.brandc { color: var(--brand-party); }
+.creatorc { color: var(--creator-party); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

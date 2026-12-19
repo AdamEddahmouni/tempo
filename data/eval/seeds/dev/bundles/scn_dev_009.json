@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_14",
+    "name": "Noah Bennett",
+    "niche": "audio_gear",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@noahsoundlab",
+        "followers": 280000
+      }
+    ],
+    "rate_floor_cents": 800000,
+    "stated_preferences": {
+      "no_ai_likeness_training": true,
+      "retain_copyright": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_14",
+    "name": "Stratos Retail",
+    "category": "apparel_retail",
+    "contacts": [
+      {
+        "name": "Evan Holt",
+        "email": "legal@stratosretail.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_009",
+    "creator_id": "creator_dev_14",
+    "brand_id": "brand_dev_14",
+    "title": "Stratos Retail x Noah Bennett - Studio Monitor Launch",
+    "stage": "contract",
+    "status": "at_risk",
+    "value_cents": 1200000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d09_1",
+          "description": "1 dedicated YouTube review",
+          "platform": "youtube",
+          "due_at": "2027-02-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "90d paid license commercially; Section 9.3 grants AI training",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-03T10:00:00-05:00",
+    "updated_at": "2026-12-10T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_009_00",
+      "deal_id": "deal_dev_009",
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:legal@stratosretail.example",
+      "actor": "brand",
+      "raw_text": "Commercial terms look great at $12,000 with 90-day paid usage. Sending standard legal paper over shortly.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_009_01",
+      "deal_id": "deal_dev_009",
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:legal@stratosretail.example",
+      "actor": "brand",
+      "raw_text": "Draft Section 9.3: All deliverables are work-for-hire owned by Company; Company may train generative AI models and produce synthetic voice or likeness variants in perpetuity without further compensation.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_009_02",
+      "deal_id": "deal_dev_009",
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Absolutely no AI voice training and I keep underlying copyright — fix that clause or I'm out.",
+      "metadata": {}
+    }
+  ]
+}

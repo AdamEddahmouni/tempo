@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_014",
+  "seed": 2032327309,
+  "split": "dev",
+  "template_family": "soft_pref_tradeoff_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "terms_compensation"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_18",
+    "creator_name": "Samira Patel",
+    "brand_id": "brand_dev_23",
+    "brand_name": "Clearpath Books",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "compensation",
+      "predicate": "gross_vs_net",
+      "true_value": "gross_incl_agency_fee",
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Ambiguity resolved by brand quote; net payout $3,600 violates $4,200 floor."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:420000",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We can do $4,500 gross inclusive of any management fees, FTC disclosure included, Net 30 from live post."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Need to confirm gross vs net: 20% commission on $4,500 drops Samira to $3,600 net — below her $4,200 floor! Temporary Q4 note: faster close preferred if math works."
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

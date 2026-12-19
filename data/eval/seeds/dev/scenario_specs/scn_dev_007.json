@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_007",
+  "seed": 403307424,
+  "split": "dev",
+  "template_family": "compound_rights_excl_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_19",
+    "creator_name": "Owen Gallagher",
+    "brand_id": "brand_dev_20",
+    "brand_name": "Quarry Outdoor",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "duration_days",
+      "true_value": 90,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Exceeds Owen's 30-day cap and overlaps Cobalt Hydration."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:380000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Cobalt Hydration",
+    "exclusivity_max_days:30"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-02T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Quarry Outdoor has $4,100 for Owen's YouTube segment; we need no-expiry paid distribution plus 90 days exclusivity across camping and hydration gear."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-04T15:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Pending Cobalt Hydration contract runs through March — can't lock hydration, and no free unlimited ad rights."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-08T16:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply from brand for 96 hours. Watchdog flagged deal stalled."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer",
+    "prepare_redline"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

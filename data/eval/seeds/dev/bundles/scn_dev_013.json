@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_20",
+    "name": "Keiko Watanabe",
+    "niche": "stationery",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@keikodraws",
+        "followers": 145000
+      }
+    ],
+    "rate_floor_cents": 260000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "no_ai_likeness_training": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_19",
+    "name": "Linden Stationery",
+    "category": "paper_goods",
+    "contacts": [
+      {
+        "name": "Arthur Ng",
+        "email": "arthur@lindenpaper.example",
+        "role": "brand_manager"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_013",
+    "creator_id": "creator_dev_20",
+    "brand_id": "brand_dev_19",
+    "title": "Linden Stationery x Keiko Watanabe - Planner Unbox",
+    "stage": "negotiation",
+    "status": "active",
+    "value_cents": 290000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d13_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-01T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "60d organic website repost",
+        "channels": [],
+        "paid_media_allowed": false,
+        "perpetual": false,
+        "compensation_cents": 20000,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-09T10:00:00-05:00",
+    "updated_at": "2026-12-10T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_013_00",
+      "deal_id": "deal_dev_013",
+      "occurred_at": "2026-12-09T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:arthur@lindenpaper.example",
+      "actor": "brand",
+      "raw_text": "We're at $2,900 total ($2,700 base + $200 for 60d organic homepage gallery). Want to jump on a 45-minute Zoom Friday to walk through the moodboard and confirm?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_013_01",
+      "deal_id": "deal_dev_013",
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Fee is fine and 60d organic gallery works — please keep everything in writing over email if possible, I have studio deadlines Friday.",
+      "metadata": {}
+    }
+  ]
+}

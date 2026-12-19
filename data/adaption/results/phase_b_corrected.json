@@ -1,0 +1,644 @@
+{
+ "records": [
+  {
+   "label": "A5b repair drill (string where integer required)",
+   "role": "explain",
+   "requested": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "served_by": "gemma-4-26b-a4b-it",
+   "latency_ms": 390,
+   "prompt_tokens": 77,
+   "completion_tokens": 7,
+   "cost_usd": 7.675500000000001e-06,
+   "schema_valid": true,
+   "parsed": {
+    "summary": 0
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 390
+  },
+  {
+   "label": "extract [gemma-4-26b-a4b-it]",
+   "role": "extract_claims",
+   "requested": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "served_by": "gemma-4-26b-a4b-it",
+   "latency_ms": 1796,
+   "prompt_tokens": 413,
+   "completion_tokens": 369,
+   "cost_usd": 0.00012568950000000002,
+   "schema_valid": true,
+   "parsed": {
+    "claims": [
+     {
+      "subject": "brand",
+      "predicate": "has budget for",
+      "value": "$4,000",
+      "event_id": "evt_001",
+      "quote": "We have a $4,000 budget for two reels"
+     },
+     {
+      "subject": "reels",
+      "predicate": "require",
+      "value": "perpetual usage rights across Instagram and paid media",
+      "event_id": "evt_001",
+      "quote": "we would need perpetual usage rights across Instagram and paid media"
+     },
+     {
+      "subject": "reels",
+      "predicate": "start date",
+      "value": "Jan 5",
+      "event_id": "evt_001",
+      "quote": "Can you start by Jan 5?"
+     },
+     {
+      "subject": "Maya",
+      "predicate": "rate for scope",
+      "value": "$4,500 all-in",
+      "event_id": "evt_002",
+      "quote": "her rate for this scope is $4,500 all-in"
+     },
+     {
+      "subject": "brand",
+      "predicate": "can stretch budget to",
+      "value": "$4,200",
+      "event_id": "evt_003",
+      "quote": "We can stretch to $4,200"
+     },
+     {
+      "subject": "usage",
+      "predicate": "must be",
+      "value": "perpetual",
+      "event_id": "evt_003",
+      "quote": "the usage has to stay perpetual"
+     },
+     {
+      "subject": "brand",
+      "predicate": "requires",
+      "value": "90 days of activewear exclusivity",
+      "event_id": "evt_003",
+      "quote": "Also we need 90 days of activewear exclusivity"
+     }
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 1796,
+   "quality": {
+    "claims": 7,
+    "valid_event_ids": 7,
+    "quote_found": 7
+   }
+  },
+  {
+   "label": "diagnose [gemma-4-26b-a4b-it]",
+   "role": "diagnose",
+   "requested": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "served_by": "gemma-4-26b-a4b-it",
+   "latency_ms": 6687,
+   "prompt_tokens": 846,
+   "completion_tokens": 298,
+   "cost_usd": 0.00014070899999999998,
+   "schema_valid": true,
+   "parsed": {
+    "hypotheses": [
+     {
+      "code": "communication_silence",
+      "confidence": 0.9,
+      "rationale": "The deal status is explicitly 'stalled' and the 'waiting_on' field confirms the brand has not replied to the revised scope and counter-offer since 2026-12-15."
+     },
+     {
+      "code": "terms_usage_rights",
+      "confidence": 0.85,
+      "rationale": "There is a direct conflict regarding 'usage_rights.perpetual' where the brand requires perpetual rights and the creator refuses them without additional compensation."
+     },
+     {
+      "code": "terms_exclusivity",
+      "confidence": 0.8,
+      "rationale": "There is a conflict regarding 'exclusivity.duration_days' (90 days vs 30 days) and a specific conflict with an existing deal (Northpeak Gear)."
+     },
+     {
+      "code": "terms_compensation",
+      "confidence": 0.7,
+      "rationale": "The stalemate is driven by the creator's refusal of perpetual usage without 'additional compensation', suggesting a mismatch between the current budget and the value of the rights requested."
+     },
+     {
+      "code": "missing_information",
+      "confidence": 0.6,
+      "rationale": "The 'unknowns' field explicitly lists unanswered questions regarding whether the brand will pay separately for rights and the execution status of the contract."
+     }
+    ],
+    "insufficient_evidence": false
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 6687,
+   "quality": {
+    "n_hypotheses": 5,
+    "top1": "communication_silence",
+    "matches_fixture": false
+   }
+  },
+  {
+   "label": "propose [gemma-4-26b-a4b-it]",
+   "role": "propose_actions",
+   "requested": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "served_by": "gemma-4-26b-a4b-it",
+   "latency_ms": 844,
+   "prompt_tokens": 801,
+   "completion_tokens": 133,
+   "cost_usd": 9.519150000000001e-05,
+   "schema_valid": true,
+   "parsed": {
+    "actions": [
+     {
+      "type": "send_followup",
+      "description": "Send a follow-up message to the brand to prompt a response regarding the revised scope and the usage-rights counter."
+     },
+     {
+      "type": "counter_offer",
+      "description": "Propose a tiered compensation structure where perpetual usage rights are granted in exchange for an additional fee above the $4,200 budget."
+     },
+     {
+      "type": "propose_usage_terms",
+      "description": "Propose a limited-term usage license (e.g., 12 months) to resolve the conflict between the brand's perpetual requirement and the creator's refusal."
+     }
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 859,
+   "quality": {
+    "n_actions": 3,
+    "valid_types": 3
+   }
+  },
+  {
+   "label": "explain [gemma-4-26b-a4b-it]",
+   "role": "explain",
+   "requested": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "served_by": "gemma-4-26b-a4b-it",
+   "latency_ms": 500,
+   "prompt_tokens": 115,
+   "completion_tokens": 52,
+   "cost_usd": 2.20575e-05,
+   "schema_valid": true,
+   "parsed": {
+    "summary": "The proposed action to act_propose_terms is currently hindered by a blocker regarding terms_usage_rights, despite the constraints being successfully checked.",
+    "what_would_change": [
+     "resolution of terms_usage_rights blocker"
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 515
+  },
+  {
+   "label": "extract [gemma-4-31b-it]",
+   "role": "extract_claims",
+   "requested": "gemma-4-31b-it",
+   "ok": true,
+   "served_by": "gemma-4-31b-it",
+   "latency_ms": 4609,
+   "prompt_tokens": 413,
+   "completion_tokens": 426,
+   "cost_usd": 0.00016665,
+   "schema_valid": true,
+   "parsed": {
+    "claims": [
+     {
+      "subject": "brand",
+      "predicate": "offered_budget",
+      "value": 4000,
+      "event_id": "evt_001",
+      "quote": "$4,000 budget for two reels"
+     },
+     {
+      "subject": "brand",
+      "predicate": "requested_usage",
+      "value": "perpetual usage rights across Instagram and paid media",
+      "event_id": "evt_001",
+      "quote": "perpetual usage rights across Instagram and paid media"
+     },
+     {
+      "subject": "brand",
+      "predicate": "requested_start_date",
+      "value": "Jan 5",
+      "event_id": "evt_001",
+      "quote": "Can you start by Jan 5?"
+     },
+     {
+      "subject": "manager",
+      "predicate": "counter_offered_budget",
+      "value": 4500,
+      "event_id": "evt_002",
+      "quote": "her rate for this scope is $4,500 all-in"
+     },
+     {
+      "subject": "manager",
+      "predicate": "requested_usage_payment",
+      "value": "paid line item",
+      "event_id": "evt_002",
+      "quote": "perpetual paid-media usage needs to be a paid line item"
+     },
+     {
+      "subject": "brand",
+      "predicate": "counter_offered_budget",
+      "value": 4200,
+      "event_id": "evt_003",
+      "quote": "We can stretch to $4,200"
+     },
+     {
+      "subject": "brand",
+      "predicate": "requested_usage",
+      "value": "perpetual",
+      "event_id": "evt_003",
+      "quote": "the usage has to stay perpetual"
+     },
+     {
+      "subject": "brand",
+      "predicate": "requested_exclusivity",
+      "value": "90 days of activewear exclusivity",
+      "event_id": "evt_003",
+      "quote": "we need 90 days of activewear exclusivity"
+     }
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 4625,
+   "quality": {
+    "claims": 8,
+    "valid_event_ids": 8,
+    "quote_found": 8
+   }
+  },
+  {
+   "label": "diagnose [gemma-4-31b-it]",
+   "role": "diagnose",
+   "requested": "gemma-4-31b-it",
+   "ok": true,
+   "served_by": "gemma-4-31b-it",
+   "latency_ms": 2953,
+   "prompt_tokens": 846,
+   "completion_tokens": 215,
+   "cost_usd": 0.00011851999999999998,
+   "schema_valid": true,
+   "parsed": {
+    "hypotheses": [
+     {
+      "code": "terms_usage_rights",
+      "confidence": 0.9,
+      "rationale": "There is an active conflict regarding perpetual usage rights and a lack of agreement on additional compensation for them."
+     },
+     {
+      "code": "terms_exclusivity",
+      "confidence": 0.85,
+      "rationale": "There is a direct conflict between the brand's 90-day request and the creator's 30-day limit, compounded by a conflict with Northpeak Gear."
+     },
+     {
+      "code": "communication_silence",
+      "confidence": 0.7,
+      "rationale": "The deal status is 'stalled' and the system is waiting on a reply from the brand since 2026-12-15."
+     },
+     {
+      "code": "missing_information",
+      "confidence": 0.6,
+      "rationale": "There are explicit unknowns regarding whether the brand will pay for perpetual usage and the execution status of the contract."
+     }
+    ],
+    "insufficient_evidence": false
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 2953,
+   "quality": {
+    "n_hypotheses": 4,
+    "top1": "terms_usage_rights",
+    "matches_fixture": true
+   }
+  },
+  {
+   "label": "propose [gemma-4-31b-it]",
+   "role": "propose_actions",
+   "requested": "gemma-4-31b-it",
+   "ok": true,
+   "served_by": "gemma-4-31b-it",
+   "latency_ms": 2046,
+   "prompt_tokens": 801,
+   "completion_tokens": 171,
+   "cost_usd": 9.951e-05,
+   "schema_valid": true,
+   "parsed": {
+    "actions": [
+     {
+      "type": "send_followup",
+      "description": "Follow up with the brand regarding the revised scope and usage-rights counter since they have been unresponsive for over 3 days."
+     },
+     {
+      "type": "counter_offer",
+      "description": "Propose a specific additional compensation fee for perpetual usage rights to resolve the conflict between the brand's requirement and the creator's refusal."
+     },
+     {
+      "type": "propose_usage_terms",
+      "description": "Suggest a time-limited usage period (e.g., 12-24 months) as a middle ground between perpetual rights and the creator's current stance."
+     }
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 2046,
+   "quality": {
+    "n_actions": 3,
+    "valid_types": 3
+   }
+  },
+  {
+   "label": "explain [gemma-4-31b-it]",
+   "role": "explain",
+   "requested": "gemma-4-31b-it",
+   "ok": true,
+   "served_by": "gemma-4-31b-it",
+   "latency_ms": 1031,
+   "prompt_tokens": 114,
+   "completion_tokens": 47,
+   "cost_usd": 3.023e-05,
+   "schema_valid": true,
+   "parsed": {
+    "summary": "The recommended action is to propose terms, but this is currently blocked by unresolved usage rights issues, despite six constraints being checked.",
+    "what_would_change": [
+     "resolution of terms_usage_rights blockers"
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 1047
+  },
+  {
+   "label": "extract [nemotron-SEA-LION-v4.8-120b-a12b]",
+   "role": "extract_claims",
+   "requested": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "ok": false,
+   "error": "adaption_schema_mismatch",
+   "wall_ms": 8139,
+   "quality": {
+    "claims": 0,
+    "valid_event_ids": 0,
+    "quote_found": 0
+   }
+  },
+  {
+   "label": "diagnose [nemotron-SEA-LION-v4.8-120b-a12b]",
+   "role": "diagnose",
+   "requested": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "ok": false,
+   "error": "adaption_schema_mismatch",
+   "wall_ms": 6000,
+   "quality": {
+    "n_hypotheses": 0,
+    "top1": null,
+    "matches_fixture": false
+   }
+  },
+  {
+   "label": "propose [nemotron-SEA-LION-v4.8-120b-a12b]",
+   "role": "propose_actions",
+   "requested": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "ok": true,
+   "served_by": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "latency_ms": 2094,
+   "prompt_tokens": 728,
+   "completion_tokens": 324,
+   "cost_usd": 0.00020404,
+   "schema_valid": true,
+   "parsed": {
+    "actions": [
+     {
+      "type": "propose_usage_terms",
+      "description": "Propose a tiered usage rights package: 12 months organic + paid media for $4,200, with option to extend perpetual for additional $1,500"
+     },
+     {
+      "type": "counter_offer",
+      "description": "Counter exclusivity to 30 days max, with carve-out for Northpeak Gear renewal, and request written confirmation of no other activewear conflicts"
+     },
+     {
+      "type": "send_followup",
+      "description": "Send follow-up to brand summarizing revised scope, usage rights counter, and exclusivity counter; request response by EOD tomorrow"
+     }
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 2094,
+   "quality": {
+    "n_actions": 3,
+    "valid_types": 3
+   }
+  },
+  {
+   "label": "explain [nemotron-SEA-LION-v4.8-120b-a12b]",
+   "role": "explain",
+   "requested": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "ok": true,
+   "served_by": "nemotron-SEA-LION-v4.8-120b-a12b",
+   "latency_ms": 1733,
+   "prompt_tokens": 110,
+   "completion_tokens": 268,
+   "cost_usd": 0.0001294,
+   "schema_valid": true,
+   "parsed": {
+    "summary": "The recommended action is to propose terms, but progress is blocked by unresolved terms usage rights issues; six constraints have been verified.",
+    "what_would_change": [
+     "Resolution of terms usage rights disputes",
+     "Modification of any of the six verified constraints",
+     "Change in recommended action from act_propose_terms to an alternative"
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 1750
+  },
+  {
+   "label": "extract [glm-5.3-flash]",
+   "role": "extract_claims",
+   "requested": "glm-5.3-flash",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 8858,
+   "quality": {
+    "claims": 0,
+    "valid_event_ids": 0,
+    "quote_found": 0
+   }
+  },
+  {
+   "label": "diagnose [glm-5.3-flash]",
+   "role": "diagnose",
+   "requested": "glm-5.3-flash",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 2953,
+   "quality": {
+    "n_hypotheses": 0,
+    "top1": null,
+    "matches_fixture": false
+   }
+  },
+  {
+   "label": "propose [glm-5.3-flash]",
+   "role": "propose_actions",
+   "requested": "glm-5.3-flash",
+   "ok": false,
+   "error": "adaption_schema_mismatch",
+   "wall_ms": 11000,
+   "quality": {
+    "n_actions": 0,
+    "valid_types": 0
+   }
+  },
+  {
+   "label": "explain [glm-5.3-flash]",
+   "role": "explain",
+   "requested": "glm-5.3-flash",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 2890
+  },
+  {
+   "label": "extract [deepseek-v4.1-flash-1017]",
+   "role": "extract_claims",
+   "requested": "deepseek-v4.1-flash-1017",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 2718,
+   "quality": {
+    "claims": 0,
+    "valid_event_ids": 0,
+    "quote_found": 0
+   }
+  },
+  {
+   "label": "diagnose [deepseek-v4.1-flash-1017]",
+   "role": "diagnose",
+   "requested": "deepseek-v4.1-flash-1017",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 2046,
+   "quality": {
+    "n_hypotheses": 0,
+    "top1": null,
+    "matches_fixture": false
+   }
+  },
+  {
+   "label": "propose [deepseek-v4.1-flash-1017]",
+   "role": "propose_actions",
+   "requested": "deepseek-v4.1-flash-1017",
+   "ok": true,
+   "served_by": "deepseek-v4.1-flash-1017",
+   "latency_ms": 6609,
+   "prompt_tokens": 712,
+   "completion_tokens": 351,
+   "cost_usd": 0.0006348,
+   "schema_valid": true,
+   "parsed": {
+    "actions": [
+     {
+      "type": "propose_usage_terms",
+      "description": "Propose revised usage-rights terms: either limited-term usage (e.g., 12 months) at the current budget, or perpetual usage only with a separately itemized compensation fee."
+     },
+     {
+      "type": "counter_offer",
+      "description": "Counter the brand's 90-day exclusivity request with a 30-day activewear exclusivity window to avoid conflicting with the Northpeak Gear renewal, subject to creator and manager approval."
+     },
+     {
+      "type": "send_followup",
+      "description": "Send a follow-up to the brand requesting a reply to the revised scope and usage-rights counter, noting the deal is stalled pending their response."
+     }
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 6609,
+   "quality": {
+    "n_actions": 3,
+    "valid_types": 3
+   }
+  },
+  {
+   "label": "explain [deepseek-v4.1-flash-1017]",
+   "role": "explain",
+   "requested": "deepseek-v4.1-flash-1017",
+   "ok": true,
+   "served_by": "deepseek-v4.1-flash-1017",
+   "latency_ms": 6625,
+   "prompt_tokens": 123,
+   "completion_tokens": 381,
+   "cost_usd": 0.0004941,
+   "schema_valid": true,
+   "parsed": {
+    "summary": "The recommended action is to propose terms. The identified blocker is terms_usage_rights, and 6 constraints have been checked. This supports moving toward a terms proposal only if the usage-rights terms are addressed.",
+    "what_would_change": [
+     "Resolution or clarification of the terms_usage_rights blocker",
+     "A change in the checked constraints, such as a new constraint failure or additional required checks",
+     "Evidence that proposing terms is inappropriate or premature despite the current recommendation"
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 6640
+  },
+  {
+   "label": "extract [glm-5.2]",
+   "role": "extract_claims",
+   "requested": "glm-5.2",
+   "ok": false,
+   "error": "adaption_schema_mismatch",
+   "wall_ms": 23484,
+   "quality": {
+    "claims": 0,
+    "valid_event_ids": 0,
+    "quote_found": 0
+   }
+  },
+  {
+   "label": "diagnose [glm-5.2]",
+   "role": "diagnose",
+   "requested": "glm-5.2",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 10702,
+   "quality": {
+    "n_hypotheses": 0,
+    "top1": null,
+    "matches_fixture": false
+   }
+  },
+  {
+   "label": "propose [glm-5.2]",
+   "role": "propose_actions",
+   "requested": "glm-5.2",
+   "ok": false,
+   "error": "adaption_empty_output: no text",
+   "wall_ms": 9891,
+   "quality": {
+    "n_actions": 0,
+    "valid_types": 0
+   }
+  },
+  {
+   "label": "explain [glm-5.2]",
+   "role": "explain",
+   "requested": "glm-5.2",
+   "ok": true,
+   "served_by": "glm-5.2",
+   "latency_ms": 3250,
+   "prompt_tokens": 102,
+   "completion_tokens": 210,
+   "cost_usd": 0.0010668000000000001,
+   "schema_valid": true,
+   "parsed": {
+    "summary": "The recommended action is to propose terms (act_propose_terms), but it is blocked by unresolved terms usage rights. Six constraints were checked during evaluation.",
+    "what_would_change": [
+     "Resolution or clarification of terms usage rights",
+     "Updated constraint results reducing or eliminating the blocker",
+     "Stakeholder agreement on usage rights terms"
+    ]
+   },
+   "response_id": "[redacted-response-id]",
+   "wall_ms": 3265
+  }
+ ],
+ "generated_at": "2026-12-18T20:26:46-0500"
+}

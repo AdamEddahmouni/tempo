@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_show_aiden",
+    "name": "Aiden Morales",
+    "niche": "culinary",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@aidencooks",
+        "followers": 119000
+      }
+    ],
+    "rate_floor_cents": 240000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_show_harbor",
+    "name": "Harbor Goods",
+    "category": "kitchenware",
+    "contacts": [
+      {
+        "name": "Dana Ruiz",
+        "email": "dana@harborgoods.example",
+        "role": "brand_marketing"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_show_005",
+    "creator_id": "creator_show_aiden",
+    "brand_id": "brand_show_harbor",
+    "title": "Harbor Goods x Aiden Morales - Cast Iron Inquiry",
+    "stage": "qualifying",
+    "status": "stalled",
+    "value_cents": null,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_s5_1",
+          "description": "Potential recipe collab (unscoped)",
+          "platform": "tiktok",
+          "due_at": null,
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-11T10:00:00-05:00",
+    "updated_at": "2026-12-15T14:20:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_show_005_00",
+      "deal_id": "deal_show_005",
+      "occurred_at": "2026-12-11T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:dana@harborgoods.example",
+      "actor": "brand",
+      "raw_text": "Hey Sam, we'd love to explore something with Aiden for winter cookware. Sending details once our team lines up internally.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_005_01",
+      "deal_id": "deal_show_005",
+      "occurred_at": "2026-12-15T14:20:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:dana@harborgoods.example",
+      "actor": "brand",
+      "raw_text": "Quick note — let's hold off on next steps for a bit and circle back when things settle on our side.",
+      "metadata": {}
+    }
+  ]
+}

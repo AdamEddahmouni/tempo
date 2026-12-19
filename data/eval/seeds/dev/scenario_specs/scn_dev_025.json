@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_025",
+  "seed": 1323438859,
+  "split": "dev",
+  "template_family": "missing_info_intake_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "missing_information"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_18",
+    "creator_name": "Samira Patel",
+    "brand_id": "brand_dev_23",
+    "brand_name": "Clearpath Books",
+    "manager_id": "manager_sam"
+  },
+  "facts": [],
+  "constraints": [
+    "creator_rate_floor:420000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We'd like 2 LinkedIn posts at $4,400 for our budgeting workbook launch."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Thanks Sonia — before drafting, please confirm target countries (US only or UK too?) and whether paid boosting is included."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-10T12:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Checking on creative copy now, will revert soon — excited for this!"
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

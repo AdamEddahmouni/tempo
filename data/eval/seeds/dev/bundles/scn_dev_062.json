@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_08",
+    "name": "Sienna Grant",
+    "niche": "outdoors",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@siennatrails",
+        "followers": 188000
+      }
+    ],
+    "rate_floor_cents": 360000,
+    "stated_preferences": {
+      "max_exclusivity_days": 45,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_10",
+    "name": "Cinder Fitness",
+    "category": "fitness_apparel",
+    "contacts": [
+      {
+        "name": "Owen Price",
+        "email": "owen@cinderfit.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_062",
+    "creator_id": "creator_dev_08",
+    "brand_id": "brand_dev_10",
+    "title": "Cinder Fitness x Sienna Grant - Hard Constraint Guardrail",
+    "stage": "negotiation",
+    "status": "at_risk",
+    "value_cents": 210000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d62_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-12T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": {
+        "category": "activewear",
+        "duration_days": 90,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-06T10:00:00-05:00",
+    "updated_at": "2026-12-07T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_062_00",
+      "deal_id": "deal_dev_062",
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:owen@cinderfit.example",
+      "actor": "brand",
+      "raw_text": "Cinder Fitness can offer $2,100 flat with 90-day activewear exclusivity. Can we lock today?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_062_01",
+      "deal_id": "deal_dev_062",
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Hard no below $3,600, and my active Northpeak Gear outdoor-apparel deal prohibits any 90-day activewear lock.",
+      "metadata": {}
+    }
+  ]
+}

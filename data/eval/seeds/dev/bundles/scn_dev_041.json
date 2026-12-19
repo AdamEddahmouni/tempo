@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_20",
+    "name": "Keiko Watanabe",
+    "niche": "stationery",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@keikodraws",
+        "followers": 145000
+      }
+    ],
+    "rate_floor_cents": 260000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "no_ai_likeness_training": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_19",
+    "name": "Linden Stationery",
+    "category": "paper_goods",
+    "contacts": [
+      {
+        "name": "Arthur Ng",
+        "email": "arthur@lindenpaper.example",
+        "role": "brand_manager"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_041",
+    "creator_id": "creator_dev_20",
+    "brand_id": "brand_dev_19",
+    "title": "Linden Stationery x Keiko Watanabe - Spring Drop Revision",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 280000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d41_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-10T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "perpetual paid ads",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-09T15:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_041_00",
+      "deal_id": "deal_dev_041",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:arthur@lindenpaper.example",
+      "actor": "brand",
+      "raw_text": "We need $2,800 flat including unlimited perpetual paid usage for Keiko's Reel.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_041_01",
+      "deal_id": "deal_dev_041",
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Keiko's $2,800 covers organic posting; paid ads need a finite 90-day license priced at +$750 ($3,550 total).",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_041_02",
+      "deal_id": "deal_dev_041",
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:arthur@lindenpaper.example",
+      "actor": "brand",
+      "raw_text": "Update: legal retracted the perpetual ask and finance approved $3,550 total for 90 days paid usage only!",
+      "metadata": {}
+    }
+  ]
+}

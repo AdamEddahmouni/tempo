@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_038",
+  "seed": 295733607,
+  "split": "dev",
+  "template_family": "contact_turnover_drift_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "conflicting_information",
+    "internal_approval",
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_13",
+    "creator_name": "Amara Diallo",
+    "brand_id": "brand_dev_13",
+    "brand_name": "DewDrop Labs",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "carve_out_suncrest",
+      "true_value": true,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        1
+      ],
+      "authority_note": "Interim draft conflicts with prior written carve-out email."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:350000",
+    "exclusivity_conflict:Suncrest Wellness"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-02T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Confirmed at $4,100 with explicit written carve-out for Suncrest Wellness supplements. Handing off tomorrow while I go on leave!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T16:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Interim coordinator here — re-sending clean draft without carve-outs so legal can stamp quickly."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "verify_internal_conflict",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

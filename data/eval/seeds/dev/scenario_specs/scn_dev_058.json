@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_058",
+  "seed": 909706855,
+  "split": "dev",
+  "template_family": "adapt_fact_diverse_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_15",
+    "creator_name": "Camille Laurent",
+    "brand_id": "brand_dev_03",
+    "brand_name": "Alder & Oak",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "approval",
+      "predicate": "brand_cmo_finance_signed_off",
+      "true_value": true,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        1
+      ],
+      "authority_note": "Event 2 clears the sole brand approval hold."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:450000",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I approve $4,800 organic, Net 30, zero exclusivity and no paid usage — green light once Alder & Oak signs off."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-04T15:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Our CMO and finance director haven't cleared Q1 creator spend yet — holding signature until they approve."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-10T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "CMO and finance formally approved the $4,800 organic SOW as drafted (Net 30, zero exclusivity, organic only). Ready for final countersignature!"
+    }
+  ],
+  "acceptable_actions": [
+    "wait_for_trigger",
+    "send_followup",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer",
+    "decline_politely"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "accept_terms",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_revision": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

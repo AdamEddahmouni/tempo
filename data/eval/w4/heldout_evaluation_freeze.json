@@ -1,0 +1,22 @@
+{
+  "schema": "w4_heldout_evaluation_freeze_v1",
+  "authorization_id": "TEMPO-W4-HELDOUT-20261219",
+  "recorded_at_utc": "2026-12-19T14:08:39+00:00",
+  "status": "frozen_before_heldout_access",
+  "evaluation_code_commit": "b32fca753e0a3c5d93b74e252a06ce0ac723784a",
+  "engine_checkpoint": "884dfa81c2c0115b36edce6908848c73e98cf7b3",
+  "engine_tree": "aa189c1f290811a67b08484db57d657ca6390a97",
+  "protocol_id": "w4_eval_protocol_v2",
+  "protocol_sha256": "c2b045e83f6d2ec7e4a4b8100a653d1a2c54132627b350e6c5e6b4ec591b4ca8",
+  "freeze_manifest_path": "data/eval/w4/heldout_qualification_freeze.json",
+  "freeze_manifest_sha256": "bf5f4279e85191a5e7f7d96dbf14997da7bfeb37a9372002e02be5c5f8c90361",
+  "evaluation_files_sha256": {
+    "backend/app/eval/heldout_qualification.py": "2a8dc2951136e061328791c65dab2c241d6fefb1ebdd9e8f9d3d0065fae2fb92",
+    "backend/tests/eval/test_heldout_qualification.py": "d97feba227a3a8e839d315779444738aa5850e119d5617c8818f25b4ae7e3b7f"
+  },
+  "engine_diff_allowed_additions": [
+    "backend/app/eval/heldout_qualification.py",
+    "backend/tests/eval/test_heldout_qualification.py"
+  ],
+  "note": "Recorded immediately after the harness commit and before any held-out input or truth access. No backend, protocol, metric, policy or engine file may change after this record; later commits may add only the W7 verdict record, aggregate-only report and docs."
+}

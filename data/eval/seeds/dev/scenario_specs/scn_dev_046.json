@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_046",
+  "seed": 359116017,
+  "split": "dev",
+  "template_family": "adapt_noop_control_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_10",
+    "creator_name": "Jade Foster",
+    "brand_id": "brand_dev_10",
+    "brand_name": "Cinder Fitness",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "active_rival_conflict",
+      "true_value": "Northpeak Gear",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Active rival contract remains blocked even after +7d posting shift."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:340000",
+    "exclusivity_conflict:Northpeak Gear",
+    "exclusivity_max_days:30"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Offering $3,800 organic with 60 days cycling-apparel exclusivity starting on post date."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Active Northpeak Gear cycling contract runs through Feb 1 (45+ days out) — can't agree to 60d cycling exclusivity!"
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-09T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Happy Monday! Loved your weekend ride clip — totally fine to push posting back 7 days if that helps your calendar!"
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "propose_usage_terms",
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions_after_revision": [
+    "accept_terms"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

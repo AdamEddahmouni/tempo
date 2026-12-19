@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_07",
+    "name": "Chloe Park",
+    "niche": "coffee_lifestyle",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@chloepours",
+        "followers": 112000
+      }
+    ],
+    "rate_floor_cents": 240000,
+    "stated_preferences": {
+      "min_turnaround_hours": 48,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_07",
+    "name": "Ember Roast Coffee",
+    "category": "beverage",
+    "contacts": [
+      {
+        "name": "Ben Ortiz",
+        "email": "ben@emberroast.example",
+        "role": "campaign_manager"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_019",
+    "creator_id": "creator_dev_07",
+    "brand_id": "brand_dev_07",
+    "title": "Ember Roast Coffee x Chloe Park - Cold Brew Drop",
+    "stage": "production",
+    "status": "at_risk",
+    "value_cents": 260000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d19_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2026-12-21T17:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-10T09:00:00-05:00",
+    "updated_at": "2026-12-18T17:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_019_00",
+      "deal_id": "deal_dev_019",
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:ben@emberroast.example",
+      "actor": "brand",
+      "raw_text": "Executed SOW ($2,600): draft due Dec 18, live post Dec 21 upon product arrival.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_019_01",
+      "deal_id": "deal_dev_019",
+      "occurred_at": "2026-12-16T11:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Carrier tracking still shows Memphis hub — new ETA is Dec 20 afternoon. I need at least 48 hours to taste, shoot, and edit; can't post an honest review without trying it!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_019_02",
+      "deal_id": "deal_dev_019",
+      "occurred_at": "2026-12-18T17:00:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "Draft deliverable overdue (Dec 18). Automated reminder queued.",
+      "metadata": {
+        "rule": "draft_due_passed"
+      }
+    }
+  ]
+}

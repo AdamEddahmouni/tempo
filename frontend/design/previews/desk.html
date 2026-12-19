@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept D, The Desk: clickable mockup</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  nav[role=tablist] { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { border-color: transparent; }
+  nav button[aria-selected=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .demo { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  main { padding: 16px; max-width: 1240px; margin: 0 auto; }
+  .cols { display: grid; gap: 16px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .cols.decide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .stack { display: grid; gap: 16px; min-width: 0; }
+  .row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 10px; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 8px; }
+  .row[aria-current=true] { background: #e9eef4; box-shadow: inset 3px 0 0 var(--ink); }
+  .row .meta { grid-column: 2 / -1; font-size: 13px; color: var(--muted); }
+  /* Term gap: the signature element */
+  .term { display: grid; grid-template-columns: 110px minmax(0, 1fr) 120px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .axis { position: relative; height: 46px; }
+  .axis::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: var(--line); }
+  .gap { position: absolute; top: 17px; height: 12px; background: repeating-linear-gradient(135deg, var(--block) 0 2px, var(--block-bg) 2px 6px); border-radius: 3px; }
+  .overlap { position: absolute; top: 17px; height: 12px; background: var(--pass-bg); border: 1px solid var(--pass); border-radius: 3px; }
+  .pos { position: absolute; top: 16px; width: 14px; height: 14px; margin-left: -7px; box-shadow: 0 0 0 2px #fff; }
+  .pos.b { background: var(--brand-party); }
+  .pos.c { background: var(--creator-party); border-radius: 50%; }
+  .lbl { position: absolute; font-size: 12.5px; white-space: nowrap; transform: translateX(-50%); }
+  .lbl.up { top: -1px; } .lbl.down { top: 31px; }
+  .lbl.end { transform: translateX(-100%); } .lbl.start { transform: none; }
+  .event { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin-bottom: 14px; }
+  .event.brand { border-color: var(--brand-party); }
+  .event.creator { border-color: var(--creator-party); }
+  .event.manager { border-color: var(--ink); }
+  .event header { font-size: 13px; color: var(--muted); }
+  .event.lit { background: #f4f7fa; }
+  mark { background: var(--mark); color: inherit; }
+  .link { border: 0; padding: 0; min-height: 24px; background: none; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+  .bar { display: inline-block; height: 8px; background: var(--ink); border-radius: 0 4px 4px 0; vertical-align: middle; margin-right: 6px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .draft { border: 1px dashed var(--line); border-radius: 6px; padding: 12px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .rank { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .dumb { position: relative; height: 18px; min-width: 120px; max-width: 220px; }
+  .dumb i { position: absolute; top: 4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+  .dumb i.after { background: var(--ink); }
+  dialog { border: 1px solid var(--ink); border-radius: 8px; padding: 20px; width: min(440px, 92vw); }
+  dialog label { display: block; margin: 8px 0; }
+  dialog select, dialog textarea { width: 100%; }
+  @media (max-width: 900px) {
+    .cols, .cols.decide, .two { grid-template-columns: minmax(0, 1fr); }
+    .term { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .demo { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="mockbar">Design mockup on W0 fixture data plus labelled illustrative rows. Nothing is connected, sent or measured.</div>
+<header class="top">
+  <strong data-brand></strong>
+  <nav role="tablist" aria-label="Workspaces">
+    <button role="tab" id="t-ops" data-v="ops">Operations</button>
+    <button role="tab" id="t-deal" data-v="deal">Deal</button>
+    <button role="tab" id="t-decide" data-v="decide">Decision</button>
+    <button role="tab" id="t-lab" data-v="lab">Intelligence lab</button>
+  </nav>
+  <div class="demo">
+    <span class="muted">Scripted demo</span>
+    <button id="play" aria-pressed="false">Play brand reply</button>
+  </div>
+</header>
+<main id="view" role="tabpanel" tabindex="-1"></main>
+<div id="live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></div>
+
+<dialog id="dlg" aria-labelledby="dlg-h"></dialog>
+
+<script src="brand.js"></script>
+<script>
+// Events evt_001-005 are copied from contracts/fixtures/deal_usage_rights_stall.json. evt_006 is scripted for this mockup.
+const EVENTS = [
+  ["evt_001","brand","Dec 10, email from Jordan (Solara)","Hi Maya! We loved your last reel. We have a $4,000 budget for two reels, and we would need perpetual usage rights across Instagram and paid media. Can you start by Jan 5?"],
+  ["evt_002","manager","Dec 12, your reply","Thanks Jordan. Maya is excited. Two notes: perpetual paid-media usage needs to be a paid line item, and her rate for this scope is $4,500 all-in. Happy to send a revised scope."],
+  ["evt_003","brand","Dec 15, email from Jordan (Solara)","We can stretch to $4,200 but the usage has to stay perpetual - legal won't budge. Also we need 90 days of activewear exclusivity. Let me know if that works."],
+  ["evt_004","creator","Dec 17, note from Maya","I am not comfortable with perpetual usage for no extra money, and 90 days exclusivity blocks the Northpeak Gear renewal. Please push back or walk."],
+  ["evt_005","system","Dec 18, inactivity rule","No reply from brand for 3 days 1 hour. Deal marked stalled by inactivity rule."],
+];
+const REPLY = ["evt_006","brand","Scripted reply (mock), from Jordan","We can do $6,500 all-in if usage stays perpetual, and we can bring exclusivity down to 30 days."];
+const QUOTES = [
+  ["evt_001","perpetual usage rights across Instagram and paid media"],
+  ["evt_003","usage has to stay perpetual"],
+  ["evt_003","90 days of activewear exclusivity"],
+  ["evt_003","We can stretch to $4,200"],
+  ["evt_004","not comfortable with perpetual usage"],
+  ["evt_004","90 days exclusivity blocks the Northpeak Gear renewal"],
+  ["evt_005","No reply from brand for 3 days 1 hour"],
+  ["evt_004","Please push back or walk."],
+];
+const WEIGHTS = [["Expected progress",.30,.33,.8,.7],["Revenue impact",.20,.20,.6,.9],["Relationship safety",.15,.12,.8,.6],["Time to effect",.10,.10,.7,.5],["Evidence confidence",.15,.15,.8,.7],["Preference fit",.10,.10,.8,.6]];
+const ACTIONS = {
+  propose: { name: "Propose paid, time-limited usage", sub: "3 months organic + 3 months paid, $500 usage fee, 30-day exclusivity", effort: "Medium effort" },
+  counter: { name: "Price the perpetual right", sub: "Counter at $6,300 for perpetual usage, exclusivity capped at 30 days", effort: "Medium effort" },
+  confirm: { name: "Take $6,500 perpetual, pending Maya's yes", sub: "Meets the $6,300 trigger with 30-day exclusivity", effort: "Low effort" },
+  nudge:   { name: "Send a short nudge", sub: "Asks for an update, changes no term", effort: "Low effort" },
+  accept:  { name: "Accept the Dec 15 terms", sub: "$4,200, perpetual, 90-day exclusivity", effort: "Low effort" },
+};
+// Tier names follow docs/w3. The action contract has no tier or consent field yet.
+const tier = (k) => k === "nudge" ? `<span class="tag">Tier B, information ask</span>` : `<span class="tag">Tier C, commercial or legal</span> <span class="tag warn">▲ Maya must consent</span>`;
+
+let after = false, view = "ops", pick = "propose", lit = null, recorded = null;
+const $ = (s) => document.querySelector(s);
+const events = () => (after ? [...EVENTS, REPLY] : EVENTS);
+const ranking = () => after
+  ? [["confirm",.78],["propose",.66],["nudge",.40]]   // illustrative, not engine output
+  : [["propose",.750],["counter",.695],["nudge",.445]]; // decision_usage_rights.json
+const strength = (c) => `${c >= .75 ? "Strong" : c >= .5 ? "Moderate" : "Weak"}, ${c.toFixed(2)} heuristic`;
+const src = (id, text) => `<button class="link said" data-src="${id}">“${text}”</button>`;
+
+function axis(o) {
+  const p = (v) => ((v - o.min) / (o.max - o.min)) * 100;
+  const cls = (x) => (x > 82 ? "end" : x < 18 ? "start" : "");
+  const band = o.gap ? `<span class="gap" style="left:${p(o.gap[0])}%;width:${p(o.gap[1]) - p(o.gap[0])}%"></span>`
+    : o.ok ? `<span class="overlap" style="left:${p(o.ok[0])}%;width:${p(o.ok[1]) - p(o.ok[0])}%"></span>` : "";
+  return `<div class="axis" role="img" aria-label="${o.alt}">${band}
+    <span class="pos b" style="left:${p(o.b)}%"></span><span class="lbl up brandc ${cls(p(o.b))}" style="left:${p(o.b)}%">${o.bl}</span>
+    <span class="pos c" style="left:${p(o.c)}%"></span><span class="lbl down creatorc ${cls(p(o.c))}" style="left:${p(o.c)}%">${o.cl}</span></div>`;
+}
+function termGap() {
+  const rows = [
+    ["Usage term", after
+      ? axis({min:0,max:3,b:3,c:3,bl:"Solara: perpetual, paid",cl:"Maya: ok if paid, to confirm",alt:"Solara offers paid perpetual usage. Maya has not yet confirmed."})
+      : axis({min:0,max:3,b:3,c:0,gap:[0,3],bl:"Solara: perpetual, $0 extra",cl:"Maya: not perpetual unpaid",alt:"No overlap. Solara requires perpetual usage with no extra fee. Maya refuses that."}),
+      after ? `<span class="tag inferred">Needs Maya</span>` : `<span class="tag block">No overlap</span>`],
+    ["Exclusivity", axis(after
+      ? {min:0,max:120,b:30,c:30,ok:[0,30],bl:"Solara: 30 days",cl:"Maya max: 30 days",alt:"Aligned at 30 days."}
+      : {min:0,max:120,b:90,c:30,gap:[30,90],bl:"Solara: 90 days",cl:"Maya max: 30 days",alt:"No overlap. Solara asks 90 days, Maya's maximum is 30."}),
+      after ? `<span class="tag pass">Aligned</span>` : `<span class="tag block">60 days apart</span>`],
+    ["Fee", axis(after
+      ? {min:3000,max:7000,b:6500,c:6300,ok:[6300,6500],bl:"Solara: $6,500",cl:"Perpetual price: $6,300",alt:"Offer of $6,500 is above the $6,300 perpetual price."}
+      : {min:3000,max:7000,b:4200,c:4000,ok:[4000,4200],bl:"Solara: $4,200",cl:"Maya floor: $4,000",alt:"Offer of $4,200 is above Maya's $4,000 floor. The fee alone is not blocking."}),
+      `<span class="tag pass">Above floor</span>`],
+  ];
+  return rows.map(([n, a, s]) => `<div class="term"><strong>${n}</strong>${a}<div>${s}</div></div>`).join("");
+}
+
+function ops() {
+  const rows = [
+    ["Maya Chen × Solara Athletics", after ? "New offer meets the perpetual price. Maya needs to say yes." : "Usage rights and exclusivity unresolved. Brand silent 3 days.",
+      after ? "Changed just now. Next: ask Maya. Evidence: moderate" : "Due Dec 19, 12:00. Next: propose limited usage. Evidence: strong", after ? "Your move" : "Waiting on Solara", true],
+    ["Priya Nair × Solstice Beverage", "Contract redline overdue. Payment terms unresolved.", "Evidence: moderate. No change since last review", "At risk", false],
+    ["Illustrative deal 3", "Brief received, two deliverable dates missing.", "Illustrative row, not fixture data", "Missing info", false],
+    ["Illustrative deal 4", "Invoice 12 days past terms.", "Illustrative row, not fixture data", "Payment", false],
+  ];
+  return `<div class="cols"><section class="panel" aria-label="Attention queue">
+      <h1>${after ? "One decision changed since you last looked" : "Start with Maya and Solara"}</h1>
+      <p class="muted">Ordered by urgency. The order is a heuristic, not a prediction.</p>
+      ${rows.map(([n, why, meta, state, live], i) => `<button class="row" ${i === 0 ? 'aria-current="true"' : ""} ${live ? 'data-go="deal"' : 'aria-disabled="true"'}>
+        <span class="muted">${i + 1}</span><span><strong>${n}</strong><br>${why}</span><span class="tag">${state}</span><span class="meta">${meta}</span></button>`).join("")}
+    </section>
+    <aside class="panel"><h2>Why it is first</h2>${termGap()}
+      <p style="margin-top:12px">${after ? "All three terms can now close. Maya's approval is the only open item." : "The fee clears Maya's floor. Two terms have no overlap, so a nudge will not move this."}</p>
+      <div class="actions"><button class="primary" data-go="decide">Review the decision</button><button data-go="deal">Open the deal</button></div></aside></div>`;
+}
+
+function deal() {
+  const evs = events().map(([id, who, head, text]) => {
+    let t = text;
+    QUOTES.filter((q) => q[0] === id).forEach((q) => (t = t.replace(q[1], `<mark>${q[1]}</mark>`)));
+    return `<article class="event ${who} ${lit === id ? "lit" : ""}" id="${id}" tabindex="-1"><header>${head}</header><div class="said">${t}</div></article>`;
+  }).join("");
+  const hyps = after
+    ? `<li><strong>Internal approval</strong> <span class="tag">Moderate</span><br>Maya has not approved paid perpetual usage. <span class="muted">Illustrative re-diagnosis.</span></li>`
+    : `<li><strong>Usage rights</strong> <span class="tag">${strength(.82)}</span><div class="two"><div><span class="muted">Solara says</span><br>${src("evt_003","usage has to stay perpetual")}</div><div><span class="muted">Maya says</span><br>${src("evt_004","not comfortable with perpetual usage")}</div></div></li>
+       <li><strong>Exclusivity</strong> <span class="tag">${strength(.55)}</span><br>${src("evt_004","90 days exclusivity blocks the Northpeak Gear renewal")}</li>
+       <li><strong>Silence</strong> <span class="tag">${strength(.35)}</span><br>A symptom. The unanswered items are terms.</li>`;
+  return `<h1>Maya Chen × Solara Athletics, two reels</h1><p class="muted">Negotiation, ${after ? "reply received" : "stalled"}. Contract not executed, as far as the record shows.</p>
+    <div class="cols"><div class="stack">
+      <section class="panel"><h2>Where the two sides stand</h2>${termGap()}</section>
+      <section class="panel"><h2>What is blocking it</h2><ol>${hyps}</ol></section>
+      <section class="panel"><h2>Still unknown</h2><p><span class="tag unknown">Unknown</span> ${after ? "Whether Maya accepts perpetual usage at this price." : "Whether Solara will pay separately for perpetual usage."}</p>
+        <p><span class="tag unknown">Unknown</span> Whether a contract has been executed or only proposed.</p></section>
+    </div><section class="panel"><h2>Record</h2>${evs}</section></div>`;
+}
+
+function decide() {
+  const rank = ranking();
+  if (!rank.some((r) => r[0] === pick) && pick !== "accept") pick = rank[0][0];
+  const a = ACTIONS[pick], isTop = pick === rank[0][0], blocked = pick === "accept";
+  const list = rank.map(([k, s], i) => `<button class="row" data-pick="${k}" ${pick === k ? 'aria-current="true"' : ""}><span class="muted">${i + 1}</span>
+      <span><strong>${ACTIONS[k].name}</strong></span><span>${(s + 1e-9).toFixed(2)}</span><span class="meta">${i === 0 ? "Recommended" : k === "nudge" ? '<span class="tag warn">▲ Policy warning</span>' : "Allowed, ranked lower"}</span></button>`).join("")
+    + `<button class="row" data-pick="accept" ${blocked ? 'aria-current="true"' : ""}><span aria-hidden="true">✕</span><span><strong>${ACTIONS.accept.name}</strong></span><span></span><span class="meta"><span class="tag block">✕ Blocked by 2 policies</span> Not ranked</span></button>`;
+  const checks = blocked
+    ? `<p><span class="tag block">✕ Blocked</span> Perpetual paid-media usage with no additional compensation. <code>policy_usage_compensation</code></p><p><span class="tag block">✕ Blocked</span> 90-day activewear exclusivity conflicts with an active Northpeak Gear renewal. <code>policy_exclusivity_conflict</code></p>`
+    : pick === "nudge" ? `<p><span class="tag warn">▲ Warning</span> Third nudge in five days with no new information. <code>policy_followup_cadence</code></p>`
+    : pick === "confirm" ? `<p><span class="tag warn">▲ Needs approval</span> Maya must approve perpetual usage before this is sent.</p>`
+    : `<p><span class="tag pass">✓ Passes</span> Usage scope is paired with explicit compensation. <code>policy_usage_compensation</code></p><p><span class="tag pass">✓ Passes</span> Exclusivity stays within Maya's 30-day maximum. <code>policy_exclusivity_limit</code></p>`;
+  const trade = !after && (pick === "propose" || pick === "counter")
+    ? `<h3>Trade-off against the other strong option</h3><table><tr><th>Objective (weight)</th><th>Limited usage</th><th>Price perpetual</th></tr>
+       ${WEIGHTS.map(([n, w, , x, y]) => `<tr><td>${n} <span class="muted">(${w.toFixed(2)})</span></td><td><span class="bar" style="width:${x * 60}px"></span>${x}</td><td><span class="bar" style="width:${y * 60}px"></span>${y}</td></tr>`).join("")}</table>` : "";
+  const draft = blocked ? "" : `<h3>Draft preview</h3><div class="draft"><p class="said">${{
+      propose: "Hi Jordan, to get this moving: two reels with 3 months organic and 3 months paid usage, a $500 usage fee on top of the $4,200 you offered, and 30 days of activewear exclusivity. Would that work for your legal team?",
+      counter: "Hi Jordan, if usage has to stay perpetual, the all-in figure is $6,300 with activewear exclusivity capped at 30 days.",
+      confirm: "Hi Jordan, thanks. I am confirming the perpetual terms with Maya and will come back to you today.",
+      nudge: "Hi Jordan, any update on the revised scope?",
+    }[pick]}</p><p class="muted">Illustrative text. The contracts have no draft field yet.</p></div>`;
+  return `<h1>What should happen next</h1><p class="muted">${after ? "Re-ranked after the scripted reply. Scores are illustrative." : "Scores come from the decision fixture. They rank options; they are not success probabilities."}</p>
+    <div class="cols decide"><section class="panel" aria-label="Ranked actions">${list}</section>
+    <section class="panel"><h2>${a.name}</h2><p>${a.sub}. <span class="muted">${a.effort}</span></p><p>${tier(pick)}</p>
+      <h3>Policy checks</h3>${checks}<p class="muted">Not legal advice.</p>
+      <h3>Evidence</h3><p>${after && isTop ? src("evt_006","We can do $6,500 all-in if usage stays perpetual") : src("evt_004","not comfortable with perpetual usage") + " and " + src("evt_003","usage has to stay perpetual")}</p>
+      ${trade}${draft}
+      <h3 style="margin-top:12px">What would change this</h3><ul>${after
+        ? "<li>Maya declines perpetual usage: the limited-usage proposal returns to the top.</li>"
+        : "<li>Solara accepts 3-month organic usage: acceptance becomes viable.</li><li>Total offer reaches $6,300 for perpetual: pricing the perpetual right moves to first.</li><li>Maya approves perpetual usage: acceptance is re-ranked.</li>"}</ul>
+      <div class="actions">${recorded ? `<p><span class="tag pass">✓ Recorded in this mockup only</span> ${recorded}. Nothing was sent.</p><button data-undo>Undo</button>`
+        : blocked ? `<span class="muted">Blocked actions cannot be approved. Change the terms or the policy.</span>`
+        : `<button class="primary" data-act="approve">Approve draft</button><span class="muted">Simulated. No email is sent.</span><button data-act="edit">Edit</button><button data-act="reject">Reject with reason</button>`}</div>
+    </section></div>`;
+}
+
+function lab() {
+  const list = (r) => r.map(([k, s], i) => `<div class="rank"><span>${i + 1}. ${ACTIONS[k].name}</span><strong>${(s + 1e-9).toFixed(2)}</strong></div>`).join("");
+  const sum = (col, val) => WEIGHTS.reduce((t, w) => t + w[col] * w[val], 0);
+  const found = QUOTES.filter(([id, q]) => EVENTS.find((e) => e[0] === id)[3].includes(q)).length;
+  return `<h1>Does it adapt, and can you check it?</h1>
+    <div class="stack">
+    <p class="tag warn">Internal synthetic evaluation. Not official OVO Arena accuracy.</p>
+    <section class="panel"><h2>Facts changed: a new reply moves the recommendation</h2>
+      <div class="two"><div><h3>Before the reply</h3>${list([["propose",.750],["counter",.695],["nudge",.445]])}<p class="muted">From the decision fixture.</p></div>
+      <div><h3>After the reply</h3>${after ? list([["confirm",.78],["propose",.66],["nudge",.40]]) + '<p class="muted">Illustrative. Not produced by the engine.</p>' : '<p class="muted">Use “Play brand reply” to see the second ranking.</p>'}</div></div>
+      ${after ? `<table><tr><th>Fact</th><th>Before</th><th>After</th><th>Source</th></tr>
+        <tr><td>Offer</td><td>$4,200</td><td>$6,500</td><td>${src("evt_006","We can do $6,500 all-in")}</td></tr>
+        <tr><td>Exclusivity</td><td>90 days</td><td>30 days</td><td>${src("evt_006","bring exclusivity down to 30 days")}</td></tr>
+        <tr><td>Primary blocker</td><td>Usage rights</td><td>Creator approval</td><td>Illustrative re-diagnosis</td></tr></table>` : ""}</section>
+    <section class="panel"><h2>Preferences changed: weights v1 to v2</h2>
+      <p>You rejected a nudge as too passive. Two weights moved one bounded step. Hard policies did not move.</p>
+      <table><tr><th>Objective</th><th>Before</th><th>After</th><th>Weight, 0 to 0.4 (hollow before, solid after)</th></tr>
+      ${WEIGHTS.map(([n, b, a]) => `<tr><td>${n}</td><td>${b.toFixed(2)}</td><td>${a.toFixed(2)}</td><td><div class="dumb" aria-hidden="true"><i style="left:${b * 250}%"></i><i class="after" style="left:${a * 250}%"></i></div></td></tr>`).join("")}</table>
+      <p style="margin-top:8px">Effect on fixture scores: limited usage ${sum(1,3).toFixed(3)} → ${sum(2,3).toFixed(3)}, price perpetual ${sum(1,4).toFixed(3)} → ${sum(2,4).toFixed(3)}. <strong>The order does not change.</strong></p></section>
+    <section class="panel"><h2>Checks on this mock decision</h2>
+      <p><span class="tag pass">✓</span> ${found} of ${QUOTES.length} quotes found word for word in their source event (computed in this page).</p>
+      <p><span class="tag pass">✓</span> The action that breaks two policies is excluded from the ranking.</p></section>
+    <section class="panel"><h2>Benchmark against baselines</h2>
+      <table><tr><th>Metric</th><th>Rules only</th><th>Single prompt</th><th>Adaptive engine</th></tr>
+      ${["Diagnosis, top 1","Action appropriateness","Constraint violations","Unsupported claims","Latency, p50"].map((m) => `<tr><td>${m}</td><td class="muted">Not run</td><td class="muted">Not run</td><td class="muted">Not run</td></tr>`).join("")}</table>
+      <p class="muted" style="margin-top:8px">No evaluation has run. This table fills from the internal report and will show sample size and limits beside every value.</p></section></div>`;
+}
+
+const VIEWS = { ops, deal, decide, lab };
+function render() {
+  $("#view").innerHTML = VIEWS[view]();
+  $("#view").setAttribute("aria-labelledby", "t-" + view);
+  document.querySelectorAll("[role=tab]").forEach((t) => { const on = t.dataset.v === view; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+}
+function go(v) { view = v; history.replaceState(null, "", "#" + v); render(); window.scrollTo(0, 0); }
+function dialog(kind) {
+  const d = $("#dlg");
+  const body = { approve: `<p>This records your approval of “${ACTIONS[pick].name}”. It does not send anything.</p>`,
+    edit: `<label>Note on what you changed<textarea rows="3"></textarea></label>`,
+    reject: `<label>Reason<select><option>Too aggressive</option><option>Too passive</option><option>Wrong blocker</option><option>Wrong action</option><option>Policy concern</option><option>Insufficient evidence</option><option>Preference changed</option><option>Other</option></select></label><label>Note (optional)<textarea rows="3"></textarea></label>` }[kind];
+  const verb = { approve: "Record approval", edit: "Save edit", reject: "Record rejection" }[kind];
+  d.innerHTML = `<form method="dialog"><h2 id="dlg-h">${verb}</h2>${body}<div class="actions"><button class="primary" value="ok">${verb}</button><button value="">Cancel</button></div></form>`;
+  d.returnValue = "";
+  d.onclose = () => { if (d.returnValue === "ok") { recorded = { approve: "Approval", edit: "Edit", reject: "Rejection" }[kind]; render(); $("#live").textContent = recorded + " recorded in this mockup"; } };
+  d.showModal();
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("button");
+  if (!el || el.closest("dialog")) return;
+  const d = el.dataset;
+  if (d.v) return go(d.v);
+  if (d.go) return go(d.go);
+  if (d.pick) { pick = d.pick; recorded = null; render(); return $(`[data-pick="${pick}"]`).focus(); }
+  if (d.act) return dialog(d.act);
+  if ("undo" in d) { recorded = null; return render(); }
+  if (d.src) { lit = d.src; go("deal"); const t = document.getElementById(lit); t.scrollIntoView({ block: "center" }); return t.focus(); }
+  if (el.id === "play") {
+    after = !after; recorded = null; pick = after ? "confirm" : "propose"; lit = null;
+    el.setAttribute("aria-pressed", after); el.textContent = after ? "Remove brand reply" : "Play brand reply";
+    render(); $("#live").textContent = after ? "Scripted brand reply added. Recommendation changed." : "Scripted brand reply removed.";
+  }
+});
+document.querySelector("[role=tablist]").addEventListener("keydown", (e) => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const keys = Object.keys(VIEWS), n = keys[(keys.indexOf(view) + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length];
+  go(n); $("#t-" + n).focus();
+});
+view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "ops";
+render();
+</script>
+</body>
+</html>

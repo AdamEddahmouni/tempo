@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_06",
+    "name": "Tariq Hassan",
+    "niche": "travel",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@tariqroams",
+        "followers": 260000
+      }
+    ],
+    "rate_floor_cents": 500000,
+    "stated_preferences": {
+      "single_integration_floor_cents": 320000,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_06",
+    "name": "Compass Luggage",
+    "category": "travel_gear",
+    "contacts": [
+      {
+        "name": "Rachel Kim",
+        "email": "rachel@compassluggage.example",
+        "role": "brand_partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_042",
+    "creator_id": "creator_dev_06",
+    "brand_id": "brand_dev_06",
+    "title": "Compass Luggage x Tariq Hassan - Q1 Budget Unlock",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 430000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d42_1",
+          "description": "2 YouTube integrations",
+          "platform": "youtube",
+          "due_at": "2027-02-18T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T10:00:00-05:00",
+    "updated_at": "2026-12-12T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_042_00",
+      "deal_id": "deal_dev_042",
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:rachel@compassluggage.example",
+      "actor": "brand",
+      "raw_text": "Current ceiling is strictly $4,300 for 2 YouTube segments.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_042_01",
+      "deal_id": "deal_dev_042",
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Tariq needs $5,000 for 2 full integrations; alternatively we can scope 1 integration at $3,500.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_042_02",
+      "deal_id": "deal_dev_042",
+      "occurred_at": "2026-12-12T14:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:rachel@compassluggage.example",
+      "actor": "brand",
+      "raw_text": "A paused flight released funds — Finance approved $5,200 for the full 2-integration package!",
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_055",
+  "seed": 1077161403,
+  "split": "dev",
+  "template_family": "abstention_sparse_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [],
+  "expected_status": "insufficient_evidence",
+  "ambiguous": true,
+  "parties": {
+    "creator_id": "creator_dev_23",
+    "creator_name": "Eliot Navarro",
+    "brand_id": "brand_dev_25",
+    "brand_name": "Meridian Optics",
+    "manager_id": "manager_sam"
+  },
+  "facts": [],
+  "constraints": [
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-13T14:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Heard secondhand from a photographer friend that Meridian might be shifting budgets or maybe waiting on a lens firmware update — nothing directly from the brand."
+    }
+  ],
+  "acceptable_actions": [
+    "abstain_gather_evidence",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely",
+    "counter_offer"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

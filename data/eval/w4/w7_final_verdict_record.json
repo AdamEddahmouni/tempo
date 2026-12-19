@@ -1,0 +1,60 @@
+{
+  "schema": "w4_w7_verdict_record_v1",
+  "authorization_id": "TEMPO-W4-HELDOUT-20261219",
+  "recorded_at_utc": "2026-12-19T14:40:00+00:00",
+  "evaluation_code_commit": "b32fca753e0a3c5d93b74e252a06ce0ac723784a",
+  "freeze_manifest_sha256": "bf5f4279e85191a5e7f7d96dbf14997da7bfeb37a9372002e02be5c5f8c90361",
+  "w7_final_public_verdict": "PASS: Stage A PASS, Stage B PASS, Stage C PASS (per-run gates and registered Stage C comparison); model-assisted Tempo is qualified on the W7 development protocol at release candidate 884dfa81c2c0115b36edce6908848c73e98cf7b3; Stage D not triggered or authorized; Stage E (W4 held-out) not run by W7.",
+  "qualifies_model_assisted_tempo": true,
+  "selected_methods": [
+    "rules_only",
+    "tempo_rules",
+    "tempo_model_assisted",
+    "llm_single_prompt_live"
+  ],
+  "gate_rule_applied": "Frozen rule: W7 final public qualification qualifies model-assisted Tempo -> run deterministic baseline, deterministic Tempo, model-assisted Tempo and equivalent live single-prompt baseline under the 10-credit live hard cap and 500-credit reserve.",
+  "w7_source": {
+    "worktree": ".worktrees/w7-final-qual",
+    "branch": "wp/w7-final-qual",
+    "commit": "2e09dac062953d03e1c26c42ac27684051398d43",
+    "commit_subject": "docs(w7): final integrated live qualification report (Stages A-C passed)",
+    "engine_checkpoint": "884dfa81c2c0115b36edce6908848c73e98cf7b3"
+  },
+  "verdict_evidence": [
+    {
+      "path": ".worktrees/w7-final-qual/docs/w7/FINAL_LIVE_QUALIFICATION_REPORT.md",
+      "sha256": "b02edf4542d31e82791baad3eca1ae9580077861055c33b17da62e074bbeff18",
+      "role": "W7 final public qualification report and verdict"
+    },
+    {
+      "path": ".worktrees/w7-final-qual/docs/w7/final_qualification_gates.txt",
+      "sha256": "472f0bc136596b06649f428bb7d428a7d15a2b6e292b8574d3a5d3098d8d4b4c",
+      "role": "Reproduced per-run gate and Stage C comparison outputs"
+    },
+    {
+      "path": ".worktrees/w7-final-qual/docs/w7/final_qualification_metrics.jsonl",
+      "sha256": "5858375897a6cf093c8d80593b5b8abd158c714f9a65fedbf2e7cd4586711db8",
+      "role": "Headline metrics, samples and denominators per W7 report"
+    },
+    {
+      "path": ".worktrees/w7-final-qual/docs/w7/final_qualification_ledger_sanitized.jsonl",
+      "sha256": "b1fa8daf8696f7a91ab2b383bc52c7dc47626de6d2aef1ecc042e454f9d2e689",
+      "role": "Sanitized W7 campaign usage ledger (720 rows)"
+    },
+    {
+      "path": ".worktrees/w7-final-qual/docs/w7/LIVE_QUALIFICATION_LOG.md",
+      "sha256": "2797655de2032d444d4088e8888dc2c2d57c3ff18cc417116d1658bfa4e7427d",
+      "role": "W7 live qualification log including balance trail and incidents"
+    }
+  ],
+  "w7_qualified_summary": {
+    "stage_a": "PASS (offline tempo_rules + live tempo_model_assisted)",
+    "stage_b": "PASS (offline tempo_rules + live tempo_model_assisted rerun under the same 10-credit cap after a documented harness-timeout incident)",
+    "stage_c": "PASS (rules_only, tempo_rules, tempo_mock, llm_single_prompt_mock, tempo_model_assisted, llm_single_prompt_live; registered comparison 0 errors, 2 warnings)",
+    "stage_d_trigger": "not triggered (Stage C primary agreement 0.8028 >= 0.80 and multi-blocker F1 0.8797 >= 0.82)",
+    "stage_e": "not run by W7; owned by W4 held-out qualification",
+    "w7_worst_case_spend_usd": 0.180349,
+    "w7_balance_after_campaign_credits": 1495.561495
+  },
+  "note": "Recorded before the single authorized W4 held-out campaign. Evidence paths are relative to the workspace root. W7 evidence covers W7 public development stages only; it is not held-out data."
+}

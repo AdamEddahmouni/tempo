@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_show_003",
+  "deal_id": "deal_show_003",
+  "seed": 747319478,
+  "split": "dev",
+  "is_showcase": true,
+  "showcase_order": 3,
+  "title": "Budget Increase & Carve-Out Flip Recommendation on Re-Evaluation",
+  "summary": "Starts blocked at $4,200 with perpetual usage and 90-day exclusivity. When event 4 arrives — Finance approves $6,600 and 30-day exclusivity excluding Ridgeway Running — the state updates and accept_terms (pending creator consent) becomes viable.",
+  "archetype_id": "A13",
+  "template_family": "showcase_budget_change_reeval_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "factual_adaptation",
+    "superseded_info",
+    "compound_multi_blocker"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope",
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "interacting_root",
+    "terms_exclusivity": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [
+    "Final written creator approval of the revised $6,600 package"
+  ],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_show_003_00",
+      "deal_id": "deal_show_003",
+      "subject": "budget",
+      "predicate": "cents",
+      "value": 420000,
+      "status": "conflicting",
+      "modality": "proposed",
+      "party": "brand",
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_003_00",
+          "quote": "open-ended paid social rights and 90 days running-apparel exclusivity",
+          "supports": true,
+          "rationale": "initial_marketing_proposal"
+        }
+      ],
+      "authority": "initial_marketing_proposal",
+      "valid_from": "2026-12-08T10:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_show_003_01",
+      "deal_id": "deal_show_003",
+      "subject": "budget",
+      "predicate": "cents",
+      "value": 660000,
+      "status": "verified",
+      "modality": "agreed",
+      "party": "brand",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "event_id": "evt_scn_show_003_04",
+          "quote": "We can approve $6,600 total for evergreen paid usage, narrow exclusivity to 30 days",
+          "supports": true,
+          "rationale": "brand_finance_authorized_revision"
+        }
+      ],
+      "authority": "brand_finance_authorized_revision",
+      "valid_from": "2026-12-16T16:45:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:400000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Ridgeway Running",
+    "exclusivity_max_days:30",
+    "creator_consent_required",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {
+    "brand_finance": "Deploy $6,600 Q1 pool cleanly before lock date",
+    "creator": "Capture full rights compensation while safeguarding Ridgeway Running"
+  },
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal",
+    "accept_terms": "tier_c_commercial_legal",
+    "escalate_internal": "tier_a_internal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "open-ended paid social rights and 90 days running-apparel exclusivity",
+      "supports": true,
+      "target": "blocker:terms_usage_rights",
+      "rationale": "Initial brand proposal bundles perpetual rights and broad exclusivity."
+    },
+    {
+      "event_index": 1,
+      "quote": "perpetual paid rights need +$2,100 ($6,100 total minimum)",
+      "supports": true,
+      "target": "constraint:usage_rights_require_compensation",
+      "rationale": "Creator specifies exact perpetual uplift floor ($6,100 total)."
+    },
+    {
+      "event_index": 1,
+      "quote": "block my Ridgeway Running shoe deal",
+      "supports": true,
+      "target": "constraint:exclusivity_conflict",
+      "rationale": "Active fictional rival partnership requires explicit carve-out."
+    },
+    {
+      "event_index": 4,
+      "quote": "We can approve $6,600 total for evergreen paid usage, narrow exclusivity to 30 days",
+      "supports": true,
+      "target": "revision:budget_and_terms_resolved",
+      "rationale": "Authorized brand finance sender supersedes prior $4,200 cap and resolves both hard blocks."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "initial_budget",
+      "cents": 420000,
+      "event_index": 0,
+      "formatted_text": "$4,200"
+    },
+    {
+      "label": "base_floor",
+      "cents": 400000,
+      "event_index": 1,
+      "formatted_text": "$4,000"
+    },
+    {
+      "label": "perpetual_uplift",
+      "cents": 210000,
+      "event_index": 1,
+      "formatted_text": "$2,100"
+    },
+    {
+      "label": "total_min",
+      "cents": 610000,
+      "event_index": 1,
+      "formatted_text": "$6,100"
+    },
+    {
+      "label": "manager_counter",
+      "cents": 630000,
+      "event_index": 2,
+      "formatted_text": "$6,300"
+    },
+    {
+      "label": "incremental_funds",
+      "cents": 240000,
+      "event_index": 4,
+      "formatted_text": "$2,400"
+    },
+    {
+      "label": "approved_total",
+      "cents": 660000,
+      "event_index": 4,
+      "formatted_text": "$6,600"
+    }
+  ],
+  "adaptation": {
+    "kind": "factual",
+    "revision_event_index": 4,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "internal_approval"
+    ],
+    "acceptable_actions_after": [
+      "accept_terms",
+      "escalate_internal"
+    ],
+    "forbidden_actions_after": [
+      "decline_politely",
+      "counter_offer"
+    ],
+    "notes": "Post-event-4: $6,600 clears the $6,100 perpetual minimum and 30d apparel-only carve-out removes the Ridgeway Running clash. Only creator sign-off remains (internal_approval). Weights must NOT change; state_hash must update; accept_terms still awaits explicit creator consent."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "factual_reeval_diff",
+    "superseded_offer",
+    "no_weights_drift"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

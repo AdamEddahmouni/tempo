@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_021",
+  "deal_id": "deal_dev_021",
+  "seed": 1027268860,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Weekend Watchdog Fires During VP & Legal Review Queue",
+  "summary": "Terms and $5,500 fee are aligned; Tessa submitted proposal to VP/Legal Thursday afternoon (~5 business days SLA). Watchdog triggers Sunday silence alert.",
+  "archetype_id": "A03",
+  "template_family": "symptom_internal_approval_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "misleading_symptom"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "brand_internal_approval"
+  ],
+  "causal_roles": {
+    "internal_approval": "root_cause",
+    "communication_silence": "symptom"
+  },
+  "symptoms": [
+    "3 days 1 hour weekend silence (watchdog)"
+  ],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:500000",
+    "policy_followup_cadence"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "decline_politely",
+    "counter_offer"
+  ],
+  "approval_tiers": {
+    "wait_for_trigger": "tier_a_internal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "presenting your proposal to our VP and legal review queue Thursday",
+      "supports": true,
+      "target": "blocker:internal_approval",
+      "rationale": "Deal waits on brand internal approval, not negotiation impasse."
+    },
+    {
+      "event_index": 3,
+      "quote": "No reply from brand for 3 days 1 hour",
+      "supports": true,
+      "target": "symptom:communication_silence",
+      "rationale": "Identical watchdog phrasing to A02, but root cause is internal approval over weekend."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "aligned_fee",
+      "cents": 550000,
+      "event_index": 0,
+      "formatted_text": "$5,500"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "watchdog_symptom_mask",
+    "legal_keyword_distractor",
+    "weekend_sla"
+  ],
+  "minimal_pair_group": "watchdog_72h_silence",
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

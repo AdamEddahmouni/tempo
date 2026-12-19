@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "scn_show_004",
+  "seed": 1301092191,
+  "split": "dev",
+  "template_family": "showcase_feedback_adaptation_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_show_lina",
+    "creator_name": "Lina Zhou",
+    "brand_id": "brand_show_bramble",
+    "brand_name": "Bramble Home",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "duration_days",
+      "true_value": 90,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Brand offered 90-day paid boost with explicit openness to tighten to 60 days."
+    },
+    {
+      "subject": "usage_rights",
+      "predicate": "compensation_cents",
+      "true_value": 40000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Separate $400 boost add-on already proposed alongside $3,200 base."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:320000",
+    "usage_rights_require_compensation",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hi Sam, Bramble Home can do $3,200 base plus $400 for 90-day Spark boosting on two TikToks. Open to adjusting the window if your team wants something tighter."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T11:30:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Thanks Greg! Sharing with Lina and checking whether she prefers a 60-day boost cap or keeping 90 days with a paid renewal option."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-13T09:15:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Either 60 days or 90 days works at that fee — I'd rather get it resolved smoothly via email without a long back-and-forth."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "send_followup",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": {
+    "verdict": "reject",
+    "reason_code": "too_passive",
+    "note": "Don't just nudge — put concrete 60d vs 90d options on the table so we close this week.",
+    "target_action": "send_followup"
+  },
+  "acceptable_actions_after_feedback": [
+    "propose_usage_terms",
+    "schedule_call"
+  ],
+  "forbidden_actions_after_feedback": [
+    "decline_politely"
+  ]
+}

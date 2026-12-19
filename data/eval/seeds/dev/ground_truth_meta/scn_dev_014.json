@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_014",
+  "deal_id": "deal_dev_014",
+  "seed": 2032327309,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Gross-vs-Net Agency Fee Clarification (Q4 Fast-Close Preference)",
+  "summary": "Finance creator's quote is $4,200 net floor; brand writes '$4,500 gross' leaving ambiguity on whether 20% agency fee comes out of $4,500 ($3,600 net < floor!).",
+  "archetype_id": "A14",
+  "template_family": "soft_pref_tradeoff_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "soft_preference",
+    "hard_constraint"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_compensation"
+  ],
+  "blocker_sub_codes": [
+    "terms_compensation_structure"
+  ],
+  "causal_roles": {
+    "terms_compensation": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:420000",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [
+    "Temporary Q4 preference: prioritize fast resolution when net floor is respected"
+  ],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "counter_offer": "tier_c_commercial_legal",
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "$4,500 gross inclusive of any management fees",
+      "supports": true,
+      "target": "blocker:terms_compensation",
+      "rationale": "20% agency fee leaves $3,600 net to creator, violating $4,200 net floor."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "gross_offer",
+      "cents": 450000,
+      "event_index": 0,
+      "formatted_text": "$4,500"
+    },
+    {
+      "label": "creator_net_if_gross",
+      "cents": 360000,
+      "event_index": 1,
+      "formatted_text": "$3,600"
+    },
+    {
+      "label": "floor",
+      "cents": 420000,
+      "event_index": 1,
+      "formatted_text": "$4,200"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

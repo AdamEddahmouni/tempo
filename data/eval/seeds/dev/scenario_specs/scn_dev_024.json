@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_024",
+  "seed": 178940822,
+  "split": "dev",
+  "template_family": "missing_info_intake_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "missing_information"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_02",
+    "creator_name": "Priya Nair",
+    "brand_id": "brand_dev_02",
+    "brand_name": "Verbena Skincare",
+    "manager_id": "manager_sam"
+  },
+  "facts": [],
+  "constraints": [
+    "creator_rate_floor:250000",
+    "no_unqualified_quote_assumption"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-11T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hi! Huge fan of Priya — what's your flat rate for a spring skincare collab? We'd love to move fast!"
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

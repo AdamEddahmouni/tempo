@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_001",
+  "deal_id": "deal_dev_001",
+  "seed": 1011503303,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Evergreen Paid License Hidden Under All-In Language",
+  "summary": "Functional beverage brand avoids the word 'perpetual' and asks for an 'evergreen license with no sunset clause' inside a flat $3,000 fee.",
+  "archetype_id": "A01",
+  "template_family": "usage_single_paid_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "single_blocker",
+    "unresolved_terms"
+  ],
+  "difficulty": "easy",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:250000",
+    "usage_rights_require_compensation",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "evergreen license with no sunset date on paid social",
+      "supports": true,
+      "target": "blocker:terms_usage_rights",
+      "rationale": "Paraphrased perpetual paid-media license without separate compensation."
+    },
+    {
+      "event_index": 1,
+      "quote": "never open-ended forever rights for zero extra",
+      "supports": true,
+      "target": "constraint:usage_rights_require_compensation",
+      "rationale": "Creator rejects unpriced evergreen reuse."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 300000,
+      "event_index": 0,
+      "formatted_text": "$3,000"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "no_perpetual_keyword",
+    "po_distractor"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

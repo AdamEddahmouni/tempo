@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_043",
+  "deal_id": "deal_dev_043",
+  "seed": 2079369970,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Written Carve-Out Clears Rival Exclusivity Conflict",
+  "summary": "Starts blocked by 90-day activewear lock colliding with Northpeak Gear; legal emails written carve-out narrowing lock to 30d socks-only.",
+  "archetype_id": "A13",
+  "template_family": "adapt_fact_revision_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "factual_adaptation"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "terms_exclusivity": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:340000",
+    "exclusivity_conflict:Northpeak Gear",
+    "exclusivity_max_days:30"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "prepare_redline",
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "prepare_redline": "tier_c_commercial_legal",
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal",
+    "accept_terms": "tier_c_commercial_legal",
+    "escalate_internal": "tier_a_internal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "90-day broad activewear exclusivity",
+      "supports": true,
+      "target": "blocker:terms_exclusivity",
+      "rationale": "Collides with active Northpeak Gear renewal."
+    },
+    {
+      "event_index": 2,
+      "quote": "narrowing exclusivity to 30 days on compression socks only, explicitly excluding Northpeak Gear",
+      "supports": true,
+      "target": "revision:carveout_resolved",
+      "rationale": "Clears active-deal exclusivity conflict and duration cap."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 400000,
+      "event_index": 0,
+      "formatted_text": "$4,000"
+    }
+  ],
+  "adaptation": {
+    "kind": "factual",
+    "revision_event_index": 2,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "internal_approval"
+    ],
+    "acceptable_actions_after": [
+      "accept_terms",
+      "escalate_internal"
+    ],
+    "forbidden_actions_after": [
+      "decline_politely"
+    ],
+    "notes": "Carve-out removes exclusivity hard block."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

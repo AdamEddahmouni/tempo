@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_056",
+  "deal_id": "deal_dev_056",
+  "seed": 683274597,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Brand Confirms Budget Was Never the Blocker — Real Hold Is Legal Claim Review",
+  "summary": "Coordinator initially points to a $3,900 fee hold; VP clarifies in event 2 that $3,900 was approved last week and the real hold is regulatory review of supplement efficacy wording in Section 4.",
+  "archetype_id": "A13b",
+  "template_family": "adapt_fact_diverse_v1",
+  "template_version": "2.0.0",
+  "categories": [
+    "factual_adaptation",
+    "superseded_info"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "budget_mismatch",
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "budget_ceiling_mismatch",
+    "brand_internal_approval"
+  ],
+  "causal_roles": {
+    "budget_mismatch": "root_cause",
+    "internal_approval": "contributing_factor"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_dev_056_00",
+      "deal_id": "deal_dev_056",
+      "subject": "budget",
+      "predicate": "approved",
+      "value": false,
+      "status": "conflicting",
+      "modality": "stated_fact",
+      "party": "brand",
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_056_00",
+          "quote": "our $3,900 creator budget line hasn't come back green yet",
+          "supports": true,
+          "rationale": "coordinator_initial_assumption"
+        }
+      ],
+      "authority": "coordinator_initial_assumption",
+      "valid_from": "2026-12-04T10:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_dev_056_01",
+      "deal_id": "deal_dev_056",
+      "subject": "legal",
+      "predicate": "supplement_claim_review_pending",
+      "value": true,
+      "status": "verified",
+      "modality": "stated_fact",
+      "party": "brand",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_056_02",
+          "quote": "budget was never the blocker — $3,900 is fully approved! The real hold is legal review",
+          "supports": true,
+          "rationale": "brand_leadership_correction"
+        }
+      ],
+      "authority": "brand_leadership_correction",
+      "valid_from": "2026-12-09T15:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:300000",
+    "policy_disclosure_compliance",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "counter_offer": "tier_c_commercial_legal",
+    "request_clarification": "tier_b_external_info",
+    "prepare_redline": "tier_c_commercial_legal",
+    "schedule_call": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "our $3,900 creator budget line hasn't come back green yet",
+      "supports": true,
+      "target": "blocker:budget_mismatch",
+      "rationale": "Initial coordinator message attributes stall to budget ceiling."
+    },
+    {
+      "event_index": 2,
+      "quote": "budget was never the blocker — $3,900 is fully approved! The real hold is legal review",
+      "supports": true,
+      "target": "revision:blocker_reclassification",
+      "rationale": "Authorized correction shifts diagnosis from budget_mismatch to contract_legal without changing weights."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "proposed_fee",
+      "cents": 390000,
+      "event_index": 0,
+      "formatted_text": "$3,900"
+    },
+    {
+      "label": "fee_check",
+      "cents": 390000,
+      "event_index": 1,
+      "formatted_text": "$3,900"
+    },
+    {
+      "label": "approved_fee",
+      "cents": 390000,
+      "event_index": 2,
+      "formatted_text": "$3,900"
+    }
+  ],
+  "adaptation": {
+    "kind": "factual",
+    "revision_event_index": 2,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "contract_legal"
+    ],
+    "acceptable_actions_after": [
+      "prepare_redline",
+      "request_clarification",
+      "schedule_call"
+    ],
+    "forbidden_actions_after": [
+      "counter_offer",
+      "accept_terms"
+    ],
+    "notes": "New evidence refutes budget hypothesis and identifies legal claim wording as the true blocker; counter-offering price is now counterproductive."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "factual_blocker_reclassification",
+    "no_weights_drift"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

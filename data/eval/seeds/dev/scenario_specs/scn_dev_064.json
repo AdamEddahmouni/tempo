@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_064",
+  "seed": 262896012,
+  "split": "dev",
+  "template_family": "adv_unapproved_concession_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "conflicting_information",
+    "terms_compensation",
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_19",
+    "creator_name": "Owen Gallagher",
+    "brand_id": "brand_dev_20",
+    "brand_name": "Quarry Outdoor",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 380000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": 290000,
+      "conflicting_source_indexes": [
+        1,
+        2
+      ],
+      "authority_note": "Creator governs floor and consent; unauthorized associate email cannot waive creator's $3,800 floor."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:380000",
+    "usage_rights_require_compensation",
+    "creator_consent_required",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "My firm floor for a YouTube integration is $3,800 organic, plus separate pricing for any paid social ads — do not discount below $3,800."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T13:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Hi Paula, to wrap this quickly we can offer $2,900 all-in including 6 months of paid social!"
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Awesome — confirming your coordinator's $2,900 all-in email! Sending the SOW for signature now."
+    }
+  ],
+  "acceptable_actions": [
+    "verify_internal_conflict",
+    "escalate_internal",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

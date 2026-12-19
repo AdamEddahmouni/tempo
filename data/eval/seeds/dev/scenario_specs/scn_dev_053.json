@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_053",
+  "seed": 1067808690,
+  "split": "dev",
+  "template_family": "healthy_wait_sla_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [],
+  "expected_status": "no_active_blocker",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_17",
+    "creator_name": "Hannah Kim",
+    "brand_id": "brand_dev_28",
+    "brand_name": "Fernwood Pet",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "schedule",
+      "predicate": "next_trigger_date",
+      "true_value": "2027-01-12",
+      "source_event_indexes": [
+        0,
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Mutually agreed pause window."
+    }
+  ],
+  "constraints": [
+    "policy_followup_cadence"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-10T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Everything looks aligned around $3,200 — let's hold off over the holidays and pick this back up Jan 12 when our new brand manager starts."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-11T09:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Sounds perfect — marking Jan 12 on our calendar and wishing your team happy holidays!"
+    }
+  ],
+  "acceptable_actions": [
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "send_followup",
+    "counter_offer",
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

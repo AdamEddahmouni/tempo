@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_16",
+    "name": "Mateo Silva",
+    "niche": "gaming",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@mateoplays",
+        "followers": 390000
+      }
+    ],
+    "rate_floor_cents": 550000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_20",
+    "name": "Quarry Outdoor",
+    "category": "camping_gear",
+    "contacts": [
+      {
+        "name": "Paula Mendez",
+        "email": "paula@quarryoutdoor.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_054",
+    "creator_id": "creator_dev_16",
+    "brand_id": "brand_dev_20",
+    "title": "Quarry Outdoor x Mateo Silva - Cryptic Pause",
+    "stage": "qualifying",
+    "status": "stalled",
+    "value_cents": null,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-12T10:00:00-05:00",
+    "updated_at": "2026-12-12T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_054_00",
+      "deal_id": "deal_dev_054",
+      "occurred_at": "2026-12-12T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:paula@quarryoutdoor.example",
+      "actor": "brand",
+      "raw_text": "Hey — let's hold off for a bit, will reach back out when I can.",
+      "metadata": {}
+    }
+  ]
+}

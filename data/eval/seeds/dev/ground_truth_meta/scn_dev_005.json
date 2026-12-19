@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_005",
+  "deal_id": "deal_dev_005",
+  "seed": 748656472,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Uncapped Ad Spend & Unapproved Dark-Post Copy Edits",
+  "summary": "Pilates creator explicitly bans account-level whitelisting; brand's media agency wants unlimited Spark Ad code extensions and copy rewrites without approval.",
+  "archetype_id": "A07",
+  "template_family": "whitelisting_access_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "whitelisting_ambiguous",
+    "hard_constraint"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "terms_whitelisting_access"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:330000",
+    "usage_rights_require_compensation",
+    "policy_account_level_whitelisting"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "prepare_redline"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "prepare_redline": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "freedom to test alternate headlines, and an open ad-spend cap",
+      "supports": true,
+      "target": "blocker:terms_whitelisting_access",
+      "rationale": "Brand asks unapproved dark-post copy edits with minimal $200 uplift."
+    },
+    {
+      "event_index": 1,
+      "quote": "only okay with content-level codes for my approved caption",
+      "supports": true,
+      "target": "constraint:whitelisting_content_only",
+      "rationale": "Creator limits access to content-level with caption approval."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "total_offer",
+      "cents": 350000,
+      "event_index": 0,
+      "formatted_text": "$3,500"
+    },
+    {
+      "label": "ad_fee",
+      "cents": 20000,
+      "event_index": 0,
+      "formatted_text": "$200"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

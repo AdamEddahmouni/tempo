@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_017",
+  "seed": 1899924027,
+  "split": "dev",
+  "template_family": "budget_descope_zopa_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "budget_mismatch"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_06",
+    "creator_name": "Tariq Hassan",
+    "brand_id": "brand_dev_06",
+    "brand_name": "Compass Luggage",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "hard_ceiling_cents",
+      "true_value": 350000,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Finance-approved ceiling creates negative ZOPA on full scope; positive ZOPA on reduced scope."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:500000",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Tariq's rate for 2 YouTube integrations plus 2 Shorts is $5,000 organic."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T14:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Finance locked the Q1 travel pool — we're strictly capped at $3,500, not a penny more. We'd still love to partner with Tariq if there's any structure that fits."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I can't do 2 integrations + 2 Shorts for $3,500, but 1 integration + 1 Short organic works cleanly at $3,500."
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

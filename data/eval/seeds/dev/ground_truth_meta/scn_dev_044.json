@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_044",
+  "deal_id": "deal_dev_044",
+  "seed": 1256123995,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Feedback 'too_passive' Shifts Manager Weights Without Mutating Facts",
+  "summary": "Soft usage-term renewal option; manager rejects gentle email check-in as too_passive.",
+  "archetype_id": "A14",
+  "template_family": "adapt_pref_feedback_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "preference_adaptation",
+    "soft_preference"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:350000",
+    "usage_rights_require_compensation"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "send_followup",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "send_followup": "tier_b_external_info",
+    "schedule_call": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "happy to tweak window to 60 or 120 days",
+      "supports": true,
+      "target": "signal:soft_negotiation",
+      "rationale": "Flexible term leaves room for gentle vs proactive style."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "total",
+      "cents": 410000,
+      "event_index": 0,
+      "formatted_text": "$4,100"
+    },
+    {
+      "label": "addon",
+      "cents": 60000,
+      "event_index": 0,
+      "formatted_text": "$600"
+    }
+  ],
+  "adaptation": {
+    "kind": "preference",
+    "revision_event_index": null,
+    "feedback_event": {
+      "id": "fb_dev_044_01",
+      "decision_id": "dec_dev_044_v1",
+      "verdict": "reject",
+      "reason_code": "too_passive",
+      "note": "Move faster — propose concrete 60/90/120 day tiers right away.",
+      "created_at": "2026-12-09T11:00:00-05:00",
+      "context": {
+        "scope": "manager",
+        "scope_id": "manager_sam"
+      }
+    },
+    "target_action": "send_followup",
+    "expected_weight_deltas": [
+      {
+        "key": "expected_progress",
+        "before": 0.3,
+        "after": 0.33
+      },
+      {
+        "key": "relationship_risk",
+        "before": 0.15,
+        "after": 0.12
+      }
+    ],
+    "expected_state_change": false,
+    "expected_weights_change": true,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": null,
+    "expected_blockers_after": null,
+    "acceptable_actions_after": [
+      "propose_usage_terms",
+      "schedule_call"
+    ],
+    "forbidden_actions_after": [
+      "decline_politely"
+    ],
+    "notes": "Bounded +0.03/-0.03 shift on too_passive feedback; state_hash invariant."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

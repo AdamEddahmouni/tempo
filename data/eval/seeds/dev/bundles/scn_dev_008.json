@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_02",
+    "name": "Priya Nair",
+    "niche": "skincare",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@priyaglows",
+        "followers": 136000
+      }
+    ],
+    "rate_floor_cents": 250000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "avoid_broad_skincare_lock": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_02",
+    "name": "Verbena Skincare",
+    "category": "skincare",
+    "contacts": [
+      {
+        "name": "Hannah Cho",
+        "email": "hannah@verbenaskin.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_008",
+    "creator_id": "creator_dev_02",
+    "brand_id": "brand_dev_02",
+    "title": "Verbena Skincare x Priya Nair - Barrier Serum",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 330000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d08_1",
+          "description": "2 TikTok videos",
+          "platform": "tiktok",
+          "due_at": "2027-02-15T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "9 months Meta ads",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "exclusivity": {
+        "category": "skincare",
+        "duration_days": 180,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-06T11:00:00-05:00",
+    "updated_at": "2026-12-07T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_008_00",
+      "deal_id": "deal_dev_008",
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:hannah@verbenaskin.example",
+      "actor": "brand",
+      "raw_text": "We envision a long-term ambassador vibe! For $3,300, can Priya include 9 months of paid social licensing and a 6-month skincare exclusivity clause starting at launch?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_008_01",
+      "deal_id": "deal_dev_008",
+      "occurred_at": "2026-12-07T14:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Six months locks me out of my Bayside Skincare SPF renewal. Only willing to consider a 30-day serum-only SKU lock with separate paid-ad pricing.",
+      "metadata": {}
+    }
+  ]
+}

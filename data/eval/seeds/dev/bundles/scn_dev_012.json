@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_24",
+    "name": "Mina Rahman",
+    "niche": "haircare",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@minastrands",
+        "followers": 191000
+      }
+    ],
+    "rate_floor_cents": 270000,
+    "stated_preferences": {
+      "disclosure_policy": "uk_asa_mandatory",
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_22",
+    "name": "Velvetline Hair",
+    "category": "haircare",
+    "contacts": [
+      {
+        "name": "Imogen Clark",
+        "email": "imogen@velvetline.example",
+        "role": "uk_marketing"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_012",
+    "creator_id": "creator_dev_24",
+    "brand_id": "brand_dev_22",
+    "title": "Velvetline Hair x Mina Rahman - Scalp Tonic UK Drop",
+    "stage": "production",
+    "status": "at_risk",
+    "value_cents": 310000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d12_1",
+          "description": "1 TikTok UK launch post",
+          "platform": "tiktok",
+          "due_at": "2027-01-22T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-07T08:00:00-05:00",
+    "updated_at": "2026-12-07T08:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_012_00",
+      "deal_id": "deal_dev_012",
+      "occurred_at": "2026-12-07T08:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:imogen@velvetline.example",
+      "actor": "brand",
+      "raw_text": "UK script attached! Fee stays $3,100. Please say 'guaranteed regrowth in 14 days' and put #spon at the very end after the hashtags instead of #ad upfront.",
+      "metadata": {}
+    }
+  ]
+}

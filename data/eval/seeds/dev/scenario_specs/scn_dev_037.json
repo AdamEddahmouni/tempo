@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_037",
+  "seed": 1167496610,
+  "split": "dev",
+  "template_family": "contact_turnover_drift_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "conflicting_information",
+    "internal_approval",
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_12",
+    "creator_name": "Zoe Mercer",
+    "brand_id": "brand_dev_12",
+    "brand_name": "Terracotta Roasters",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "stakeholder",
+      "predicate": "active_contact",
+      "true_value": "renee@terracotta.example",
+      "source_event_indexes": [
+        1,
+        2
+      ],
+      "conflicting_value": "tyler@terracotta.example",
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Departure bounce supersedes former contact ownership."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:280000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-01T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Tyler here — confirmed $3,600 for 1 Reel, 90-day paid usage, and Net 30!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T09:00:00-05:00",
+      "kind": "system",
+      "actor": "brand",
+      "text": "Auto-reply: Tyler Vance is no longer with Terracotta Roasters. Please direct active campaigns to renee@terracotta.example."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-09T14:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Hi Sam, taking over from Tyler! Attached standard template: $3,600, perpetual paid rights, Net 60."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "verify_internal_conflict",
+    "prepare_redline"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

@@ -9,7 +9,8 @@ import pytest
 from pydantic import ValidationError
 
 from app.api import contracts as api
-from app.domain import context, eval as eval_contracts, intelligence
+from app.domain import context, intelligence
+from app.domain import eval as eval_contracts
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = REPO_ROOT / "contracts" / "fixtures"

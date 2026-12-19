@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_11",
+    "name": "Kevin Tran",
+    "niche": "desk_setup",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@kevintalkstech",
+        "followers": 315000
+      }
+    ],
+    "rate_floor_cents": 650000,
+    "stated_preferences": {
+      "entity_type": "LLC",
+      "requires_po_before_shoot": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_25",
+    "name": "Meridian Optics",
+    "category": "camera_gear",
+    "contacts": [
+      {
+        "name": "Caleb Stone",
+        "email": "caleb@meridianoptics.example",
+        "role": "creator_relations"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_034",
+    "creator_id": "creator_dev_11",
+    "brand_id": "brand_dev_25",
+    "title": "Meridian Optics x Kevin Tran - Studio Lighting Deposit",
+    "stage": "payment",
+    "status": "stalled",
+    "value_cents": 700000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d34_1",
+          "description": "1 TikTok series",
+          "platform": "tiktok",
+          "due_at": "2027-01-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 15,
+      "notes": null
+    },
+    "opened_at": "2026-12-01T10:00:00-05:00",
+    "updated_at": "2026-12-06T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_034_00",
+      "deal_id": "deal_dev_034",
+      "occurred_at": "2026-12-01T10:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:caleb@meridianoptics.example",
+      "actor": "brand",
+      "raw_text": "SOW signed ($7,000; 50% upfront deposit of $3,500 before filming).",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_034_01",
+      "deal_id": "deal_dev_034",
+      "occurred_at": "2026-12-06T14:00:00-05:00",
+      "kind": "payment_update",
+      "source": "email:caleb@meridianoptics.example",
+      "actor": "brand",
+      "raw_text": "Treasury paused the $3,500 deposit payout pending verification of your agency bank-routing confirmation letter inside the vendor portal.",
+      "metadata": {}
+    }
+  ]
+}

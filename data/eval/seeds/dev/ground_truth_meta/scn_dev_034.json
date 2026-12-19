@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_034",
+  "deal_id": "deal_dev_034",
+  "seed": 949306924,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "New Vendor Portal Two-Factor Setup & Banking Verification Stall",
+  "summary": "Signed $7,000 audio campaign waiting on brand treasury micro-deposit verification before releasing upfront 50% deposit ($3,500).",
+  "archetype_id": "A16",
+  "template_family": "procurement_onboarding_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "procurement"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "payment_issue"
+  ],
+  "blocker_sub_codes": [
+    "procurement_vendor_onboarding"
+  ],
+  "causal_roles": {
+    "payment_issue": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:650000"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "invoice_followup",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "invoice_followup": "tier_b_external_info",
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "pending verification of your agency bank-routing confirmation letter",
+      "supports": true,
+      "target": "blocker:procurement_vendor_onboarding",
+      "rationale": "Administrative treasury onboarding hold blocks deposit and shoot."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "total",
+      "cents": 700000,
+      "event_index": 0,
+      "formatted_text": "$7,000"
+    },
+    {
+      "label": "deposit",
+      "cents": 350000,
+      "event_index": 0,
+      "formatted_text": "$3,500"
+    },
+    {
+      "label": "deposit_held",
+      "cents": 350000,
+      "event_index": 1,
+      "formatted_text": "$3,500"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

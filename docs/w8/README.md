@@ -1,0 +1,22 @@
+# W8 — System Integration, Release Consolidation & Reliability
+
+Branch `wp/w8-release` (worktree `.worktrees/w8-release`). **Not pushed and not merged into `main`.** **Latest: [W8-R5 release report](W8_R5_RELEASE_REPORT.md)** (W13 product polish merged, W4-R3 held-out evidence imported: safety HOLD). W8-R4 merged W11 (`10f768b`) at `7d0825d` and re-qualified it (GO for candidate); the final freeze is on HOLD: the W4-R3 held-out replay on `8caab02` found the historical safety failures persist, so it needs an owner Path A/B decision, the W7 model-assisted decision, post-freeze `arena/answers.json` regeneration, and owner sign-off.
+
+| Document | Contents |
+|---|---|
+| [W8_R4_QUALIFICATION_REPORT.md](W8_R4_QUALIFICATION_REPORT.md) | **Authoritative W8-R4 report:** W11 merge, full re-qualification on `7d0825d`, public evaluation comparison, D1–D12 + held-out safety clearance matrix, W4/W7/W9/W10 handoffs, GO/HOLD verdict |
+| [W8_R3_RELEASE_REPORT.md](W8_R3_RELEASE_REPORT.md) | Historical W8-R3 release consolidation report: checkpoint lineage, `884dfa8` backend tree-equivalence proofs, W10 observation fixes, consolidated W7/W4/E2 evidence, `AUD-001`..`AUD-022` closure matrix, and W11 release gate |
+| [W10_DEMO_HANDOFF.md](W10_DEMO_HANDOFF.md) | Final W8-R3 -> W10 demo beats, W10 provisional observation fixes, top-anchored crop rules (`$y = 0`), dark-theme Playwright compatibility, and qualification disclosures |
+| [RUNBOOK.md](RUNBOOK.md) | Clean-checkout install, `TEMPO_INFERENCE_MODE` configuration (`rules_only` default vs optional `model_assisted`, qualified at `884dfa8` only), reproducible demo, and verification commands |
+| [W8_R2_FINAL_RELEASE_REPORT.md](W8_R2_FINAL_RELEASE_REPORT.md) | Historical W8-R2 pre-qualification release report at engine checkpoint `884dfa8` |
+| [W8_R2_RELEASE_REPORT.md](W8_R2_RELEASE_REPORT.md) / [W8_R2_INTEGRATION_INVENTORY.md](W8_R2_INTEGRATION_INVENTORY.md) | Historical W8-R2 branch reconciliation and remediation inventory |
+| [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md) / [INTERFACE_RECONCILIATION.md](INTERFACE_RECONCILIATION.md) | Original W0–W7 workstream merge order and 25 interface reconciliations |
+| [POLICY_COVERAGE.md](POLICY_COVERAGE.md) / [RISK_REGISTER.md](RISK_REGISTER.md) | Supported policy catalog, enforcement semantics, and risk guards |
+| [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) / [W4_HANDOFF.md](W4_HANDOFF.md) | Initial W8 integration verification scenarios and W4 driver handoff |
+
+## W8-R3 Readiness Summary
+
+- **Visual & Commercial Integration Complete:** W6-V2 obsidian dark executive frontend (`8f913a8`) is merged (`50b94ae`) with all four W10 provisional capture observations resolved and covered by `80` passing frontend tests (`7` files), clean `tsc --noEmit`, clean production Vite build, and live Playwright browser qualification.
+- **Backend Provenance (W8-R3):** `backend` and `contracts` were byte-identical to `884dfa8` through W8-R3 (`719` tests). **W8-R4** merged W11's safety fixes, so the integrated backend now differs from `884dfa8` (`745` passed, `14` skipped, `ruff` clean; held-out and model-assisted results stay attributed to `884dfa8`).
+- **Qualification Evidence Consolidated:** Public-safe W7 live qualification (`2e09dac`, Stages A–C PASS, modest gains, `$0.159353` reported / `$0.180349` worst case), W4 blind held-out qualification (`0ef343e` + transparency addendum, `29` scenarios / `34` stages, `$0.030655` reported / `$0.042533` worst case), and sanitized W7 E2 Adaptive Data pilot (`b3cc89b`, `60` rows generated, `0` accepted, `4.0` credits, declined, no training) are integrated with zero private data or rejected raw rows.
+- **Active Release Gate (W8-R4):** GO for the integrated candidate; HOLD for the final freeze (`W8_R4_QUALIFICATION_REPORT.md` §1, §11), followed by one-step `arena/answers.json` post-freeze regeneration (`W8_R3_RELEASE_REPORT.md` §7).

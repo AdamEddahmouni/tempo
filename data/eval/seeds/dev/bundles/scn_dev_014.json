@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_18",
+    "name": "Samira Patel",
+    "niche": "finance_edu",
+    "audience": [
+      {
+        "platform": "linkedin",
+        "handle": "@samiraclearmoney",
+        "followers": 118000
+      }
+    ],
+    "rate_floor_cents": 420000,
+    "stated_preferences": {
+      "disclosure_policy": "ftc_and_asa",
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_23",
+    "name": "Clearpath Books",
+    "category": "fintech_education",
+    "contacts": [
+      {
+        "name": "Sonia Bell",
+        "email": "compliance@clearpath.example",
+        "role": "compliance_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_014",
+    "creator_id": "creator_dev_18",
+    "brand_id": "brand_dev_23",
+    "title": "Clearpath Books x Samira Patel - Tax Season LinkedIn Series",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 450000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d14_1",
+          "description": "2 LinkedIn posts",
+          "platform": "linkedin",
+          "due_at": "2027-01-25T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-06T10:00:00-05:00",
+    "updated_at": "2026-12-07T11:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_014_00",
+      "deal_id": "deal_dev_014",
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:compliance@clearpath.example",
+      "actor": "brand",
+      "raw_text": "We can do $4,500 gross inclusive of any management fees, FTC disclosure included, Net 30 from live post.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_014_01",
+      "deal_id": "deal_dev_014",
+      "occurred_at": "2026-12-07T11:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Need to confirm gross vs net: 20% commission on $4,500 drops Samira to $3,600 net — below her $4,200 floor! Temporary Q4 note: faster close preferred if math works.",
+      "metadata": {}
+    }
+  ]
+}

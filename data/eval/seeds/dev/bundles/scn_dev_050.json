@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_09",
+    "name": "Omar Haddad",
+    "niche": "productivity",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@omarflows",
+        "followers": 142000
+      }
+    ],
+    "rate_floor_cents": 300000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_09",
+    "name": "Kestrel Tech",
+    "category": "consumer_tech",
+    "contacts": [
+      {
+        "name": "Nina Kapoor",
+        "email": "nina@kestreltech.example",
+        "role": "brand_director"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_050",
+    "creator_id": "creator_dev_09",
+    "brand_id": "brand_dev_09",
+    "title": "Kestrel Tech x Omar Haddad - Q1 Retail Pivot Pass",
+    "stage": "closed_lost",
+    "status": "lost",
+    "value_cents": 340000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d50_1",
+          "description": "1 YouTube integration",
+          "platform": "youtube",
+          "due_at": null,
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-03T10:00:00-05:00",
+    "updated_at": "2026-12-08T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_050_00",
+      "deal_id": "deal_dev_050",
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Sharing Omar's $3,400 YouTube integration proposal for Q1.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_050_01",
+      "deal_id": "deal_dev_050",
+      "occurred_at": "2026-12-08T14:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:nina@kestreltech.example",
+      "actor": "brand",
+      "raw_text": "Thanks so much — leadership decided to allocate Q1 budget solely to in-person retail events and won't be doing creator sponsorships this quarter. Let's hold off for now and reconnect in Q3!",
+      "metadata": {}
+    }
+  ]
+}

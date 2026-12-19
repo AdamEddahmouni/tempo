@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_043",
+  "seed": 2079369970,
+  "split": "dev",
+  "template_family": "adapt_fact_revision_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_10",
+    "creator_name": "Jade Foster",
+    "brand_id": "brand_dev_17",
+    "brand_name": "Peakline Apparel",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "duration_days",
+      "true_value": 30,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": 90,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Written brand revision resolves overlap."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:340000",
+    "exclusivity_conflict:Northpeak Gear",
+    "exclusivity_max_days:30"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Draft for $4,000 organic includes 90-day broad activewear exclusivity."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T09:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Blocks my Northpeak Gear renewal unless capped at 30 days and narrowed away from cycling jerseys."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-10T16:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Legal approved narrowing exclusivity to 30 days on compression socks only, explicitly excluding Northpeak Gear."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "accept_terms",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_revision": [
+    "decline_politely"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

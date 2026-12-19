@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_010",
+  "seed": 1904426472,
+  "split": "dev",
+  "template_family": "compound_legal_scope_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "contract_legal",
+    "terms_compensation"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_17",
+    "creator_name": "Hannah Kim",
+    "brand_id": "brand_dev_21",
+    "brand_name": "Marigold Pantry",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "deliverables",
+      "predicate": "revision_rounds_included",
+      "true_value": "unlimited",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": 2,
+      "conflicting_source_indexes": [
+        2
+      ],
+      "authority_note": "Unsigned SOW demands unlimited edits; creator caps at 2 rounds."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:290000",
+    "max_revisions:2"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Happy to confirm $3,100 for two lunchbox TikToks with FTC #ad upfront. Sending agreement!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T13:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "SOW Section 5: Unlimited rounds of creative revisions until Brand is fully satisfied, including full unpaid reshoots for subjective tone changes."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-09T10:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I can do 2 minor edit rounds max; any concept reshoot after script approval has to be billed separately."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

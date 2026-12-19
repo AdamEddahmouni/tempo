@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_041",
+  "seed": 1811501145,
+  "split": "dev",
+  "template_family": "adapt_fact_revision_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_20",
+    "creator_name": "Keiko Watanabe",
+    "brand_id": "brand_dev_19",
+    "brand_name": "Linden Stationery",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "true_value": false,
+      "source_event_indexes": [
+        2
+      ],
+      "conflicting_value": true,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Retraction in event 2 supersedes event 0."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:260000",
+    "usage_rights_require_compensation",
+    "creator_consent_required"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We need $2,800 flat including unlimited perpetual paid usage for Keiko's Reel."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Keiko's $2,800 covers organic posting; paid ads need a finite 90-day license priced at +$750 ($3,550 total)."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-09T15:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Update: legal retracted the perpetual ask and finance approved $3,550 total for 90 days paid usage only!"
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "accept_terms",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_revision": [
+    "decline_politely"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

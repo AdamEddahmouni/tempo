@@ -14,9 +14,10 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_DIR))
 
-from app.api import contracts as api  # noqa: E402
-from app.domain import context, eval as eval_contracts, intelligence  # noqa: E402
-from app.domain.base import SCHEMA_VERSION  # noqa: E402
+from app.api import contracts as api
+from app.domain import context, intelligence
+from app.domain import eval as eval_contracts
+from app.domain.base import SCHEMA_VERSION
 
 EXPORTS = {
     # Living context

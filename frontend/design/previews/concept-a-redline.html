@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A, Redline: mockup</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .wrap { display: grid; grid-template-columns: 220px minmax(0, 680px) minmax(0, 1fr); gap: 24px; padding: 20px; }
+  .index a { display: block; padding: 8px; text-decoration: none; border-left: 3px solid transparent; }
+  .index a[aria-current] { border-color: var(--ink); background: var(--surface); }
+  .paper { background: var(--surface); border: 1px solid var(--line); padding: 36px 44px; font-family: var(--said); font-size: 18px; line-height: 1.65; }
+  .paper h1, .paper h2 { font-family: var(--said); }
+  del { color: var(--block); } ins { color: var(--pass); text-decoration-thickness: 2px; }
+  .note { border-left: 3px solid var(--ink); padding-left: 10px; margin: 0 0 20px; font-size: 14px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); } .paper { padding: 20px; } }
+</style>
+</head>
+<body>
+<div class="mockbar">Static concept mockup. Fixture data. Nothing is connected.</div>
+<header class="top"><strong data-brand></strong><span>Concept A: Redline. The deal is a document you edit.</span></header>
+<div class="wrap">
+  <nav class="index" aria-label="Deals"><a href="#" aria-current="page">Maya Chen × Solara<br><span class="muted">2 clauses disputed</span></a><a href="#">Priya Nair × Solstice Beverage<br><span class="muted">Redline overdue</span></a></nav>
+  <main class="paper">
+    <h1>Two reels for Solara Athletics</h1>
+    <p>Creator: Maya Chen. Deliverables: two Instagram reels, due January 10.</p>
+    <h2>Fee</h2><p><del>$4,000</del> <ins>$4,200</ins>, payable within 30 days.</p>
+    <h2>Usage</h2><p><del>Perpetual use across Instagram and paid media at no extra fee.</del> <ins>3 months organic and 3 months paid use, with a $500 usage fee.</ins></p>
+    <h2>Exclusivity</h2><p>Activewear, <del>90</del> <ins>30</ins> days.</p>
+    <p><button class="primary">Accept proposed redline</button> <button>Edit wording</button> <button>Reject</button></p>
+  </main>
+  <aside aria-label="Margin notes">
+    <p class="note"><strong>Why the fee line is settled</strong><br>$4,200 clears the $4,000 floor.</p>
+    <p class="note"><strong>Why usage is struck</strong><br><span class="said">“not comfortable with perpetual usage”</span><br><span class="muted">Maya, Dec 17</span></p>
+    <p class="note"><strong>Why exclusivity is struck</strong><br><span class="said">“90 days exclusivity blocks the Northpeak Gear renewal”</span><br><span class="muted">Maya, Dec 17</span></p>
+    <p class="note"><span class="tag block">✕ Blocked</span> Keeping perpetual use unpaid breaks the usage policy.</p>
+  </aside>
+</div>
+<script src="brand.js"></script>
+</body>
+</html>

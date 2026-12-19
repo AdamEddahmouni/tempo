@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_028",
+  "seed": 1578186613,
+  "split": "dev",
+  "template_family": "conflict_email_vs_draft_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "conflicting_information",
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_12",
+    "creator_name": "Zoe Mercer",
+    "brand_id": "brand_dev_18",
+    "brand_name": "Breezeway Sleep",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "payment",
+      "predicate": "terms_days",
+      "true_value": 60,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": 30,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "AP governs ERP payment run terms, but marketing promised Net 30 — flag discrepancy before signing."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:280000",
+    "preferred_net_days:30"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-06T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We're locking $3,100 on Net 30 from live post — standard for all creator deals."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "AP reminder: all vendor profiles under $10,000 settle strictly on Net 60 from invoice acceptance — no exceptions without VP override."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "verify_internal_conflict",
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

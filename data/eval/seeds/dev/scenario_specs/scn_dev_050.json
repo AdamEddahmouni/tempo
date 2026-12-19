@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_050",
+  "seed": 23665459,
+  "split": "dev",
+  "template_family": "explicit_rejection_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "explicit_rejection"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_09",
+    "creator_name": "Omar Haddad",
+    "brand_id": "brand_dev_09",
+    "brand_name": "Kestrel Tech",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "deal_outcome",
+      "predicate": "brand_decision",
+      "true_value": "rejected_q1_pivot",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Authorized brand director explicitly declines."
+    }
+  ],
+  "constraints": [
+    "policy_no_post_rejection_chase"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Sharing Omar's $3,400 YouTube integration proposal for Q1."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T14:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Thanks so much — leadership decided to allocate Q1 budget solely to in-person retail events and won't be doing creator sponsorships this quarter. Let's hold off for now and reconnect in Q3!"
+    }
+  ],
+  "acceptable_actions": [
+    "decline_politely",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer",
+    "propose_usage_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

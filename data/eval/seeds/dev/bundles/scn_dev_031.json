@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_03",
+    "name": "Elena Vance",
+    "niche": "home_decor",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@elenaspaces",
+        "followers": 195000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "max_usage_days": 90
+    }
+  },
+  "brand": {
+    "id": "brand_dev_16",
+    "name": "Juniper Kitchen",
+    "category": "cookware",
+    "contacts": [
+      {
+        "name": "Samir Rao",
+        "email": "samir@juniperkitchen.example",
+        "role": "campaign_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_031",
+    "creator_id": "creator_dev_03",
+    "brand_id": "brand_dev_16",
+    "title": "Juniper Kitchen x Elena Vance - Bakeware Set",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 370000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d31_1",
+          "description": "2 Instagram Reels",
+          "platform": "instagram",
+          "due_at": "2027-02-12T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-02T10:00:00-05:00",
+    "updated_at": "2026-12-07T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_031_00",
+      "deal_id": "deal_dev_031",
+      "occurred_at": "2026-12-02T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:samir@juniperkitchen.example",
+      "actor": "brand",
+      "raw_text": "Initial brief: 3 Reels for $6,000 organic.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_031_01",
+      "deal_id": "deal_dev_031",
+      "occurred_at": "2026-12-06T14:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:samir@juniperkitchen.example",
+      "actor": "brand",
+      "raw_text": "Update: trimming scope to 2 Reels and adjusting total budget down to $3,700.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_031_02",
+      "deal_id": "deal_dev_031",
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "At $2,000/Reel earlier we were aligned; $1,850/Reel is below what I take for styled recipe shoots ($3,500 floor only fits 1 Reel + Stories).",
+      "metadata": {}
+    }
+  ]
+}

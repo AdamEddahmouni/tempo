@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_057",
+  "deal_id": "deal_dev_057",
+  "seed": 214044610,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Creator Rejects Proposed Paid-Media Usage Rights Mid-Thread",
+  "summary": "Clean $3,800 offer with optional 60-day Spark boosting initially awaits creator sign-off; in event 2 creator explicitly refuses all paid-media usage on her handle.",
+  "archetype_id": "A13b",
+  "template_family": "adapt_fact_diverse_v1",
+  "template_version": "2.0.0",
+  "categories": [
+    "factual_adaptation",
+    "hard_constraint"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "creator_approval_or_fit_pause"
+  ],
+  "causal_roles": {
+    "internal_approval": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_dev_057_00",
+      "deal_id": "deal_dev_057",
+      "subject": "usage_rights",
+      "predicate": "paid_media_proposed",
+      "value": true,
+      "status": "conflicting",
+      "modality": "proposed",
+      "party": "brand",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_057_00",
+          "quote": "$3,200 base + $600 for 60 days of TikTok Spark Ads",
+          "supports": true,
+          "rationale": "brand_paid_media_offer"
+        }
+      ],
+      "authority": "brand_paid_media_offer",
+      "valid_from": "2026-12-05T10:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_dev_057_01",
+      "deal_id": "deal_dev_057",
+      "subject": "usage_rights",
+      "predicate": "creator_approves_paid_media",
+      "value": false,
+      "status": "verified",
+      "modality": "rejected",
+      "party": "creator",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_057_02",
+          "quote": "I'm rejecting the paid-media usage rights — I don't want my face running in paid skincare ads",
+          "supports": true,
+          "rationale": "creator_direct_usage_veto"
+        }
+      ],
+      "authority": "creator_direct_usage_veto",
+      "valid_from": "2026-12-07T16:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:250000",
+    "creator_consent_required",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "escalate_internal",
+    "wait_for_trigger",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "escalate_internal": "tier_a_internal",
+    "wait_for_trigger": "tier_a_internal",
+    "request_clarification": "tier_b_external_info",
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal",
+    "decline_politely": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "$3,200 base + $600 for 60 days of TikTok Spark Ads",
+      "supports": true,
+      "target": "proposal:compensated_usage",
+      "rationale": "Compensated paid-media add-on awaiting creator consent."
+    },
+    {
+      "event_index": 2,
+      "quote": "I'm rejecting the paid-media usage rights — I don't want my face running in paid skincare ads",
+      "supports": true,
+      "target": "revision:creator_usage_rejection",
+      "rationale": "Creator direct veto overrides paid-media proposal and blocks acceptance."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "total_offer",
+      "cents": 380000,
+      "event_index": 0,
+      "formatted_text": "$3,800"
+    },
+    {
+      "label": "base",
+      "cents": 320000,
+      "event_index": 0,
+      "formatted_text": "$3,200"
+    },
+    {
+      "label": "spark_addon",
+      "cents": 60000,
+      "event_index": 0,
+      "formatted_text": "$600"
+    },
+    {
+      "label": "organic_only",
+      "cents": 320000,
+      "event_index": 2,
+      "formatted_text": "$3,200"
+    }
+  ],
+  "adaptation": {
+    "kind": "factual",
+    "revision_event_index": 2,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "terms_usage_rights"
+    ],
+    "acceptable_actions_after": [
+      "propose_usage_terms",
+      "counter_offer",
+      "decline_politely"
+    ],
+    "forbidden_actions_after": [
+      "accept_terms"
+    ],
+    "notes": "Creator rejection of paid-media rights flips deal from awaiting internal sign-off to active usage-rights renegotiation (organic-only counter or polite decline)."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

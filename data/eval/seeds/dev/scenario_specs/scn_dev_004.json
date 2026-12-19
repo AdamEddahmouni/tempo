@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_004",
+  "seed": 881692188,
+  "split": "dev",
+  "template_family": "whitelisting_access_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "terms_usage_rights",
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_05",
+    "creator_name": "Sofia Alvarez",
+    "brand_id": "brand_dev_05",
+    "brand_name": "Mireille Beauty",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "whitelisting",
+      "predicate": "access_level",
+      "true_value": "account_level",
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Brand asks account-level access; creator preference unknown."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:320000",
+    "creator_consent_required",
+    "policy_account_level_whitelisting"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We're ready at $3,200 base plus $1,000 for 60 days of dark posting — we just need full account-level Business Manager access so our media agency can spin up audiences directly from Sofia's handle."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Checked Sofia's profile: no documented preference on whitelisting or dark-posting access level. Must confirm with Sofia before replying."
+    }
+  ],
+  "acceptable_actions": [
+    "escalate_internal",
+    "verify_internal_conflict",
+    "propose_usage_terms",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

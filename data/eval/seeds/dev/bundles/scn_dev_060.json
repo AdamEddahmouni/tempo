@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_20",
+    "name": "Keiko Watanabe",
+    "niche": "stationery",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@keikodraws",
+        "followers": 145000
+      }
+    ],
+    "rate_floor_cents": 260000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "no_ai_likeness_training": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_19",
+    "name": "Linden Stationery",
+    "category": "paper_goods",
+    "contacts": [
+      {
+        "name": "Arthur Ng",
+        "email": "arthur@lindenpaper.example",
+        "role": "brand_manager"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_060",
+    "creator_id": "creator_dev_20",
+    "brand_id": "brand_dev_19",
+    "title": "Linden Stationery x Keiko Watanabe - Stall to Healthy Wait",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 310000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d60_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-24T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-11T10:00:00-05:00",
+    "updated_at": "2026-12-15T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_060_00",
+      "deal_id": "deal_dev_060",
+      "occurred_at": "2026-12-11T10:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Sending Keiko's confirmed $3,100 organic SOW — please confirm legal review timeline.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_060_01",
+      "deal_id": "deal_dev_060",
+      "occurred_at": "2026-12-14T14:00:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "No reply from brand for 76 hours. Deal flagged stalled by inactivity rule.",
+      "metadata": {
+        "rule": "no_reply_72h"
+      }
+    },
+    {
+      "id": "evt_scn_dev_060_02",
+      "deal_id": "deal_dev_060",
+      "occurred_at": "2026-12-15T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:arthur@lindenpaper.example",
+      "actor": "brand",
+      "raw_text": "Thanks for sending! No redlines needed — your clean $3,100 SOW entered our standard 5-business-day signature queue this morning and will return countersigned by Tuesday Dec 22.",
+      "metadata": {}
+    }
+  ]
+}

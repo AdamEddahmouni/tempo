@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_005",
+  "seed": 748656472,
+  "split": "dev",
+  "template_family": "whitelisting_access_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_22",
+    "creator_name": "Rachel Boateng",
+    "brand_id": "brand_dev_27",
+    "brand_name": "Driftwood Audio",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "whitelisting",
+      "predicate": "copy_edit_without_approval",
+      "true_value": true,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        1
+      ],
+      "authority_note": "Creator governs own handle representation and approves caption variants."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:330000",
+    "usage_rights_require_compensation",
+    "policy_account_level_whitelisting"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Our paid team wants Partnership Ad authorization at $3,500 including $200 ad-use fee, freedom to test alternate headlines, and an open ad-spend cap across Q1."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T10:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I'm only okay with content-level codes for my approved caption — no rewritten claims under my face and no account-level logins."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "prepare_redline"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

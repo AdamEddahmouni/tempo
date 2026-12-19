@@ -1,0 +1,4463 @@
+{
+  "components": {
+    "schemas": {
+      "ActionCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_tier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalTier"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Human-approval tier; W6 renders it as a badge and no action is ever sent"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "effort": {
+            "$ref": "#/components/schemas/EffortLevel",
+            "default": "low"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "expected_effect": {
+            "title": "Expected Effect",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale"
+          },
+          "requires_creator_consent": {
+            "default": false,
+            "title": "Requires Creator Consent",
+            "type": "boolean"
+          },
+          "source": {
+            "$ref": "#/components/schemas/CandidateSource",
+            "default": "library"
+          },
+          "target_party": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartyRole"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/ActionType"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "description",
+          "expected_effect"
+        ],
+        "title": "ActionCandidate",
+        "type": "object"
+      },
+      "ActionScore": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "minLength": 1,
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/ScoreComponent"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "heuristic_confidence": {
+            "description": "Heuristic confidence, not a calibrated probability",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Heuristic Confidence",
+            "type": "number"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "number"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "total",
+          "heuristic_confidence"
+        ],
+        "title": "ActionScore",
+        "type": "object"
+      },
+      "ActionType": {
+        "enum": [
+          "send_followup",
+          "request_clarification",
+          "propose_usage_terms",
+          "counter_offer",
+          "accept_terms",
+          "escalate_internal",
+          "schedule_call",
+          "prepare_redline",
+          "invoice_followup",
+          "wait_for_trigger",
+          "decline_politely",
+          "abstain_gather_evidence",
+          "verify_internal_conflict"
+        ],
+        "title": "ActionType",
+        "type": "string"
+      },
+      "ApprovalTier": {
+        "description": "How much human authority an action needs before it could ever be sent.",
+        "enum": [
+          "tier_a_internal",
+          "tier_b_external_info",
+          "tier_c_commercial_legal"
+        ],
+        "title": "ApprovalTier",
+        "type": "string"
+      },
+      "BlockerCode": {
+        "enum": [
+          "communication_silence",
+          "missing_information",
+          "terms_usage_rights",
+          "terms_exclusivity",
+          "terms_compensation",
+          "contract_legal",
+          "budget_mismatch",
+          "payment_issue",
+          "scheduling_deadline",
+          "internal_approval",
+          "explicit_rejection",
+          "conflicting_information"
+        ],
+        "title": "BlockerCode",
+        "type": "string"
+      },
+      "BlockerHypothesis": {
+        "additionalProperties": false,
+        "properties": {
+          "causal_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CausalRole"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "root_cause, interacting_root, secondary_consequence, symptom, contributing_factor, unknown_insufficient_evidence or terminal_non_stall"
+          },
+          "code": {
+            "$ref": "#/components/schemas/BlockerCode"
+          },
+          "confidence": {
+            "description": "Heuristic confidence, not a calibrated probability",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "rule_signals": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rule Signals",
+            "type": "array"
+          },
+          "sub_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional fine-grained taxonomy label, e.g. terms_usage_rights_scope",
+            "title": "Sub Code"
+          }
+        },
+        "required": [
+          "code",
+          "confidence",
+          "rationale"
+        ],
+        "title": "BlockerHypothesis",
+        "type": "object"
+      },
+      "Brand": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/Contact"
+            },
+            "title": "Contacts",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "notes": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Notes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Brand",
+        "type": "object"
+      },
+      "CandidateSource": {
+        "enum": [
+          "library",
+          "llm",
+          "hybrid"
+        ],
+        "title": "CandidateSource",
+        "type": "string"
+      },
+      "CapabilitiesMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "approval_simulation": {
+            "title": "Approval Simulation",
+            "type": "boolean"
+          },
+          "authentication": {
+            "title": "Authentication",
+            "type": "boolean"
+          },
+          "deal_history": {
+            "title": "Deal History",
+            "type": "boolean"
+          },
+          "decision_diff": {
+            "title": "Decision Diff",
+            "type": "boolean"
+          },
+          "decision_history": {
+            "title": "Decision History",
+            "type": "boolean"
+          },
+          "evaluation_summary": {
+            "title": "Evaluation Summary",
+            "type": "boolean"
+          },
+          "feedback_adaptation": {
+            "title": "Feedback Adaptation",
+            "type": "boolean"
+          },
+          "real_outbound_actions": {
+            "title": "Real Outbound Actions",
+            "type": "boolean"
+          },
+          "state_revisions": {
+            "title": "State Revisions",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deal_history",
+          "decision_history",
+          "decision_diff",
+          "state_revisions",
+          "feedback_adaptation",
+          "evaluation_summary",
+          "approval_simulation",
+          "real_outbound_actions",
+          "authentication"
+        ],
+        "title": "CapabilitiesMeta",
+        "type": "object"
+      },
+      "CausalRole": {
+        "description": "Orthogonal to the blocker category: explains what kind of factor it is.",
+        "enum": [
+          "root_cause",
+          "interacting_root",
+          "secondary_consequence",
+          "symptom",
+          "contributing_factor",
+          "unknown_insufficient_evidence",
+          "terminal_non_stall"
+        ],
+        "title": "CausalRole",
+        "type": "string"
+      },
+      "ChangeTrigger": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "effect": {
+            "title": "Effect",
+            "type": "string"
+          },
+          "if_observed": {
+            "title": "If Observed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "if_observed",
+          "effect"
+        ],
+        "title": "ChangeTrigger",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "description": "One structured assertion extracted from the deal's evidence.\n\nAuthority is deliberately fact-specific (see ``authority``): a signed\ncontract governs obligations, a creator governs their own preferences, a\nbrand governs its budget proposal, and so on. There is no universal\nsource-precedence order.",
+        "properties": {
+          "authority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why this source governs this fact, e.g. 'signed agreement' or 'creator preference'",
+            "title": "Authority"
+          },
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "modality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimModality"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "proposed, agreed, rejected, hearsay_relay, stated_fact or retracted"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "party": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartyRole"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Stakeholder asserting this position. Represent competing positions as one claim per party rather than blending them into a single value."
+          },
+          "predicate": {
+            "description": "e.g. perpetual, cents, duration_days",
+            "minLength": 1,
+            "title": "Predicate",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ClaimStatus"
+          },
+          "subject": {
+            "description": "e.g. usage_rights, budget, exclusivity",
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "id",
+          "deal_id",
+          "subject",
+          "predicate",
+          "value",
+          "status",
+          "confidence"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "ClaimConflict": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Claim Ids",
+            "type": "array"
+          },
+          "field": {
+            "description": "subject.predicate",
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "claim_ids",
+          "summary"
+        ],
+        "title": "ClaimConflict",
+        "type": "object"
+      },
+      "ClaimModality": {
+        "description": "What kind of assertion a claim represents.\n\nSeparating a proposal from an agreed term (or a hearsay relay from a direct\nstatement) is required for fact-specific authority decisions.",
+        "enum": [
+          "proposed",
+          "agreed",
+          "rejected",
+          "hearsay_relay",
+          "stated_fact",
+          "retracted"
+        ],
+        "title": "ClaimModality",
+        "type": "string"
+      },
+      "ClaimStatus": {
+        "enum": [
+          "verified",
+          "inferred",
+          "conflicting",
+          "unknown"
+        ],
+        "title": "ClaimStatus",
+        "type": "string"
+      },
+      "Commitment": {
+        "additionalProperties": false,
+        "properties": {
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "party": {
+            "$ref": "#/components/schemas/PartyRole"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CommitmentStatus",
+            "default": "open"
+          }
+        },
+        "required": [
+          "id",
+          "deal_id",
+          "party",
+          "description"
+        ],
+        "title": "Commitment",
+        "type": "object"
+      },
+      "CommitmentStatus": {
+        "enum": [
+          "open",
+          "met",
+          "missed",
+          "waived"
+        ],
+        "title": "CommitmentStatus",
+        "type": "string"
+      },
+      "ConstraintCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "minLength": 1,
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "policy_id": {
+            "minLength": 1,
+            "title": "Policy Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ConstraintSeverity"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "policy_id",
+          "severity",
+          "passed",
+          "reason"
+        ],
+        "title": "ConstraintCheck",
+        "type": "object"
+      },
+      "ConstraintSeverity": {
+        "enum": [
+          "block",
+          "warn",
+          "info"
+        ],
+        "title": "ConstraintSeverity",
+        "type": "string"
+      },
+      "Contact": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "Contact",
+        "type": "object"
+      },
+      "CreateDecisionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "use_llm": {
+            "default": true,
+            "title": "Use Llm",
+            "type": "boolean"
+          },
+          "weights_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectiveWeights"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "CreateDecisionRequest",
+        "type": "object"
+      },
+      "CreateEventRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartyRole"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EventKind"
+          },
+          "metadata": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Metadata",
+            "type": "object"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "raw_text": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "title": "Raw Text",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "occurred_at",
+          "kind",
+          "source",
+          "raw_text"
+        ],
+        "title": "CreateEventRequest",
+        "type": "object"
+      },
+      "CreateEventResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionDiff"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "event": {
+            "$ref": "#/components/schemas/Event"
+          },
+          "state": {
+            "$ref": "#/components/schemas/DealState"
+          }
+        },
+        "required": [
+          "event",
+          "state"
+        ],
+        "title": "CreateEventResponse",
+        "type": "object"
+      },
+      "Creator": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "items": {
+              "$ref": "#/components/schemas/PlatformAudience"
+            },
+            "title": "Audience",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "niche": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Niche"
+          },
+          "rate_floor_cents": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Floor Cents"
+          },
+          "stated_preferences": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Stated Preferences",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Creator",
+        "type": "object"
+      },
+      "Deal": {
+        "additionalProperties": false,
+        "properties": {
+          "brand_id": {
+            "minLength": 1,
+            "title": "Brand Id",
+            "type": "string"
+          },
+          "creator_id": {
+            "minLength": 1,
+            "title": "Creator Id",
+            "type": "string"
+          },
+          "currency": {
+            "default": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "opened_at": {
+            "format": "date-time",
+            "title": "Opened At",
+            "type": "string"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/DealStage",
+            "default": "inbound"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DealStatus",
+            "default": "active"
+          },
+          "terms": {
+            "$ref": "#/components/schemas/DealTerms"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "value_cents": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Cents"
+          }
+        },
+        "required": [
+          "id",
+          "creator_id",
+          "brand_id",
+          "opened_at",
+          "updated_at"
+        ],
+        "title": "Deal",
+        "type": "object"
+      },
+      "DealDetailResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "$ref": "#/components/schemas/Brand"
+          },
+          "creator": {
+            "$ref": "#/components/schemas/Creator"
+          },
+          "deal": {
+            "$ref": "#/components/schemas/Deal"
+          },
+          "latest_decision_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current decision for read-only retrieval via GET /api/decisions/{id}",
+            "title": "Latest Decision Id"
+          },
+          "state": {
+            "$ref": "#/components/schemas/DealState"
+          }
+        },
+        "required": [
+          "deal",
+          "creator",
+          "brand",
+          "state"
+        ],
+        "title": "DealDetailResponse",
+        "type": "object"
+      },
+      "DealStage": {
+        "enum": [
+          "inbound",
+          "qualifying",
+          "proposal",
+          "negotiation",
+          "contract",
+          "production",
+          "payment",
+          "on_hold",
+          "closed_won",
+          "closed_lost"
+        ],
+        "title": "DealStage",
+        "type": "string"
+      },
+      "DealState": {
+        "additionalProperties": false,
+        "description": "Reconstructed, evidence-linked state of one deal at a point in time.",
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "commitments": {
+            "items": {
+              "$ref": "#/components/schemas/Commitment"
+            },
+            "title": "Commitments",
+            "type": "array"
+          },
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimConflict"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/Dependency"
+            },
+            "title": "Dependencies",
+            "type": "array"
+          },
+          "reconstructed_at": {
+            "format": "date-time",
+            "title": "Reconstructed At",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/DealStage"
+          },
+          "state_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Hash"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DealStatus"
+          },
+          "unknowns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknowns",
+            "type": "array"
+          },
+          "value_cents": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Cents"
+          },
+          "waiting_on": {
+            "items": {
+              "$ref": "#/components/schemas/WaitingOn"
+            },
+            "title": "Waiting On",
+            "type": "array"
+          }
+        },
+        "required": [
+          "deal_id",
+          "reconstructed_at",
+          "stage",
+          "status",
+          "confidence"
+        ],
+        "title": "DealState",
+        "type": "object"
+      },
+      "DealStatus": {
+        "enum": [
+          "active",
+          "stalled",
+          "at_risk",
+          "won",
+          "lost",
+          "archived"
+        ],
+        "title": "DealStatus",
+        "type": "string"
+      },
+      "DealSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "attention_reason": {
+            "title": "Attention Reason",
+            "type": "string"
+          },
+          "brand_name": {
+            "title": "Brand Name",
+            "type": "string"
+          },
+          "changed_since_review": {
+            "default": false,
+            "title": "Changed Since Review",
+            "type": "boolean"
+          },
+          "confidence": {
+            "description": "Heuristic confidence",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "creator_name": {
+            "title": "Creator Name",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "next_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActionType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Due At"
+          },
+          "primary_blocker": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlockerCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stage": {
+            "$ref": "#/components/schemas/DealStage"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DealStatus"
+          },
+          "urgency": {
+            "description": "Heuristic priority, not a calibrated probability",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Urgency",
+            "type": "number"
+          },
+          "value_cents": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Cents"
+          }
+        },
+        "required": [
+          "id",
+          "creator_name",
+          "brand_name",
+          "stage",
+          "status",
+          "attention_reason",
+          "urgency",
+          "confidence"
+        ],
+        "title": "DealSummary",
+        "type": "object"
+      },
+      "DealTerms": {
+        "additionalProperties": false,
+        "properties": {
+          "deliverables": {
+            "items": {
+              "$ref": "#/components/schemas/Deliverable"
+            },
+            "title": "Deliverables",
+            "type": "array"
+          },
+          "exclusivity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExclusivityTerms"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "payment_terms_days": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Terms Days"
+          },
+          "usage_rights": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UsageRightsTerms"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "DealTerms",
+        "type": "object"
+      },
+      "Decision": {
+        "additionalProperties": false,
+        "description": "Auditable output of one full decision cycle.",
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/ActionCandidate"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ConstraintCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "confidence": {
+            "description": "Heuristic confidence",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "degraded_reasons": {
+            "description": "Why the decision was produced in a degraded mode; required when mode is not full",
+            "items": {
+              "type": "string"
+            },
+            "title": "Degraded Reasons",
+            "type": "array"
+          },
+          "diagnosis": {
+            "$ref": "#/components/schemas/DiagnosisResult"
+          },
+          "engine_mode": {
+            "$ref": "#/components/schemas/EngineMode",
+            "default": "full"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/DecisionExplanation"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "policy_version": {
+            "default": "policies_v1",
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "ranking": {
+            "$ref": "#/components/schemas/RankingResult"
+          },
+          "schema_version": {
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "state_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Hash"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DecisionStatus",
+            "default": "proposed"
+          },
+          "weights_version": {
+            "default": "weights_v1",
+            "title": "Weights Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "deal_id",
+          "created_at",
+          "diagnosis",
+          "candidates",
+          "ranking",
+          "explanation",
+          "confidence"
+        ],
+        "title": "Decision",
+        "type": "object"
+      },
+      "DecisionDiff": {
+        "additionalProperties": false,
+        "description": "What changed between two decision cycles for the same deal.",
+        "properties": {
+          "blocker_changes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blocker Changes",
+            "type": "array"
+          },
+          "change_kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiffKind"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "factual if the state hash changed, preference if only the weights version changed, noop if neither did. Producers should populate it explicitly."
+          },
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "fact_changes": {
+            "items": {
+              "$ref": "#/components/schemas/FactChange"
+            },
+            "title": "Fact Changes",
+            "type": "array"
+          },
+          "new_decision_id": {
+            "minLength": 1,
+            "title": "New Decision Id",
+            "type": "string"
+          },
+          "previous_decision_id": {
+            "minLength": 1,
+            "title": "Previous Decision Id",
+            "type": "string"
+          },
+          "ranking_changes": {
+            "items": {
+              "$ref": "#/components/schemas/RankingChange"
+            },
+            "title": "Ranking Changes",
+            "type": "array"
+          },
+          "state_hash_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Hash After"
+          },
+          "state_hash_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State Hash Before"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "weights_version_after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights Version After"
+          },
+          "weights_version_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weights Version Before"
+          }
+        },
+        "required": [
+          "deal_id",
+          "previous_decision_id",
+          "new_decision_id",
+          "summary"
+        ],
+        "title": "DecisionDiff",
+        "type": "object"
+      },
+      "DecisionDiffResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "diff": {
+            "$ref": "#/components/schemas/DecisionDiff"
+          }
+        },
+        "required": [
+          "diff"
+        ],
+        "title": "DecisionDiffResponse",
+        "type": "object"
+      },
+      "DecisionExplanation": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_highlights": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "title": "Evidence Highlights",
+            "type": "array"
+          },
+          "rejected_actions": {
+            "items": {
+              "$ref": "#/components/schemas/RejectedAction"
+            },
+            "title": "Rejected Actions",
+            "type": "array"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "unknowns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknowns",
+            "type": "array"
+          },
+          "what_would_change": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeTrigger"
+            },
+            "title": "What Would Change",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "title": "DecisionExplanation",
+        "type": "object"
+      },
+      "DecisionFeedback": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Context",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision_id": {
+            "minLength": 1,
+            "title": "Decision Id",
+            "type": "string"
+          },
+          "edited_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActionCandidate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reason_code": {
+            "$ref": "#/components/schemas/FeedbackReason"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/FeedbackVerdict"
+          }
+        },
+        "required": [
+          "id",
+          "decision_id",
+          "verdict",
+          "reason_code",
+          "created_at"
+        ],
+        "title": "DecisionFeedback",
+        "type": "object"
+      },
+      "DecisionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "title": "DecisionResponse",
+        "type": "object"
+      },
+      "DecisionStatus": {
+        "enum": [
+          "proposed",
+          "approved",
+          "rejected",
+          "edited",
+          "superseded"
+        ],
+        "title": "DecisionStatus",
+        "type": "string"
+      },
+      "Deliverable": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Platform"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeliverableStatus",
+            "default": "proposed"
+          }
+        },
+        "required": [
+          "id",
+          "description"
+        ],
+        "title": "Deliverable",
+        "type": "object"
+      },
+      "DeliverableStatus": {
+        "enum": [
+          "proposed",
+          "agreed",
+          "delivered",
+          "approved",
+          "missed"
+        ],
+        "title": "DeliverableStatus",
+        "type": "string"
+      },
+      "Dependency": {
+        "additionalProperties": false,
+        "properties": {
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DependencyKind"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/PartyRole"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DependencyStatus",
+            "default": "open"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "deal_id",
+          "kind",
+          "owner",
+          "summary"
+        ],
+        "title": "Dependency",
+        "type": "object"
+      },
+      "DependencyKind": {
+        "enum": [
+          "usage_rights",
+          "contract_review",
+          "legal_review",
+          "creative_approval",
+          "budget_approval",
+          "payment",
+          "scheduling",
+          "content_delivery",
+          "other"
+        ],
+        "title": "DependencyKind",
+        "type": "string"
+      },
+      "DependencyStatus": {
+        "enum": [
+          "open",
+          "in_progress",
+          "resolved",
+          "blocked"
+        ],
+        "title": "DependencyStatus",
+        "type": "string"
+      },
+      "DiagnosisResult": {
+        "additionalProperties": false,
+        "properties": {
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "hypotheses": {
+            "items": {
+              "$ref": "#/components/schemas/BlockerHypothesis"
+            },
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "primary_code": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BlockerCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/DiagnosisStatus"
+          },
+          "unknowns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unknowns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "deal_id",
+          "status"
+        ],
+        "title": "DiagnosisResult",
+        "type": "object"
+      },
+      "DiagnosisStatus": {
+        "enum": [
+          "diagnosed",
+          "insufficient_evidence",
+          "no_active_blocker"
+        ],
+        "title": "DiagnosisStatus",
+        "type": "string"
+      },
+      "DiffKind": {
+        "description": "What triggered a re-evaluation, so factual and preference changes never blur.",
+        "enum": [
+          "factual",
+          "preference",
+          "mixed",
+          "noop"
+        ],
+        "title": "DiffKind",
+        "type": "string"
+      },
+      "EffortLevel": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "EffortLevel",
+        "type": "string"
+      },
+      "EngineMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "degraded_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Degraded Reasons",
+            "type": "array"
+          },
+          "mock_mode": {
+            "title": "Mock Mode",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "available",
+          "mock_mode",
+          "degraded_reasons"
+        ],
+        "title": "EngineMeta",
+        "type": "object"
+      },
+      "EngineMode": {
+        "description": "Honest statement of how much of the intelligence stack actually ran.",
+        "enum": [
+          "full",
+          "rules_only",
+          "partial"
+        ],
+        "title": "EngineMode",
+        "type": "string"
+      },
+      "EvalReport": {
+        "additionalProperties": false,
+        "description": "Internal benchmark report. It can never represent an official Arena score.",
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dataset_hash": {
+            "minLength": 1,
+            "title": "Dataset Hash",
+            "type": "string"
+          },
+          "is_internal": {
+            "default": true,
+            "title": "Is Internal",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricResult"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "per_blocker": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "title": "Per Blocker",
+            "type": "object"
+          },
+          "run_id": {
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "splits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Splits",
+            "type": "object"
+          },
+          "systems": {
+            "items": {
+              "$ref": "#/components/schemas/SystemName"
+            },
+            "minItems": 1,
+            "title": "Systems",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "created_at",
+          "dataset_hash",
+          "splits",
+          "systems"
+        ],
+        "title": "EvalReport",
+        "type": "object"
+      },
+      "EvalSummaryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "EvalSummaryResponse",
+        "type": "object"
+      },
+      "Event": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartyRole"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deal_id": {
+            "minLength": 1,
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EventKind"
+          },
+          "metadata": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Metadata",
+            "type": "object"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "raw_text": {
+            "minLength": 1,
+            "title": "Raw Text",
+            "type": "string"
+          },
+          "source": {
+            "description": "e.g. email:jordan@brand.example, note:creator",
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "deal_id",
+          "occurred_at",
+          "kind",
+          "source",
+          "raw_text"
+        ],
+        "title": "Event",
+        "type": "object"
+      },
+      "EventKind": {
+        "enum": [
+          "email_inbound",
+          "email_outbound",
+          "call_note",
+          "contract_update",
+          "payment_update",
+          "internal_note",
+          "system"
+        ],
+        "title": "EventKind",
+        "type": "string"
+      },
+      "EvidenceRef": {
+        "additionalProperties": false,
+        "description": "A pointer into an event plus the exact supporting quote.\n\n``supports`` is False when the event contradicts the claim. The engine is\nresponsible for verifying that ``quote`` occurs in the referenced event.",
+        "properties": {
+          "event_id": {
+            "minLength": 1,
+            "title": "Event Id",
+            "type": "string"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale"
+          },
+          "supports": {
+            "default": true,
+            "title": "Supports",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "event_id",
+          "quote"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      },
+      "ExclusivityTerms": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "compensation_cents": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compensation Cents"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TermStatus",
+            "default": "unknown"
+          }
+        },
+        "title": "ExclusivityTerms",
+        "type": "object"
+      },
+      "FactChange": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "change_type": {
+            "$ref": "#/components/schemas/FactChangeType"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "field": {
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "change_type"
+        ],
+        "title": "FactChange",
+        "type": "object"
+      },
+      "FactChangeType": {
+        "enum": [
+          "added",
+          "removed",
+          "value_changed",
+          "status_changed"
+        ],
+        "title": "FactChangeType",
+        "type": "string"
+      },
+      "FeedbackReason": {
+        "enum": [
+          "too_aggressive",
+          "too_passive",
+          "wrong_blocker",
+          "wrong_action",
+          "policy_concern",
+          "insufficient_evidence",
+          "preference_changed",
+          "other"
+        ],
+        "title": "FeedbackReason",
+        "type": "string"
+      },
+      "FeedbackRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "creator_consent_confirmed": {
+            "default": false,
+            "description": "Explicit manager attestation that creator consent has been obtained for an action whose governance requires creator sign-off.",
+            "title": "Creator Consent Confirmed",
+            "type": "boolean"
+          },
+          "edited_action": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActionCandidate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "preference_direction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreferenceDirection"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Directional preference update transported to W2 when reason_code='preference_changed'."
+          },
+          "reason_code": {
+            "$ref": "#/components/schemas/FeedbackReason"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreferenceScope"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional preference scope for bounded learning (agency, manager, creator, brand, deal)."
+          },
+          "scope_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional identifier matching the requested preference scope.",
+            "title": "Scope Id"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional expiry timestamp for temporary scoped preference adjustments.",
+            "title": "Valid To"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/FeedbackVerdict"
+          }
+        },
+        "required": [
+          "verdict",
+          "reason_code"
+        ],
+        "title": "FeedbackRequest",
+        "type": "object"
+      },
+      "FeedbackResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionDiff"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Preference-driven diff (state hash fixed, weights version changed)"
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/DecisionFeedback"
+          },
+          "next_decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Decision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/PreferenceSnapshot"
+          }
+        },
+        "required": [
+          "feedback",
+          "preferences"
+        ],
+        "title": "FeedbackResponse",
+        "type": "object"
+      },
+      "FeedbackVerdict": {
+        "enum": [
+          "approve",
+          "reject",
+          "edit"
+        ],
+        "title": "FeedbackVerdict",
+        "type": "string"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "MetaResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "title": "Api Version",
+            "type": "string"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/CapabilitiesMeta"
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineMeta"
+          },
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductMeta"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/ProviderMeta"
+          },
+          "schema_version": {
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "simulation": {
+            "$ref": "#/components/schemas/SimulationMeta"
+          }
+        },
+        "required": [
+          "product",
+          "api_version",
+          "schema_version",
+          "environment",
+          "engine",
+          "provider",
+          "capabilities",
+          "simulation"
+        ],
+        "title": "MetaResponse",
+        "type": "object"
+      },
+      "MetricResult": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "minLength": 1,
+            "title": "Metric",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "sample_size": {
+            "minimum": 0.0,
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "system": {
+            "$ref": "#/components/schemas/SystemName"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "metric",
+          "system",
+          "value",
+          "sample_size"
+        ],
+        "title": "MetricResult",
+        "type": "object"
+      },
+      "ObjectiveWeights": {
+        "additionalProperties": false,
+        "description": "Weights of the adaptive multi-objective ranking. Must sum to 1.",
+        "properties": {
+          "evidence_confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Evidence Confidence",
+            "type": "number"
+          },
+          "expected_progress": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Expected Progress",
+            "type": "number"
+          },
+          "preference_fit": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Preference Fit",
+            "type": "number"
+          },
+          "relationship_risk": {
+            "description": "Relationship-safety score with higher-is-safer polarity: the normalized value encodes 1 - risk (1 = collaborative and trust-preserving, 0 = bridge-burning). The v1 field name is retained for compatibility; the UI must label it 'Relationship safety (higher = safer)'.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Relationship Risk",
+            "type": "number"
+          },
+          "revenue_impact": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Revenue Impact",
+            "type": "number"
+          },
+          "time_to_effect": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Time To Effect",
+            "type": "number"
+          }
+        },
+        "required": [
+          "expected_progress",
+          "revenue_impact",
+          "relationship_risk",
+          "time_to_effect",
+          "evidence_confidence",
+          "preference_fit"
+        ],
+        "title": "ObjectiveWeights",
+        "type": "object"
+      },
+      "OperationsQueueResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "deals": {
+            "items": {
+              "$ref": "#/components/schemas/DealSummary"
+            },
+            "title": "Deals",
+            "type": "array"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "deals",
+          "generated_at"
+        ],
+        "title": "OperationsQueueResponse",
+        "type": "object"
+      },
+      "PartyRole": {
+        "enum": [
+          "creator",
+          "brand",
+          "manager",
+          "system"
+        ],
+        "title": "PartyRole",
+        "type": "string"
+      },
+      "Platform": {
+        "enum": [
+          "instagram",
+          "tiktok",
+          "youtube",
+          "linkedin",
+          "x",
+          "other"
+        ],
+        "title": "Platform",
+        "type": "string"
+      },
+      "PlatformAudience": {
+        "additionalProperties": false,
+        "properties": {
+          "followers": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Followers"
+          },
+          "handle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Handle"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "title": "PlatformAudience",
+        "type": "object"
+      },
+      "Policy": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "params": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "items": {},
+                  "type": "array"
+                },
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Params",
+            "type": "object"
+          },
+          "rule_key": {
+            "minLength": 1,
+            "title": "Rule Key",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/PreferenceScope"
+          },
+          "scope_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope Id"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/ConstraintSeverity",
+            "default": "block"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "rule_key"
+        ],
+        "title": "Policy",
+        "type": "object"
+      },
+      "PolicyListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "policies": {
+            "items": {
+              "$ref": "#/components/schemas/Policy"
+            },
+            "title": "Policies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "policies"
+        ],
+        "title": "PolicyListResponse",
+        "type": "object"
+      },
+      "PolicyUpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/Policy"
+          }
+        },
+        "required": [
+          "policy"
+        ],
+        "title": "PolicyUpdateRequest",
+        "type": "object"
+      },
+      "PreferenceDirection": {
+        "additionalProperties": false,
+        "description": "Explicit directional preference intent for preference_changed feedback.",
+        "properties": {
+          "over": {
+            "anyOf": [
+              {
+                "enum": [
+                  "expected_progress",
+                  "revenue_impact",
+                  "relationship_risk",
+                  "time_to_effect",
+                  "evidence_confidence",
+                  "preference_fit"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Over"
+          },
+          "prefer": {
+            "anyOf": [
+              {
+                "enum": [
+                  "expected_progress",
+                  "revenue_impact",
+                  "relationship_risk",
+                  "time_to_effect",
+                  "evidence_confidence",
+                  "preference_fit"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prefer"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 0.05,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "weight_deltas": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "expected_progress",
+                    "revenue_impact",
+                    "relationship_risk",
+                    "time_to_effect",
+                    "evidence_confidence",
+                    "preference_fit"
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Deltas"
+          }
+        },
+        "title": "PreferenceDirection",
+        "type": "object"
+      },
+      "PreferenceResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "snapshot": {
+            "$ref": "#/components/schemas/PreferenceSnapshot"
+          }
+        },
+        "required": [
+          "snapshot"
+        ],
+        "title": "PreferenceResponse",
+        "type": "object"
+      },
+      "PreferenceScope": {
+        "enum": [
+          "manager",
+          "creator",
+          "brand",
+          "deal",
+          "agency"
+        ],
+        "title": "PreferenceScope",
+        "type": "string"
+      },
+      "PreferenceSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "updates": {
+            "items": {
+              "$ref": "#/components/schemas/PreferenceUpdate"
+            },
+            "title": "Updates",
+            "type": "array"
+          },
+          "version": {
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/ObjectiveWeights"
+          }
+        },
+        "required": [
+          "version",
+          "weights",
+          "updated_at"
+        ],
+        "title": "PreferenceSnapshot",
+        "type": "object"
+      },
+      "PreferenceUpdate": {
+        "additionalProperties": false,
+        "description": "One bounded, explainable change to a preference weight.",
+        "properties": {
+          "after": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "After",
+            "type": "number"
+          },
+          "before": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Before",
+            "type": "number"
+          },
+          "bounded": {
+            "default": true,
+            "title": "Bounded",
+            "type": "boolean"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "feedback_id": {
+            "minLength": 1,
+            "title": "Feedback Id",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "key": {
+            "description": "ObjectiveWeights field name",
+            "minLength": 1,
+            "title": "Key",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/PreferenceScope"
+          },
+          "scope_id": {
+            "minLength": 1,
+            "title": "Scope Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "feedback_id",
+          "scope",
+          "scope_id",
+          "key",
+          "before",
+          "after",
+          "explanation"
+        ],
+        "title": "PreferenceUpdate",
+        "type": "object"
+      },
+      "ProductMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "short_name": {
+            "title": "Short Name",
+            "type": "string"
+          },
+          "tagline": {
+            "title": "Tagline",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "short_name",
+          "tagline"
+        ],
+        "title": "ProductMeta",
+        "type": "object"
+      },
+      "ProviderMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "mock_mode": {
+            "title": "Mock Mode",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "requested": {
+            "title": "Requested",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "requested",
+          "mock_mode",
+          "available"
+        ],
+        "title": "ProviderMeta",
+        "type": "object"
+      },
+      "RankingChange": {
+        "additionalProperties": false,
+        "properties": {
+          "after_rank": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After Rank"
+          },
+          "after_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After Score"
+          },
+          "before_rank": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before Rank"
+          },
+          "before_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before Score"
+          },
+          "candidate_id": {
+            "minLength": 1,
+            "title": "Candidate Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "title": "RankingChange",
+        "type": "object"
+      },
+      "RankingResult": {
+        "additionalProperties": false,
+        "properties": {
+          "pareto_candidate_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pareto Candidate Ids",
+            "type": "array"
+          },
+          "ranked": {
+            "items": {
+              "$ref": "#/components/schemas/ActionScore"
+            },
+            "title": "Ranked",
+            "type": "array"
+          },
+          "recommended_candidate_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommended Candidate Id"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/ObjectiveWeights"
+          },
+          "weights_version": {
+            "minLength": 1,
+            "title": "Weights Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "weights",
+          "weights_version"
+        ],
+        "title": "RankingResult",
+        "type": "object"
+      },
+      "ReadyChecks": {
+        "additionalProperties": false,
+        "properties": {
+          "database": {
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Database",
+            "type": "string"
+          },
+          "foreign_keys": {
+            "default": "unknown",
+            "enum": [
+              "on",
+              "off",
+              "unknown"
+            ],
+            "title": "Foreign Keys",
+            "type": "string"
+          },
+          "schema_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schema Version"
+          }
+        },
+        "required": [
+          "database"
+        ],
+        "title": "ReadyChecks",
+        "type": "object"
+      },
+      "ReadyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "$ref": "#/components/schemas/ReadyChecks"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "not_ready"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "ReadyResponse",
+        "type": "object"
+      },
+      "RejectedAction": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "minLength": 1,
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "reason"
+        ],
+        "title": "RejectedAction",
+        "type": "object"
+      },
+      "ScoreComponent": {
+        "additionalProperties": false,
+        "properties": {
+          "contribution": {
+            "minimum": 0.0,
+            "title": "Contribution",
+            "type": "number"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "normalized": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Normalized",
+            "type": "number"
+          },
+          "raw": {
+            "title": "Raw",
+            "type": "number"
+          },
+          "weight": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "raw",
+          "normalized",
+          "weight",
+          "contribution"
+        ],
+        "title": "ScoreComponent",
+        "type": "object"
+      },
+      "SimulationMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "auth_model": {
+            "title": "Auth Model",
+            "type": "string"
+          },
+          "outbound_actions": {
+            "title": "Outbound Actions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outbound_actions",
+          "auth_model"
+        ],
+        "title": "SimulationMeta",
+        "type": "object"
+      },
+      "SystemName": {
+        "enum": [
+          "rules_only",
+          "llm_single_prompt",
+          "adaptive_engine",
+          "adaption_variant"
+        ],
+        "title": "SystemName",
+        "type": "string"
+      },
+      "TermStatus": {
+        "enum": [
+          "proposed",
+          "agreed",
+          "conflicting",
+          "unknown",
+          "rejected"
+        ],
+        "title": "TermStatus",
+        "type": "string"
+      },
+      "TimelineResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "deal_id": {
+            "title": "Deal Id",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "title": "Events",
+            "type": "array"
+          }
+        },
+        "required": [
+          "deal_id",
+          "events",
+          "claims"
+        ],
+        "title": "TimelineResponse",
+        "type": "object"
+      },
+      "UsageRightsTerms": {
+        "additionalProperties": false,
+        "description": "Usage-rights terms. ``status`` distinguishes proposals from agreed terms.",
+        "properties": {
+          "channels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Channels",
+            "type": "array"
+          },
+          "compensation_cents": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compensation Cents"
+          },
+          "paid_media_allowed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid Media Allowed"
+          },
+          "perpetual": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perpetual"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TermStatus",
+            "default": "unknown"
+          },
+          "term_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term Description"
+          }
+        },
+        "title": "UsageRightsTerms",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WaitingOn": {
+        "additionalProperties": false,
+        "properties": {
+          "party": {
+            "$ref": "#/components/schemas/PartyRole"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          }
+        },
+        "required": [
+          "party",
+          "reason"
+        ],
+        "title": "WaitingOn",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Evidence-grounded deal recovery API. All outbound actions are simulated; no email, message or contract is ever sent. Internal evaluation results are never OVO Arena scores.",
+    "title": "Tempo",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/deals": {
+      "get": {
+        "operationId": "list_deals_api_deals_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "required": false,
+            "schema": {
+              "default": "attention",
+              "enum": [
+                "attention",
+                "all"
+              ],
+              "title": "View",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "stage",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DealStage"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stage"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DealStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationsQueueResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Operations queue (attention view by default)",
+        "tags": [
+          "deals"
+        ]
+      }
+    },
+    "/api/deals/{deal_id}": {
+      "get": {
+        "operationId": "get_deal_api_deals__deal_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deal_id",
+            "required": true,
+            "schema": {
+              "title": "Deal Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Deal, parties, current state and latest decision id",
+        "tags": [
+          "deals"
+        ]
+      }
+    },
+    "/api/deals/{deal_id}/decisions": {
+      "get": {
+        "operationId": "list_decisions_api_deals__deal_id__decisions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deal_id",
+            "required": true,
+            "schema": {
+              "title": "Deal Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Decision"
+                  },
+                  "title": "Response List Decisions Api Deals  Deal Id  Decisions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decision history for a deal, newest first",
+        "tags": [
+          "deals"
+        ]
+      },
+      "post": {
+        "operationId": "create_decision_api_deals__deal_id__decisions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deal_id",
+            "required": true,
+            "schema": {
+              "title": "Deal Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run the decision cycle for a deal",
+        "tags": [
+          "deals"
+        ]
+      }
+    },
+    "/api/deals/{deal_id}/events": {
+      "post": {
+        "operationId": "create_event_api_deals__deal_id__events_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deal_id",
+            "required": true,
+            "schema": {
+              "title": "Deal Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEventRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateEventResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ingest a simulated deal event and re-analyze (idempotent)",
+        "tags": [
+          "deals"
+        ]
+      }
+    },
+    "/api/deals/{deal_id}/state": {
+      "get": {
+        "operationId": "get_state_api_deals__deal_id__state_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deal_id",
+            "required": true,
+            "schema": {
+              "title": "Deal Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest reconstructed state (read-only; never recomputes a decision)",
+        "tags": [
+          "deals"
+        ]
+      }
+    },
+    "/api/deals/{deal_id}/timeline": {
+      "get": {
+        "operationId": "get_timeline_api_deals__deal_id__timeline_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deal_id",
+            "required": true,
+            "schema": {
+              "title": "Deal Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Event history with the current claim projection",
+        "tags": [
+          "deals"
+        ]
+      }
+    },
+    "/api/decisions/{decision_id}": {
+      "get": {
+        "operationId": "get_decision_api_decisions__decision_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "decision_id",
+            "required": true,
+            "schema": {
+              "title": "Decision Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Full decision card (diagnosis, candidates, checks, ranking, explanation)",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/decisions/{decision_id}/diff": {
+      "get": {
+        "operationId": "get_decision_diff_api_decisions__decision_id__diff_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "decision_id",
+            "required": true,
+            "schema": {
+              "title": "Decision Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionDiffResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Persisted diff between this decision and its predecessor",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/decisions/{decision_id}/feedback": {
+      "get": {
+        "operationId": "list_feedback_api_decisions__decision_id__feedback_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "decision_id",
+            "required": true,
+            "schema": {
+              "title": "Decision Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DecisionFeedback"
+                  },
+                  "title": "Response List Feedback Api Decisions  Decision Id  Feedback Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Human feedback recorded for a decision",
+        "tags": [
+          "decisions"
+        ]
+      },
+      "post": {
+        "operationId": "submit_feedback_api_decisions__decision_id__feedback_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "decision_id",
+            "required": true,
+            "schema": {
+              "title": "Decision Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record manager feedback, update preferences and re-rank (idempotent)",
+        "tags": [
+          "decisions"
+        ]
+      }
+    },
+    "/api/eval/summary": {
+      "get": {
+        "operationId": "eval_summary_api_eval_summary_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalSummaryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Latest internal evaluation report, or null when none is available",
+        "tags": [
+          "evaluation"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness probe (does not touch the database)",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/meta": {
+      "get": {
+        "operationId": "meta_api_meta_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Capabilities, engine/provider mode and mock-mode disclosure",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/policies": {
+      "get": {
+        "operationId": "list_policies_api_policies_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Configured business constraints",
+        "tags": [
+          "preferences"
+        ]
+      },
+      "put": {
+        "operationId": "update_policy_api_policies_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolicyUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create or update one policy by id",
+        "tags": [
+          "preferences"
+        ]
+      }
+    },
+    "/api/policies/effective": {
+      "get": {
+        "description": "Additive W8 endpoint: the catalog of supported policy types, the effective\npolicies for a deal (or globally), and the status of every stored row\n(applied / overridden / ignored with the reason).",
+        "operationId": "effective_policies_api_policies_effective_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "deal_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Effective Policies Api Policies Effective Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Supported policy types and what the engine enforces (W8, read-only)",
+        "tags": [
+          "preferences"
+        ]
+      }
+    },
+    "/api/preferences": {
+      "get": {
+        "operationId": "get_preferences_api_preferences_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "deal_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deal Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "creator_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Creator Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "brand_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Brand Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreferenceResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Latest learned objective weights and the updates that produced them",
+        "tags": [
+          "preferences"
+        ]
+      }
+    },
+    "/api/ready": {
+      "get": {
+        "operationId": "ready_api_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readiness probe (database reachable, schema version supported)",
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  }
+}

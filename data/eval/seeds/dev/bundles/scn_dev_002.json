@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_15",
+    "name": "Camille Laurent",
+    "niche": "fashion",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@camilleedits",
+        "followers": 242000
+      }
+    ],
+    "rate_floor_cents": 450000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "no_raw_footage_free": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_26",
+    "name": "Cloudburst Gear",
+    "category": "rainwear",
+    "contacts": [
+      {
+        "name": "Priya Das",
+        "email": "priya@cloudburst.example",
+        "role": "marketing_manager"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_002",
+    "creator_id": "creator_dev_15",
+    "brand_id": "brand_dev_26",
+    "title": "Cloudburst Gear x Camille Laurent - Rain Shell Lookbook",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 480000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d02_1",
+          "description": "2 Instagram Reels",
+          "platform": "instagram",
+          "due_at": "2027-02-01T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "raw files + unlimited edits for 1 year",
+        "channels": [
+          "instagram",
+          "web",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T14:00:00-05:00",
+    "updated_at": "2026-12-08T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_002_00",
+      "deal_id": "deal_dev_002",
+      "occurred_at": "2026-12-04T14:00:00-05:00",
+      "kind": "call_note",
+      "source": "note:call",
+      "actor": "manager",
+      "raw_text": "Call with Priya at Cloudburst: aligned on $4,800 for 2 finished Reels posted organically. No raw files or paid edits requested during kickoff.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_002_01",
+      "deal_id": "deal_dev_002",
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:priya@cloudburst.example",
+      "actor": "brand",
+      "raw_text": "Attached draft adds delivery of all unedited camera RAW clips plus 12 months of brand remixing across email, web, and paid channels at no additional charge.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_002_02",
+      "deal_id": "deal_dev_002",
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I never hand over RAW footage for free — my archive has unreleased looks. Happy to license a clean 90-day edited cutdown instead.",
+      "metadata": {}
+    }
+  ]
+}

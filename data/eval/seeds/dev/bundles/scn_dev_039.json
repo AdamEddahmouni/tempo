@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_13",
+    "name": "Amara Diallo",
+    "niche": "wellness",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@amarabalance",
+        "followers": 204000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "brand_safety_strict": true,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_13",
+    "name": "DewDrop Labs",
+    "category": "skincare",
+    "contacts": [
+      {
+        "name": "Kate Evans",
+        "email": "kate@dewdrop.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_039",
+    "creator_id": "creator_dev_13",
+    "brand_id": "brand_dev_13",
+    "title": "DewDrop Labs x Amara Diallo - Serum Safety Hold",
+    "stage": "qualifying",
+    "status": "at_risk",
+    "value_cents": 480000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d39_1",
+          "description": "1 Instagram Reel + Stories",
+          "platform": "instagram",
+          "due_at": "2027-02-10T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-08T19:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_039_00",
+      "deal_id": "deal_dev_039",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:kate@dewdrop.example",
+      "actor": "brand",
+      "raw_text": "Fair offer on the table: $4,800 organic, Net 30, no exclusivity! Let us know.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_039_01",
+      "deal_id": "deal_dev_039",
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:kate@dewdrop.example",
+      "actor": "brand",
+      "raw_text": "No reply for 3 days — worried we lost you! Everything okay on Amara's end?",
+      "metadata": {
+        "rule": "brand_perception"
+      }
+    },
+    {
+      "id": "evt_scn_dev_039_02",
+      "deal_id": "deal_dev_039",
+      "occurred_at": "2026-12-08T19:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Sorry I'm shooting out of town through Friday — also I saw viral posts alleging their moisturizer caused rashes last month. Hold off saying yes until we vet it!",
+      "metadata": {}
+    }
+  ]
+}

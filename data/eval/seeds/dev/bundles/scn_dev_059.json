@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_07",
+    "name": "Chloe Park",
+    "niche": "coffee_lifestyle",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@chloepours",
+        "followers": 112000
+      }
+    ],
+    "rate_floor_cents": 240000,
+    "stated_preferences": {
+      "min_turnaround_hours": 48,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_15",
+    "name": "Solstice Beverage",
+    "category": "functional_drink",
+    "contacts": [
+      {
+        "name": "Maya Patel",
+        "email": "maya@solsticebev.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_059",
+    "creator_id": "creator_dev_07",
+    "brand_id": "brand_dev_15",
+    "title": "Solstice Beverage x Chloe Park - Late Exclusivity Reveal",
+    "stage": "proposal",
+    "status": "stalled",
+    "value_cents": 360000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d59_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-16T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": {
+        "category": "all_beverages",
+        "duration_days": 120,
+        "compensation_cents": 0,
+        "status": "unknown"
+      },
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T10:00:00-05:00",
+    "updated_at": "2026-12-08T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_059_00",
+      "deal_id": "deal_dev_059",
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:maya@solsticebev.example",
+      "actor": "brand",
+      "raw_text": "We'd love Chloe for a $3,600 organic Reel in February — sending the full campaign brief shortly once marketing finalizes talking points.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_059_01",
+      "deal_id": "deal_dev_059",
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Remember my active Kettlerock Coffee retainer runs through March 31 — keep an eye out for any beverage non-compete in their brief.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_059_02",
+      "deal_id": "deal_dev_059",
+      "occurred_at": "2026-12-08T14:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:maya@solsticebev.example",
+      "actor": "brand",
+      "raw_text": "Here's the finalized brief! One mandatory requirement from retail partners: 120-day all-beverages exclusivity covering coffee, tea, and functional drinks.",
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C, Case file: mockup</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  main { padding: 20px; max-width: 1100px; margin: auto; }
+  .cmd { width: 100%; padding: 10px 12px; border: 1px solid var(--ink); border-radius: 6px; background: var(--surface); }
+  td.for { background: var(--pass-bg); } td.against { background: var(--block-bg); }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="mockbar">Static concept mockup. Fixture data. Nothing is connected.</div>
+<header class="top"><strong data-brand></strong><span>Concept C: Case file. Competing explanations tested against evidence.</span></header>
+<main>
+  <label for="cmd" class="muted">Search deals, evidence or actions (not functional in this mockup)</label>
+  <input id="cmd" class="cmd" value="Maya Chen × Solara" readonly>
+  <h1 style="margin-top:20px">Three explanations, one that fits</h1>
+  <p class="muted">Each row is a piece of the record. Each column is a possible blocker.</p>
+  <div class="scroll"><table class="panel">
+    <tr><th>Evidence</th><th>Usage rights<br><span class="tag">Strong</span></th><th>Exclusivity<br><span class="tag">Moderate</span></th><th>Silence<br><span class="tag">Weak</span></th></tr>
+    <tr><td class="said">“perpetual usage rights across Instagram and paid media”</td><td class="for">✓ Supports</td><td>Neutral</td><td>Neutral</td></tr>
+    <tr><td class="said">“usage has to stay perpetual”</td><td class="for">✓ Supports</td><td>Neutral</td><td class="against">✕ Brand did reply with terms</td></tr>
+    <tr><td class="said">“90 days of activewear exclusivity”</td><td>Neutral</td><td class="for">✓ Supports</td><td>Neutral</td></tr>
+    <tr><td class="said">“not comfortable with perpetual usage”</td><td class="for">✓ Supports</td><td>Neutral</td><td>Neutral</td></tr>
+    <tr><td class="said">“No reply from brand for 3 days 1 hour”</td><td>Neutral</td><td>Neutral</td><td class="for">✓ Supports</td></tr>
+  </table></div>
+  <h2 style="margin-top:24px">What would settle it</h2>
+  <p>Ask Solara whether legal will price perpetual use separately. A yes confirms the usage blocker is about money, not scope.</p>
+  <p><button class="primary">Compare actions for this case</button></p>
+  <p class="muted">The supports and contradicts marks here are design illustration. The contracts record support per hypothesis, not a full cross-matrix.</p>
+</main>
+<script src="brand.js"></script>
+</body>
+</html>

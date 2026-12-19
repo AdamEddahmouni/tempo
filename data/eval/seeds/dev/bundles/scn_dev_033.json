@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_09",
+    "name": "Omar Haddad",
+    "niche": "productivity",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@omarflows",
+        "followers": 142000
+      }
+    ],
+    "rate_floor_cents": 300000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_11",
+    "name": "Northstar Consumer",
+    "category": "electronics",
+    "contacts": [
+      {
+        "name": "Mia Grant",
+        "email": "mia@northstarconsumer.example",
+        "role": "marketing_lead"
+      },
+      {
+        "name": "AP Portal",
+        "email": "ap@northstarconsumer.example",
+        "role": "accounts_payable"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_033",
+    "creator_id": "creator_dev_09",
+    "brand_id": "brand_dev_11",
+    "title": "Northstar Consumer x Omar Haddad - Monitor Arm PO Hold",
+    "stage": "payment",
+    "status": "stalled",
+    "value_cents": 410000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d33_1",
+          "description": "1 YouTube segment",
+          "platform": "youtube",
+          "due_at": "2026-11-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-11-21T10:00:00-05:00",
+    "updated_at": "2026-12-02T13:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_033_00",
+      "deal_id": "deal_dev_033",
+      "occurred_at": "2026-11-21T10:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Invoice #INV-409 ($4,100) submitted following approved live post.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_033_01",
+      "deal_id": "deal_dev_033",
+      "occurred_at": "2026-12-02T13:00:00-05:00",
+      "kind": "payment_update",
+      "source": "email:ap@northstarconsumer.example",
+      "actor": "brand",
+      "raw_text": "Invoice #INV-409 rejected automatically: accounts payable requires a matching requisition reference code from the campaign sponsor before releasing funds.",
+      "metadata": {}
+    }
+  ]
+}

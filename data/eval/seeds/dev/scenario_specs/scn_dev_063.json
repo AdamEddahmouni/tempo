@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_063",
+  "seed": 562899505,
+  "split": "dev",
+  "template_family": "adapt_pref_guardrails_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_21",
+    "creator_name": "Lucas Meyer",
+    "brand_id": "brand_dev_07",
+    "brand_name": "Ember Roast Coffee",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "paid_media_compensation_cents",
+      "true_value": 0,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Unpriced 6-month paid social license."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:310000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Offering $3,400 flat including 6 months of paid social ads for Lucas's coffee recipe."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": {
+    "verdict": "reject",
+    "reason_code": "wrong_blocker",
+    "note": "The draft blamed budget_mismatch, but $3,400 clears Lucas's $3,100 floor — the issue is unpriced paid usage, not my style weights.",
+    "target_action": "counter_offer"
+  },
+  "acceptable_actions_after_feedback": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions_after_feedback": [
+    "accept_terms",
+    "decline_politely"
+  ]
+}

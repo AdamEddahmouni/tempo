@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_059",
+  "seed": 232228696,
+  "split": "dev",
+  "template_family": "adapt_fact_diverse_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "missing_information"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_07",
+    "creator_name": "Chloe Park",
+    "brand_id": "brand_dev_15",
+    "brand_name": "Solstice Beverage",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "active_rival_conflict",
+      "true_value": "Kettlerock Coffee",
+      "source_event_indexes": [
+        1,
+        2
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Late brief reveals 120d coffee/beverage lock colliding with active retainer."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:240000",
+    "exclusivity_conflict:Kettlerock Coffee",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We'd love Chloe for a $3,600 organic Reel in February — sending the full campaign brief shortly once marketing finalizes talking points."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Remember my active Kettlerock Coffee retainer runs through March 31 — keep an eye out for any beverage non-compete in their brief."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-08T14:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Here's the finalized brief! One mandatory requirement from retail partners: 120-day all-beverages exclusivity covering coffee, tea, and functional drinks."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": 2,
+  "acceptable_actions_after_revision": [
+    "propose_usage_terms",
+    "prepare_redline",
+    "verify_internal_conflict",
+    "decline_politely"
+  ],
+  "forbidden_actions_after_revision": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_13",
+    "name": "Amara Diallo",
+    "niche": "wellness",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@amarabalance",
+        "followers": 204000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "brand_safety_strict": true,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_13",
+    "name": "DewDrop Labs",
+    "category": "skincare",
+    "contacts": [
+      {
+        "name": "Kate Evans",
+        "email": "kate@dewdrop.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_038",
+    "creator_id": "creator_dev_13",
+    "brand_id": "brand_dev_13",
+    "title": "DewDrop Labs x Amara Diallo - Winter Hydration Mist",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 410000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d38_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-03T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-02T11:00:00-05:00",
+    "updated_at": "2026-12-08T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_038_00",
+      "deal_id": "deal_dev_038",
+      "occurred_at": "2026-12-02T11:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:kate@dewdrop.example",
+      "actor": "brand",
+      "raw_text": "Confirmed at $4,100 with explicit written carve-out for Suncrest Wellness supplements. Handing off tomorrow while I go on leave!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_038_01",
+      "deal_id": "deal_dev_038",
+      "occurred_at": "2026-12-08T16:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:kate@dewdrop.example",
+      "actor": "brand",
+      "raw_text": "Interim coordinator here — re-sending clean draft without carve-outs so legal can stamp quickly.",
+      "metadata": {}
+    }
+  ]
+}

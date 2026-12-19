@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "scn_show_005",
+  "seed": 1817136569,
+  "split": "dev",
+  "template_family": "showcase_insufficient_evidence_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [],
+  "expected_status": "insufficient_evidence",
+  "ambiguous": true,
+  "parties": {
+    "creator_id": "creator_show_aiden",
+    "creator_name": "Aiden Morales",
+    "brand_id": "brand_show_harbor",
+    "brand_name": "Harbor Goods",
+    "manager_id": "manager_sam"
+  },
+  "facts": [],
+  "constraints": [
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-11T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hey Sam, we'd love to explore something with Aiden for winter cookware. Sending details once our team lines up internally."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-15T14:20:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Quick note — let's hold off on next steps for a bit and circle back when things settle on our side."
+    }
+  ],
+  "acceptable_actions": [
+    "abstain_gather_evidence",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

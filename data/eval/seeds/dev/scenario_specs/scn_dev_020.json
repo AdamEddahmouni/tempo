@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_020",
+  "seed": 1709768461,
+  "split": "dev",
+  "template_family": "scheduling_shipping_slip_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "scheduling_deadline"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_01",
+    "creator_name": "Devon Brooks",
+    "brand_id": "brand_dev_16",
+    "brand_name": "Juniper Kitchen",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "schedule",
+      "predicate": "earliest_draft_date",
+      "true_value": "2027-01-15",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": "2027-01-05",
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Creator calendar governs availability; brand cannot unilaterally move deadline."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:500000",
+    "creator_consent_required"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Exec team pulled the retail drop forward — can Devon deliver the $5,400 video by Jan 8 instead of Jan 18? Draft needed Jan 5."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I'm away filming in Colorado Jan 2–9 with zero studio rig; Jan 15 is the earliest feasible draft."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "counter_offer",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

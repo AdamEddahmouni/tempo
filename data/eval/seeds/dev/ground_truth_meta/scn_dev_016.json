@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_016",
+  "deal_id": "deal_dev_016",
+  "seed": 934926497,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Zero Kill Fee After Pre-Production + 180-Day Post Retention",
+  "summary": "Home decor creator stalled on contract section allowing cancellation 24h before shoot with $0 kill fee and requiring post stays live for 180 days.",
+  "archetype_id": "A05",
+  "template_family": "unresolved_terms_redline_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "unresolved_terms"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "contract_legal"
+  ],
+  "blocker_sub_codes": [
+    "contract_legal_boilerplate"
+  ],
+  "causal_roles": {
+    "contract_legal": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:350000"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "prepare_redline": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "cancel at any point before final publication with no kill fee owed",
+      "supports": true,
+      "target": "blocker:contract_legal",
+      "rationale": "Zero kill fee exposes creator to uncompensated shoot and styling costs."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 400000,
+      "event_index": 0,
+      "formatted_text": "$4,000"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

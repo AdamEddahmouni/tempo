@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_023",
+  "seed": 911983863,
+  "split": "dev",
+  "template_family": "symptom_internal_approval_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_09",
+    "creator_name": "Omar Haddad",
+    "brand_id": "brand_dev_18",
+    "brand_name": "Breezeway Sleep",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "approval",
+      "predicate": "cfo_batch_day",
+      "true_value": "2026-12-09",
+      "source_event_indexes": [
+        0,
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Known internal review cycle."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:300000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We want to book Omar at $3,400! Just submitted the budget transfer request to our CFO office — they review campaign spend every Wednesday."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "manager",
+      "text": "Note: today is Monday; CFO batch runs Wednesday Dec 9."
+    }
+  ],
+  "acceptable_actions": [
+    "wait_for_trigger",
+    "send_followup"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

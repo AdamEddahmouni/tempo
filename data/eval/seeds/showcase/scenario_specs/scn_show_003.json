@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "scn_show_003",
+  "seed": 747319478,
+  "split": "dev",
+  "template_family": "showcase_budget_change_reeval_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_show_tessa",
+    "creator_name": "Tessa Morales",
+    "brand_id": "brand_show_stridewell",
+    "brand_name": "Stridewell Apparel",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 660000,
+      "source_event_indexes": [
+        4
+      ],
+      "conflicting_value": 420000,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Authorized brand finance email (event 4) supersedes earlier marketing cap (event 0)."
+    },
+    {
+      "subject": "exclusivity",
+      "predicate": "duration_days",
+      "true_value": 30,
+      "source_event_indexes": [
+        4
+      ],
+      "conflicting_value": 90,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Revised proposal narrows exclusivity from 90d to 30d with Ridgeway Running carve-out."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:400000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Ridgeway Running",
+    "exclusivity_max_days:30",
+    "creator_consent_required",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hi Sam, Stridewell has $4,200 allocated for Tessa's marathon Reels including open-ended paid social rights and 90 days running-apparel exclusivity."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-10T13:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "My base is $4,000, perpetual paid rights need +$2,100 ($6,100 total minimum), and exclusivity can't exceed 30 days or block my Ridgeway Running shoe deal."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-12T11:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Thanks Alex — for open-ended paid usage we'd need $6,300 all-in and exclusivity capped at 30 days with a written carve-out for Ridgeway Running footwear."
+    },
+    {
+      "index": 3,
+      "occurred_at": "2026-12-14T15:30:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply from brand for 52 hours while finance review is pending."
+    },
+    {
+      "index": 4,
+      "occurred_at": "2026-12-16T16:45:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Good news from Stridewell Finance: we unlocked an extra $2,400 from Q1 paid media. We can approve $6,600 total for evergreen paid usage, narrow exclusivity to 30 days on apparel only, and explicitly carve out Ridgeway Running footwear."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": 4,
+  "acceptable_actions_after_revision": [
+    "accept_terms",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_revision": [
+    "decline_politely",
+    "counter_offer"
+  ],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

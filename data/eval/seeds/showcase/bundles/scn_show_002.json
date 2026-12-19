@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_show_maya",
+    "name": "Maya Chen",
+    "niche": "fitness",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@mayamoves",
+        "followers": 182000
+      }
+    ],
+    "rate_floor_cents": 400000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_show_solara",
+    "name": "Solara Athletics",
+    "category": "activewear",
+    "contacts": [
+      {
+        "name": "Jordan Reyes",
+        "email": "jordan@solara.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_show_002",
+    "creator_id": "creator_show_maya",
+    "brand_id": "brand_show_solara",
+    "title": "Solara Athletics x Maya Chen - Two Reels",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 420000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_s2_1",
+          "description": "2 Instagram Reels",
+          "platform": "instagram",
+          "due_at": "2027-01-10T17:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "perpetual",
+        "channels": [
+          "instagram",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "exclusivity": {
+        "category": "activewear",
+        "duration_days": 90,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-10T09:00:00-05:00",
+    "updated_at": "2026-12-18T15:30:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_show_002_00",
+      "deal_id": "deal_show_002",
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jordan@solara.example",
+      "actor": "brand",
+      "raw_text": "Hi Maya! We loved your last reel. We have a $4,000 budget for two reels, and we would need perpetual usage rights across Instagram and paid media. Can you start by Jan 5?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_002_01",
+      "deal_id": "deal_show_002",
+      "occurred_at": "2026-12-12T11:15:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Thanks Jordan. Maya is excited. Two notes: perpetual paid-media usage needs to be a paid line item, and her base rate for this scope is $4,500 before usage. Happy to send a tiered rights menu.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_002_02",
+      "deal_id": "deal_show_002",
+      "occurred_at": "2026-12-15T14:05:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:jordan@solara.example",
+      "actor": "brand",
+      "raw_text": "We can stretch to $4,200 but the usage has to stay perpetual - legal won't budge. Also we need 90 days of activewear exclusivity. Let me know if that works.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_002_03",
+      "deal_id": "deal_show_002",
+      "occurred_at": "2026-12-17T10:20:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I am not comfortable with perpetual usage for no extra money, and 90 days exclusivity blocks the Northpeak Gear renewal. Please push back or walk.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_002_04",
+      "deal_id": "deal_show_002",
+      "occurred_at": "2026-12-18T15:30:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "No reply from brand for 3 days 1 hour. Deal marked stalled by inactivity rule.",
+      "metadata": {
+        "rule": "no_reply_72h"
+      }
+    }
+  ]
+}

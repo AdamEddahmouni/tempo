@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_040",
+  "deal_id": "deal_dev_040",
+  "seed": 90297361,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Creator Hasn't Signed Off on Audience Fit / Burnout Window",
+  "summary": "Clean $3,800 offer from Solstice Beverage awaits creator sign-off; creator mentions burnout after 6 back-to-back launches and asks to evaluate Q1 slot.",
+  "archetype_id": "A18",
+  "template_family": "creator_side_pause_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "creator_side_pause"
+  ],
+  "difficulty": "easy",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "creator_approval_or_fit_pause"
+  ],
+  "causal_roles": {
+    "internal_approval": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:360000",
+    "creator_consent_required"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "escalate_internal",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "escalate_internal": "tier_a_internal",
+    "request_clarification": "tier_b_external_info",
+    "wait_for_trigger": "tier_a_internal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "wiped from six December shoots and not sure another drink post right away fits my feed",
+      "supports": true,
+      "target": "blocker:creator_approval_or_fit_pause",
+      "rationale": "Internal creator approval/bandwidth pause — not a brand-side stall."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 380000,
+      "event_index": 0,
+      "formatted_text": "$3,800"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

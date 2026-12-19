@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_03",
+    "name": "Elena Vance",
+    "niche": "home_decor",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@elenaspaces",
+        "followers": 195000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "max_usage_days": 90
+    }
+  },
+  "brand": {
+    "id": "brand_dev_03",
+    "name": "Alder & Oak",
+    "category": "home_goods",
+    "contacts": [
+      {
+        "name": "Mark Bell",
+        "email": "mark@alderoak.example",
+        "role": "brand_manager"
+      },
+      {
+        "name": "Claire Deng",
+        "email": "legal@alderoak.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_027",
+    "creator_id": "creator_dev_03",
+    "brand_id": "brand_dev_03",
+    "title": "Alder & Oak x Elena Vance - Linen Bedding Launch",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 420000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d27_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-01-28T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "CONFLICT: 60d US email vs perpetual worldwide PDF",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 70000,
+        "status": "conflicting"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T10:00:00-05:00",
+    "updated_at": "2026-12-10T15:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_027_00",
+      "deal_id": "deal_dev_027",
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:mark@alderoak.example",
+      "actor": "brand",
+      "raw_text": "Confirmed on our side: $4,200 total for 1 Reel with 60 days paid social usage, US only!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_027_01",
+      "deal_id": "deal_dev_027",
+      "occurred_at": "2026-12-10T15:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:legal@alderoak.example",
+      "actor": "brand",
+      "raw_text": "Attaching our standard SOW for signature. Section 4: Brand receives an irrevocable, perpetual, worldwide license across all media now known or hereafter devised.",
+      "metadata": {}
+    }
+  ]
+}

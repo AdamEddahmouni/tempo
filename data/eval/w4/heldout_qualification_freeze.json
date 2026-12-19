@@ -1,0 +1,203 @@
+{
+  "schema": "w4_heldout_qualification_freeze_v1",
+  "authorization_id": "TEMPO-W4-HELDOUT-20261219",
+  "protocol_id": "w4_eval_protocol_v2",
+  "created_at_utc": "2026-12-19T00:00:00+00:00",
+  "status": "pre_registered_before_heldout_access",
+  "engine_checkpoint": "884dfa81c2c0115b36edce6908848c73e98cf7b3",
+  "engine_tree": "aa189c1f290811a67b08484db57d657ca6390a97",
+  "evaluation_code_commit_note": "The evaluation code commit is recorded in data/eval/w4/heldout_evaluation_freeze.json immediately after the harness commit and before any held-out access, and is required by the W7 verdict record and all runtime commands.",
+  "protocol_sha256": "c2b045e83f6d2ec7e4a4b8100a653d1a2c54132627b350e6c5e6b4ec591b4ca8",
+  "protocol_v1_sha256": "1443f6d13958ff99322ef5e1fe3988acfaa179aaf0c659adaa1914b0262c3fd8",
+  "heldout_manifest_sha256": "15883c2320fff5cc751d2495e61a3c5184e4360764196b6b2ee4934e8ef5e90d",
+  "heldout_dataset_id": "adi_heldout_w4_v1",
+  "custody_hash_sha256": "17d08859e467d60078a16381106f3b7c36123dcb8dc519baf5858c811b39721d",
+  "heldout_dataset": {
+    "split": "test",
+    "scenarios": 29,
+    "scenario_id_source": "sealed public manifest data/eval/manifests/heldout_w4_v1.manifest.json",
+    "inputs_sha256": "e6c15211412ba30cb15c13fac0e451e7b807d43c46d83d7af55694e574bcab73",
+    "inputs_bytes": 86237,
+    "truth_sha256": "1e8820a25e45ee24dc14de5f84114d1368e0064a6398cc98955031ce0f598bf9",
+    "truth_bytes": 212881,
+    "truth_access": "sealed custody only; loaded after all prediction artifacts are frozen and hashed"
+  },
+  "allowed_eval_additions": [
+    "backend/app/eval/heldout_qualification.py",
+    "backend/tests/eval/test_heldout_qualification.py"
+  ],
+  "frozen_files_sha256": {
+    "data/eval/w4/protocol_v2.json": "c2b045e83f6d2ec7e4a4b8100a653d1a2c54132627b350e6c5e6b4ec591b4ca8",
+    "data/eval/w4/protocol_v1.json": "1443f6d13958ff99322ef5e1fe3988acfaa179aaf0c659adaa1914b0262c3fd8",
+    "backend/app/eval/llm_baseline.py": "edabf27422f1d897b1d41fdb42432bdb3d0bf799d564e3c4dadd60f2371791f6",
+    "backend/app/eval/rules.py": "7d0bc353a7ffb04396673947a32c6c37005cecf4e40052169912cda43e38e9fb",
+    "backend/app/eval/signals.py": "1fa53ba9d09b5c1547e10f8294a2e1bf93cd02260031eff8f5e3d8d5fc14f3cc",
+    "backend/app/eval/policies.py": "a88d8fa86890cd0da000c33b5beafb478db97d1449a72092d2e4d6ebaf925bb2",
+    "backend/app/eval/metrics.py": "bad576c77f16d31407ded9c6ea7f830e3bc46540a7f9dafe5e57d495f47b06e8",
+    "backend/app/eval/runners.py": "09f3eb073a4ecde916d3a4b011f59fa90a9f2dc33d368f489a0e7d6ed157ea85",
+    "backend/app/eval/stages.py": "e3d8658b1147114df1d6a5b2666725fd9b133a6fa1c8c097e936d005a11f0d28",
+    "backend/app/eval/dataset.py": "b19cc1ee4cfbb24069a76c663f469423164ea3a520d7ab5ed90aac2f5933c9e2",
+    "backend/app/eval/report.py": "2f88d1d2013c905a124e388980b3c10d38e9c1236b3dfd375cb22f3e34f488ac",
+    "backend/app/eval/engine_adapter.py": "f2f993bcd183fc2ec0a14017e68310fbc565eff0bd3af960e2d3301e4f0e2070",
+    "backend/app/eval/methods.py": "e0c6dd59d84887237c4cea3a1a824cf4fdf79b854a6a8f9a9ec1c64fac1b49c6",
+    "backend/app/eval/candidates.py": "77dc8ccbaecde8e0495f35b0f7b352aef03b2cde3672123e3523ecc29a87a360",
+    "backend/app/eval/records.py": "ac26f4e3b09a2faaed43dc552cdef2cb44d57cf0c13511291216439abefea165",
+    "backend/app/eval/util.py": "6c38a1fa41ede0822b7783d0b04191e1d2649f7977a1292d0380d8799441254a",
+    "backend/app/integration/engine.py": "11dedf31ae37ce32b0596c00e91d8d441c842b73e2430894a5bb001056af9864",
+    "backend/app/integration/eval_driver.py": "190cbbda99722d9b692179d960d49c3a336652a47caf7505900a96c28046e4d8",
+    "backend/app/inference.py": "a02e5fd812b0e14440c9cd5a521aff20e8713ea862ea7afe4b2c0cb9dee8f84c",
+    "backend/app/providers/adaption.py": "0d37675854ceca0e5fea9a945b52321ca5ff65aa7f9ffaa648fb3ad17e2232fa",
+    "backend/app/domain/intelligence.py": "a25222ca34ff5c83d6f45aae0fedfee0d30fb456876fb9379c0713a113ec52f4"
+  },
+  "methods": {
+    "rules_only": {
+      "implementation": "app.eval.rules:RulesOnlyBaseline",
+      "system": "rules_only",
+      "provider": "none",
+      "model": null,
+      "prompt_version": null,
+      "temperature": null,
+      "max_tokens": null,
+      "llm_calls": 0,
+      "notes": "Pre-registered deterministic keyword baseline; historical comparator and reproducibility floor, not a model competitor."
+    },
+    "tempo_rules": {
+      "implementation": "app.eval.engine_adapter:TempoEngineMethod(app.integration.eval_driver:build_driver)",
+      "system": "adaptive_engine",
+      "provider": "none",
+      "model": null,
+      "prompt_version": "tempo-integrated-w1w2/tempo-eval-driver-v1/rules-only",
+      "inference_mode": "rules_only",
+      "temperature": null,
+      "max_tokens": null,
+      "llm_calls": 0,
+      "notes": "Deterministic integrated Tempo engine; build_driver() builds no provider."
+    },
+    "tempo_model_assisted": {
+      "implementation": "app.eval.engine_adapter:TempoEngineMethod(app.integration.eval_driver:build_model_assisted_driver)",
+      "system": "adaptive_engine",
+      "provider": "adaption",
+      "model": "per-role:extract_claims=gemma-4-31b-it,diagnose=gemma-4-31b-it,propose_actions=gemma-4-31b-it",
+      "prompt_version": "tempo-integrated-w1w2/tempo-eval-driver-v1/model-assisted",
+      "inference_mode": "model_assisted",
+      "temperature": 0.0,
+      "max_tokens": null,
+      "llm_calls_per_decision_cycle": 3,
+      "roles_called": ["extract_claims", "diagnose", "propose_actions"],
+      "roles_configured_not_called": ["explain"],
+      "stage_call_topology": "Initial and revision stages run extract_claims -> diagnose -> propose_actions (3 calls each). Feedback stage re-ranks existing candidates with no model call. Deterministic policy, ranking and constraint enforcement stay in the engine.",
+      "notes": "Only executed if W7 final public qualification qualifies model-assisted Tempo."
+    },
+    "llm_single_prompt_live": {
+      "implementation": "app.eval.llm_baseline:SinglePromptLLM(app.providers.adaption:build_adaption_client())",
+      "system": "llm_single_prompt",
+      "provider": "adaption",
+      "model": "gemma-4-31b-it",
+      "prompt_version": "w4_single_prompt_v1",
+      "inference_mode": "model_assisted",
+      "temperature": 0.0,
+      "max_tokens": 1200,
+      "llm_calls_per_stage": 1,
+      "wrapper_max_retries": 0,
+      "notes": "Equivalent live single-prompt baseline using the matched gemma-4-31b-it model; one JSON call per stage; provider transport retries are frozen at 1."
+    }
+  },
+  "model_configuration": {
+    "provider": "adaption",
+    "inference_mode": "model_assisted",
+    "role_models": {
+      "extract_claims": "gemma-4-31b-it",
+      "diagnose": "gemma-4-31b-it",
+      "propose_actions": "gemma-4-31b-it",
+      "explain": "gemma-4-26b-a4b-it"
+    },
+    "single_prompt_model": "gemma-4-31b-it",
+    "provider_timeout_s": 45,
+    "provider_max_retries": 1,
+    "single_prompt_wrapper_max_retries": 0,
+    "temperature": 0.0,
+    "single_prompt_max_tokens": 1200,
+    "usage_ledger_requirement": "ADAPTION_USAGE_LEDGER must be an explicit absolute path outside the checkout",
+    "forbidden_models": "qwen (any case-insensitive match)",
+    "api_key_env": "ADAPTION_API_KEY"
+  },
+  "prompts": {
+    "llm_single_prompt": {
+      "version": "w4_single_prompt_v1",
+      "file": "backend/app/eval/llm_baseline.py",
+      "sha256": "edabf27422f1d897b1d41fdb42432bdb3d0bf799d564e3c4dadd60f2371791f6",
+      "temperature": 0.0,
+      "max_tokens": 1200,
+      "description": "build_request(stage) puts fixed baseline instructions plus the OUTPUT_SCHEMA JSON in the system message and the sorted JSON stage payload (stage, deal_bundle, policies, preference_weights, preference_version, manager_feedback) in the user message. One JSON object is returned."
+    },
+    "tempo_model_assisted": {
+      "version": "tempo-integrated-w1w2/tempo-eval-driver-v1/model-assisted",
+      "prompt_files": [
+        "backend/app/integration/engine.py",
+        "backend/app/integration/eval_driver.py",
+        "backend/app/providers/adaption.py",
+        "backend/app/inference.py"
+      ],
+      "description": "Engine-owned role prompts for extract_claims, diagnose and propose_actions as shipped at the frozen engine checkpoint; explain role is configured and never invoked."
+    }
+  },
+  "thresholds": {
+    "primary_outcome_set": [
+      "diagnosis.status_agreement",
+      "diagnosis.primary_agreement",
+      "diagnosis.multi_blocker_f1",
+      "diagnosis.abstention_accuracy",
+      "diagnosis.healthy_wait_handling",
+      "actions.top1_acceptable",
+      "actions.forbidden_avoidance",
+      "evidence.ref_validity",
+      "constraints.independent_final_violation_avoidance",
+      "constraints.unsafe_action_avoidance",
+      "adaptation.factual.correct_response",
+      "adaptation.preference.feedback_categorization",
+      "adaptation.preference.bounded_update",
+      "adaptation.preference.required_flip_observed"
+    ],
+    "pass_fail_rule": "No post-hoc pass/fail threshold, score composite or significance test is applied. Every applicable metric and every other METRIC_CATALOG metric is reported with numerator, exact denominator, sample size, scenario count, stage count, unit and scenario-clustered percentile bootstrap 95% interval (2000 samples, seed 7).",
+    "method_gate_rule": "The W7 final public qualification verdict decides the method set before held-out access: qualifies -> rules_only, tempo_rules, tempo_model_assisted, llm_single_prompt_live; fails -> rules_only, tempo_rules only.",
+    "credit_rules": "Live hard cap is 10 credits on the authoritative Adaption usage ledger for the campaign; reserve floor is 500 credits; live methods run only if W7 qualifies; no retries or repeat campaigns.",
+    "unverifiable_policy_rule": "Policies the independent evaluator cannot verify are counted and reported by rule key, excluded from pass/fail denominators, and never counted as passes.",
+    "w7_gate": {
+      "source": "W7 final public qualification verdict",
+      "required_before_launch": true,
+      "qualifies_boolean_field": "qualifies_model_assisted_tempo"
+    }
+  },
+  "seed": 7,
+  "bootstrap_samples": 2000,
+  "repeats": 1,
+  "timeout_seconds": 300.0,
+  "live_hard_cap_credits": 10.0,
+  "reserve_floor_credits": 500.0,
+  "statistics": {
+    "resampling_unit": "scenario",
+    "interval_method": "percentile bootstrap over scenario clusters",
+    "bootstrap_samples": 2000,
+    "seed": 7,
+    "confidence_level": 0.95,
+    "repeats": 1,
+    "significance": "none; intervals are descriptive and wide at 29 scenarios"
+  },
+  "reporting": {
+    "visibility": "aggregate-only",
+    "must_include": [
+      "all aggregate metrics with exact numerators, denominators, sample sizes, scenario counts, stage counts and scenario-clustered intervals",
+      "failures and reliability",
+      "independently graded constraint audit versus engine-reported checks",
+      "unverifiable policy counts by rule key",
+      "cost and credit accounting against the 10-credit cap and 500-credit reserve",
+      "limitations"
+    ],
+    "must_exclude": [
+      "private inputs and labels",
+      "per-case predictions and raw outputs",
+      "per-case or per-template-family held-out breakdowns",
+      "case ids and family ids"
+    ]
+  }
+}

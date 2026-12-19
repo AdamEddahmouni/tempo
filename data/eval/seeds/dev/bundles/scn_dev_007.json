@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_19",
+    "name": "Owen Gallagher",
+    "niche": "camping",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@owensummits",
+        "followers": 198000
+      }
+    ],
+    "rate_floor_cents": 380000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "prefers_async_email": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_20",
+    "name": "Quarry Outdoor",
+    "category": "camping_gear",
+    "contacts": [
+      {
+        "name": "Paula Mendez",
+        "email": "paula@quarryoutdoor.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_007",
+    "creator_id": "creator_dev_19",
+    "brand_id": "brand_dev_20",
+    "title": "Quarry Outdoor x Owen Gallagher - Ultralight Tent Review",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 410000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d07_1",
+          "description": "1 YouTube integration",
+          "platform": "youtube",
+          "due_at": "2027-02-12T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "no-expiry paid ads",
+        "channels": [],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": {
+        "category": "outdoor_gear",
+        "duration_days": 90,
+        "compensation_cents": 0,
+        "status": "conflicting"
+      },
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-02T09:00:00-05:00",
+    "updated_at": "2026-12-08T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_007_00",
+      "deal_id": "deal_dev_007",
+      "occurred_at": "2026-12-02T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:paula@quarryoutdoor.example",
+      "actor": "brand",
+      "raw_text": "Quarry Outdoor has $4,100 for Owen's YouTube segment; we need no-expiry paid distribution plus 90 days exclusivity across camping and hydration gear.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_007_01",
+      "deal_id": "deal_dev_007",
+      "occurred_at": "2026-12-04T15:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Pending Cobalt Hydration contract runs through March — can't lock hydration, and no free unlimited ad rights.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_007_02",
+      "deal_id": "deal_dev_007",
+      "occurred_at": "2026-12-08T16:00:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "No reply from brand for 96 hours. Watchdog flagged deal stalled.",
+      "metadata": {
+        "rule": "no_reply_72h"
+      }
+    }
+  ]
+}

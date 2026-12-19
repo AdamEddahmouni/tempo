@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_001",
+  "seed": 1011503303,
+  "split": "dev",
+  "template_family": "usage_single_paid_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_02",
+    "creator_name": "Priya Nair",
+    "brand_id": "brand_dev_15",
+    "brand_name": "Solstice Beverage",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "perpetual",
+      "true_value": true,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": false,
+      "conflicting_source_indexes": [
+        1
+      ],
+      "authority_note": "Brand asks evergreen rights; creator refuses uncompensated indefinite term."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:250000",
+    "usage_rights_require_compensation",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-03T09:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Morning Sam — Solstice Beverage has $3,000 allocated for Priya's launch clip. Legal likes an evergreen license with no sunset date on paid social so media buyers don't have to swap creatives. Ready to send the PO once confirmed."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I'm open to running ads for 3 or 6 months as a paid add-on, never open-ended forever rights for zero extra."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

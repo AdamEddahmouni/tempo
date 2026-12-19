@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_23",
+    "name": "Eliot Navarro",
+    "niche": "photography",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@eliotframes",
+        "followers": 268000
+      }
+    ],
+    "rate_floor_cents": 480000,
+    "stated_preferences": {
+      "retain_copyright": true,
+      "no_raw_footage_free": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_25",
+    "name": "Meridian Optics",
+    "category": "camera_gear",
+    "contacts": [
+      {
+        "name": "Caleb Stone",
+        "email": "caleb@meridianoptics.example",
+        "role": "creator_relations"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_055",
+    "creator_id": "creator_dev_23",
+    "brand_id": "brand_dev_25",
+    "title": "Meridian Optics x Eliot Navarro - Hearsay Only Abstention",
+    "stage": "proposal",
+    "status": "stalled",
+    "value_cents": null,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-13T14:00:00-05:00",
+    "updated_at": "2026-12-13T14:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_055_00",
+      "deal_id": "deal_dev_055",
+      "occurred_at": "2026-12-13T14:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Heard secondhand from a photographer friend that Meridian might be shifting budgets or maybe waiting on a lens firmware update — nothing directly from the brand.",
+      "metadata": {}
+    }
+  ]
+}

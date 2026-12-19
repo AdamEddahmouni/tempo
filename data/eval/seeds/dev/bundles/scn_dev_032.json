@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_11",
+    "name": "Kevin Tran",
+    "niche": "desk_setup",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@kevintalkstech",
+        "followers": 315000
+      }
+    ],
+    "rate_floor_cents": 650000,
+    "stated_preferences": {
+      "entity_type": "LLC",
+      "requires_po_before_shoot": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_11",
+    "name": "Northstar Consumer",
+    "category": "electronics",
+    "contacts": [
+      {
+        "name": "Mia Grant",
+        "email": "mia@northstarconsumer.example",
+        "role": "marketing_lead"
+      },
+      {
+        "name": "AP Portal",
+        "email": "ap@northstarconsumer.example",
+        "role": "accounts_payable"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_032",
+    "creator_id": "creator_dev_11",
+    "brand_id": "brand_dev_11",
+    "title": "Northstar Consumer x Kevin Tran - Desk Hub Launch",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 850000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d32_1",
+          "description": "1 TikTok + 1 YouTube Short",
+          "platform": "tiktok",
+          "due_at": "2026-12-29T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-01T10:00:00-05:00",
+    "updated_at": "2026-12-15T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_032_00",
+      "deal_id": "deal_dev_032",
+      "occurred_at": "2026-12-01T10:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:mia@northstarconsumer.example",
+      "actor": "brand",
+      "raw_text": "Fully executed SOW ($8,500) under legal entity Tran Media LLC. Planned launch Dec 29.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_032_01",
+      "deal_id": "deal_dev_032",
+      "occurred_at": "2026-12-04T09:00:00-05:00",
+      "kind": "payment_update",
+      "source": "email:ap@northstarconsumer.example",
+      "actor": "brand",
+      "raw_text": "VENDOR HOLD: Tax form submitted under individual SSN does not match contract entity Tran Media LLC (EIN required). No PO# attached. Upload $1,000,000 COI before onboarding clears.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_032_02",
+      "deal_id": "deal_dev_032",
+      "occurred_at": "2026-12-15T16:00:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "Signed deal stalled 11 days in onboarding queue before launch.",
+      "metadata": {
+        "rule": "onboarding_stale"
+      }
+    }
+  ]
+}

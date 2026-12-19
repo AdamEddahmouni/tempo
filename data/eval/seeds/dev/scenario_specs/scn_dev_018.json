@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_018",
+  "seed": 795081160,
+  "split": "dev",
+  "template_family": "budget_descope_zopa_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "budget_mismatch",
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_16",
+    "creator_name": "Mateo Silva",
+    "brand_id": "brand_dev_09",
+    "brand_name": "Kestrel Tech",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "hard_ceiling_cents",
+      "true_value": 420000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Below $5,500 full-scope floor; scope reduction or decline needed."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:550000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Our hard ceiling for Mateo's creator line is $4,200 total including 6 months of paid ads across YouTube and social. No extra budget exists this half."
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "propose_usage_terms",
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

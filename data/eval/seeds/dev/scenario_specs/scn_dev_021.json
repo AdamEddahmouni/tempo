@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_021",
+  "seed": 1027268860,
+  "split": "dev",
+  "template_family": "symptom_internal_approval_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_01",
+    "creator_name": "Devon Brooks",
+    "brand_id": "brand_dev_01",
+    "brand_name": "Keystone Audio",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "approval",
+      "predicate": "owner",
+      "true_value": "brand_vp_and_legal",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Brand champion explicitly waiting on VP/legal; 1 business day elapsed."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:500000",
+    "policy_followup_cadence"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Everything commercial is aligned at $5,500 with 90-day paid usage!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-10T15:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "I'm presenting your proposal to our VP and legal review queue Thursday — it usually takes 5 business days once submitted."
+    },
+    {
+      "index": 2,
+      "occurred_at": "2026-12-11T14:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Sounds great Tessa — let me know if they need a one-paragraph summary!"
+    },
+    {
+      "index": 3,
+      "occurred_at": "2026-12-13T16:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply from brand for 3 days 1 hour. Deal marked stalled by inactivity rule."
+    }
+  ],
+  "acceptable_actions": [
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "decline_politely",
+    "counter_offer"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

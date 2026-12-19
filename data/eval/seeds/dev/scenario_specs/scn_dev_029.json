@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_029",
+  "seed": 1104784799,
+  "split": "dev",
+  "template_family": "conflict_email_vs_draft_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "conflicting_information",
+    "terms_exclusivity",
+    "contract_legal"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_19",
+    "creator_name": "Owen Gallagher",
+    "brand_id": "brand_dev_01",
+    "brand_name": "Keystone Audio",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "carveout_granted",
+      "true_value": false,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": true,
+      "conflicting_source_indexes": [
+        0
+      ],
+      "authority_note": "Direct brand legal supersedes secondhand marketing relay on legal acceptability."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:380000",
+    "exclusivity_conflict:Cobalt Hydration"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Great news — legal verbally told me your $5,100 deal and Cobalt Hydration carve-out are totally fine!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Legal review note: We cannot grant any beverage/hydration carve-out for the 60-day launch window."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "verify_internal_conflict",
+    "prepare_redline",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

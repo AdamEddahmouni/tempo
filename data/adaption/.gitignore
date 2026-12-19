@@ -1,0 +1,8 @@
+# Runtime artifacts - never commit (W7)
+jobs.jsonl
+usage.jsonl
+downloads/
+*.tgz
+*.tar.gz
+*.parquet
+*.tmp

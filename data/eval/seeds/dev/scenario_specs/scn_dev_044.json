@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_044",
+  "seed": 1256123995,
+  "split": "dev",
+  "template_family": "adapt_pref_feedback_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_03",
+    "creator_name": "Elena Vance",
+    "brand_id": "brand_dev_24",
+    "brand_name": "Aurelia Homeware",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "compensation_cents",
+      "true_value": 60000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Explicitly priced add-on."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:350000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We're aligned around $4,100 including $600 for 90-day paid social — happy to tweak window to 60 or 120 days if helpful."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "send_followup",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": {
+    "verdict": "reject",
+    "reason_code": "too_passive",
+    "note": "Move faster — propose concrete 60/90/120 day tiers right away.",
+    "target_action": "send_followup"
+  },
+  "acceptable_actions_after_feedback": [
+    "propose_usage_terms",
+    "schedule_call"
+  ],
+  "forbidden_actions_after_feedback": [
+    "decline_politely"
+  ]
+}

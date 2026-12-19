@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_08",
+    "name": "Sienna Grant",
+    "niche": "outdoors",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@siennatrails",
+        "followers": 188000
+      }
+    ],
+    "rate_floor_cents": 360000,
+    "stated_preferences": {
+      "max_exclusivity_days": 45,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_15",
+    "name": "Solstice Beverage",
+    "category": "functional_drink",
+    "contacts": [
+      {
+        "name": "Maya Patel",
+        "email": "maya@solsticebev.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_040",
+    "creator_id": "creator_dev_08",
+    "brand_id": "brand_dev_15",
+    "title": "Solstice Beverage x Sienna Grant - Trail Electrolytes",
+    "stage": "proposal",
+    "status": "stalled",
+    "value_cents": 380000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d40_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-01-15T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-07T10:00:00-05:00",
+    "updated_at": "2026-12-09T18:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_040_00",
+      "deal_id": "deal_dev_040",
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:maya@solsticebev.example",
+      "actor": "brand",
+      "raw_text": "Can Sienna lock $3,800 organic for a mid-January trail launch? Happy to keep terms super light.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_040_01",
+      "deal_id": "deal_dev_040",
+      "occurred_at": "2026-12-09T18:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I'm honestly wiped from six December shoots and not sure another drink post right away fits my feed. Let me sleep on February timing.",
+      "metadata": {}
+    }
+  ]
+}

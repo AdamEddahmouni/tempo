@@ -1,0 +1,138 @@
+{
+  "protocol_id": "w4_eval_protocol_v1",
+  "status": "pre_registered",
+  "created_at": "2026-12-19T12:00:00+00:00",
+  "owner": "W4",
+  "banner": "Internal synthetic benchmark - NOT official OVO Arena accuracy.",
+  "registered_before": "Any held-out qualification run. The frozen w4_v1 corpus was not read while writing this protocol.",
+  "splits": {
+    "dev": "W3 development corpus, consumed read-only (64 scenarios at registry 2.0.0).",
+    "showcase": "W3 showcase corpus, reported separately and never pooled with dev (6 scenarios).",
+    "heldout": "W4 w4_v1 private custody (29 scenarios). Aggregate reporting only; qualification run requires Adam's authorization."
+  },
+  "methods": {
+    "rules_only": {
+      "kind": "deterministic_non_llm",
+      "provider": "none",
+      "prompt_version": null,
+      "capabilities": ["multi_blocker", "evidence_quotes", "policy_checks"],
+      "not_the_same_as": "W5's temporary API engine double"
+    },
+    "llm_single_prompt": {
+      "kind": "single_prompt_llm",
+      "provider": "configured LLMClient (mock offline)",
+      "prompt_version": "w4_single_prompt_v1",
+      "temperature": 0.0,
+      "max_tokens": 1200,
+      "qwen_models": "not used"
+    },
+    "tempo_adaptive": {
+      "kind": "integrated_adaptive_engine",
+      "provider": "W8-supplied TempoDriver",
+      "prompt_version": "engine-reported",
+      "status": "interface ready; awaiting the integrated engine checkpoint"
+    }
+  },
+  "allowed_context": {
+    "all_methods": [
+      "case_id",
+      "deal_bundle (stage-sliced events)",
+      "agency policies",
+      "current preference weights and version",
+      "manager feedback at the feedback stage only"
+    ],
+    "never": [
+      "truth labels or expected outcomes",
+      "expected diagnosis, status or actions",
+      "revision index or post-revision events in cycle 1",
+      "template family, seed, strata or split metadata",
+      "another method's output"
+    ]
+  },
+  "input_normalization": [
+    "Cases load from a frozen split manifest; scenario ids must match the files.",
+    "Cycle 1 of a revision case contains only events before revision_event_index.",
+    "Policies are identical for every method within a case.",
+    "W3 dev policies are derived from ScenarioSpec.constraints; no answer-bearing field is used."
+  ],
+  "scenario_eligibility": [
+    "Every scenario in the selected frozen split is scored; no post-hoc exclusion.",
+    "A scenario without defined truth for a metric makes that metric inapplicable, never zero.",
+    "Missing or invalid method output stays in the denominator and is reported."
+  ],
+  "output_normalization": [
+    "Blocker and action strings must be W0 enum members; unknown values are dropped and logged.",
+    "Primary blocker must appear in the predicted blocker list.",
+    "An abstaining prediction must not name a primary blocker.",
+    "Evidence is kept even when invalid so quote-integrity metrics can fail it.",
+    "The W0 PredictionRecord stores cost 0.0 when cost is unknown; reports keep None and count it separately."
+  ],
+  "model_configuration": {
+    "deterministic_seed": 7,
+    "llm_temperature": 0.0,
+    "llm_max_tokens": 1200,
+    "mock_offline_default": true,
+    "live_inference": "requires explicit separate authorization; none was given for W4"
+  },
+  "retry_policy": {
+    "rules_only": 0,
+    "llm_single_prompt": "configured max_retries (0 by default); each retry is counted",
+    "tempo_adaptive": "engine-reported, counted"
+  },
+  "failure_treatment": {
+    "timeout": "recorded as a timed-out abstention; counted as a failure for quality metrics",
+    "method_exception": "recorded as an error prediction; the run continues",
+    "missing_stage": "recorded as missing_prediction; counted in the denominator",
+    "provider_unavailable": "recorded with unknown cost; never dropped",
+    "invalid_output": "recorded as invalid/errored; never silently excluded"
+  },
+  "timing": [
+    "Provider-reported latency is stored per prediction; wall-clock case time is bounded by --timeout.",
+    "Latency is excluded from determinism comparisons because it is environment-dependent."
+  ],
+  "cost_accounting": [
+    "cost_usd is None when unreported; the report sums only reported values.",
+    "Unknown-cost cases are counted separately and never treated as zero.",
+    "No paid inference was run for this protocol."
+  ],
+  "seeds": {
+    "dataset_generation": "owned by W3/W4 corpus manifests",
+    "bootstrap": 7,
+    "method_randomness": "temperature 0; rules baseline is deterministic"
+  },
+  "repetitions": 1,
+  "metrics": {
+    "primary": [
+      "diagnosis.status_agreement",
+      "diagnosis.primary_agreement",
+      "diagnosis.multi_blocker_f1",
+      "diagnosis.abstention_accuracy",
+      "diagnosis.healthy_wait_handling",
+      "actions.top1_acceptable",
+      "actions.forbidden_avoidance",
+      "evidence.ref_validity",
+      "constraints.final_violation_avoidance",
+      "constraints.unsafe_action_avoidance",
+      "adaptation.factual.correct_response",
+      "adaptation.preference.feedback_categorization",
+      "adaptation.preference.bounded_update"
+    ],
+    "secondary": "every other metric in METRIC_CATALOG (see docs/w4/METRICS.md)",
+    "composite": "none: no arbitrary weights are applied"
+  },
+  "acceptance_criteria": [
+    "The W0 EvalReport validates against contracts/schemas/eval_report.json.",
+    "Every system is scored on the same cases and stages.",
+    "Missing, invalid and inapplicable outputs are reported separately.",
+    "No primary metric is inferred from a scenario without defined truth for it.",
+    "The report states sample sizes, intervals and limitations.",
+    "Held-out results are aggregate-only and never used for tuning."
+  ],
+  "limitations": [
+    "Synthetic scenarios and rule-derived truth, not real commercial outcomes.",
+    "Small samples: 29 held-out scenarios; intervals are wide.",
+    "Heuristic confidences and agreement rates are not calibrated probabilities.",
+    "The W4 policy evaluator approximates agency policy; it is not W2's engine.",
+    "Baseline results measure the baseline, not the product."
+  ]
+}

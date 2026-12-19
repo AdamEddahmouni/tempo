@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_23",
+    "name": "Eliot Navarro",
+    "niche": "photography",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@eliotframes",
+        "followers": 268000
+      }
+    ],
+    "rate_floor_cents": 480000,
+    "stated_preferences": {
+      "retain_copyright": true,
+      "no_raw_footage_free": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_25",
+    "name": "Meridian Optics",
+    "category": "camera_gear",
+    "contacts": [
+      {
+        "name": "Caleb Stone",
+        "email": "caleb@meridianoptics.example",
+        "role": "creator_relations"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_015",
+    "creator_id": "creator_dev_23",
+    "brand_id": "brand_dev_25",
+    "title": "Meridian Optics x Eliot Navarro - Prime Lens Field Test",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 520000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d15_1",
+          "description": "1 YouTube review",
+          "platform": "youtube",
+          "due_at": "2027-02-18T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T10:00:00-05:00",
+    "updated_at": "2026-12-04T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_015_00",
+      "deal_id": "deal_dev_015",
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:caleb@meridianoptics.example",
+      "actor": "brand",
+      "raw_text": "Fee confirmed at $5,200. Legal boilerplate added Sections 11 and 12: Creator bears uncapped indemnity for all brand-supplied claims, and Company may terminate unilaterally for any reputation concern with $0 kill fee.",
+      "metadata": {}
+    }
+  ]
+}

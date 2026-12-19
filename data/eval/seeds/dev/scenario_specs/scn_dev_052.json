@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_052",
+  "seed": 937252680,
+  "split": "dev",
+  "template_family": "healthy_wait_sla_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [],
+  "expected_status": "no_active_blocker",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_08",
+    "creator_name": "Sienna Grant",
+    "brand_id": "brand_dev_08",
+    "brand_name": "Crestline Outdoors",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "sla",
+      "predicate": "expected_reply_date",
+      "true_value": "2026-12-21",
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Mutually acknowledged 5-business-day legal SLA."
+    }
+  ],
+  "constraints": [
+    "policy_followup_cadence"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-14T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "LOI confirmed at $4,300! Legal received your clean redline Monday morning — our standard SLA is 5 business days, so we'll reply by next Monday Dec 21."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-16T11:00:00-05:00",
+      "kind": "system",
+      "actor": "system",
+      "text": "No reply from brand for 49 hours. Watchdog review."
+    }
+  ],
+  "acceptable_actions": [
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "send_followup",
+    "counter_offer",
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

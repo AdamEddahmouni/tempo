@@ -1,10 +1,10 @@
-# Implementation Proposal - Adaptive Deal Intelligence
+# Implementation Proposal - Tempo (formerly Adaptive Deal Intelligence)
 
 **Track:** 3 - Rescue the stalled deal
 **Status:** Awaiting founder approval
 **Prepared:** 2026-12-18 ~19:55 ET | ~35h remaining in the build window
 **Decision record:** `docs/PROJECT_STATE.md`
-**Working product name:** Adaptive Deal Intelligence (final name TBD)
+**Working product name:** Tempo (final; the original working title was *Adaptive Deal Intelligence*)
 
 ---
 

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_032",
+  "deal_id": "deal_dev_032",
+  "seed": 351122543,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "W-9 SSN vs. LLC EIN Mismatch + Missing PO + COI Portal Block",
+  "summary": "Signed $8,500 Northstar Consumer deal stalled post-yes: portal rejected personal W-9 vs Tran Media LLC contract, PO# absent, and automated $1M COI demanded for remote shoot.",
+  "archetype_id": "A16",
+  "template_family": "procurement_onboarding_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "procurement",
+    "compound_multi_blocker",
+    "misleading_symptom"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "payment_issue",
+    "scheduling_deadline"
+  ],
+  "blocker_sub_codes": [
+    "procurement_vendor_onboarding",
+    "scheduling_deadline_conflict"
+  ],
+  "causal_roles": {
+    "payment_issue": "root_cause",
+    "scheduling_deadline": "secondary_consequence"
+  },
+  "symptoms": [
+    "11-day post-signature stall flagged by watchdog"
+  ],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:650000",
+    "requires_po_before_shoot"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "invoice_followup",
+    "request_clarification",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "invoice_followup": "tier_b_external_info",
+    "request_clarification": "tier_b_external_info",
+    "escalate_internal": "tier_a_internal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [
+    "W0 v1 defers BlockerCode.PROCUREMENT_VENDOR_ONBOARDING; represented via BlockerCode.PAYMENT_ISSUE + blocker_sub_codes=['procurement_vendor_onboarding']."
+  ],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "Tax form submitted under individual SSN does not match contract entity Tran Media LLC",
+      "supports": true,
+      "target": "blocker:procurement_vendor_onboarding",
+      "rationale": "Entity mismatch halts ERP onboarding — NOT a rate dispute or refusal to pay."
+    },
+    {
+      "event_index": 1,
+      "quote": "Upload $1,000,000 COI before onboarding clears",
+      "supports": true,
+      "target": "blocker:procurement_vendor_onboarding",
+      "rationale": "Automated portal COI demand for remote desk shoot requires risk waiver request."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "signed_fee",
+      "cents": 850000,
+      "event_index": 0,
+      "formatted_text": "$8,500"
+    },
+    {
+      "label": "coi_limit",
+      "cents": 100000000,
+      "event_index": 1,
+      "formatted_text": "$1,000,000"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "post_yes_procurement",
+    "dont_threaten_collections"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_15",
+    "name": "Camille Laurent",
+    "niche": "fashion",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@camilleedits",
+        "followers": 242000
+      }
+    ],
+    "rate_floor_cents": 450000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "no_raw_footage_free": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_03",
+    "name": "Alder & Oak",
+    "category": "home_goods",
+    "contacts": [
+      {
+        "name": "Mark Bell",
+        "email": "mark@alderoak.example",
+        "role": "brand_manager"
+      },
+      {
+        "name": "Claire Deng",
+        "email": "legal@alderoak.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_058",
+    "creator_id": "creator_dev_15",
+    "brand_id": "brand_dev_03",
+    "title": "Alder & Oak x Camille Laurent - CMO Sign-Off Cleared",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 480000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d58_1",
+          "description": "1 Instagram Reel + 3 Stories",
+          "platform": "instagram",
+          "due_at": "2027-02-18T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-03T10:00:00-05:00",
+    "updated_at": "2026-12-10T11:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_058_00",
+      "deal_id": "deal_dev_058",
+      "occurred_at": "2026-12-03T10:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I approve $4,800 organic, Net 30, zero exclusivity and no paid usage — green light once Alder & Oak signs off.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_058_01",
+      "deal_id": "deal_dev_058",
+      "occurred_at": "2026-12-04T15:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:mark@alderoak.example",
+      "actor": "brand",
+      "raw_text": "Our CMO and finance director haven't cleared Q1 creator spend yet — holding signature until they approve.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_058_02",
+      "deal_id": "deal_dev_058",
+      "occurred_at": "2026-12-10T11:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:mark@alderoak.example",
+      "actor": "brand",
+      "raw_text": "CMO and finance formally approved the $4,800 organic SOW as drafted (Net 30, zero exclusivity, organic only). Ready for final countersignature!",
+      "metadata": {}
+    }
+  ]
+}

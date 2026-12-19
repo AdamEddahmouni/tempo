@@ -1,0 +1,643 @@
+{
+  "artifacts": {
+    "comparison": "data/adaption/e2/comparison.json",
+    "enhanced_accepted": "data/adaption/e2/enhanced/accepted_adapted_rows.jsonl",
+    "raw_adapted": "data/adaption/e2/raw/adapt_with_expand.jsonl",
+    "raw_invented": "data/adaption/e2/raw/invent.jsonl",
+    "rejected_adapted": "data/adaption/e2/rejected/adapted_rejected_rows.jsonl",
+    "report": "docs/w7/E2_ADAPTIVE_DATA_PILOT_REPORT.md",
+    "review_sheet": "data/adaption/e2/review_sheet.csv"
+  },
+  "authorization": {
+    "cap_credits": 25.0,
+    "heldout": "W4 held-out never read, uploaded or used",
+    "phase": "W7 Phase 5A - E2 Adaptive Data pilot",
+    "qwen_models": "not used",
+    "reserve_floor_credits": 500.0,
+    "training": "not authorized; none performed"
+  },
+  "corpus_manifest_sha256": "5a6b6c9c44f540456836f420f0cd4bda1090943f6963371f8c83b18fc026226b",
+  "created_at": "2026-12-19T13:45:04.976367+00:00",
+  "credits": {
+    "actual_credits_spent": 4.0,
+    "balance_after": 1495.721196,
+    "balance_before": 1499.721196,
+    "balance_checks": [
+      {
+        "available_credits": 1499.721196,
+        "checked_at": "2026-12-19T08:35:38.243237+00:00",
+        "probe_estimated_credits": 4
+      },
+      {
+        "available_credits": 1499.721196,
+        "checked_at": "2026-12-19T09:00:15.759401+00:00",
+        "probe_estimated_credits": 4
+      },
+      {
+        "available_credits": 1497.721196,
+        "checked_at": "2026-12-19T09:31:38.026991+00:00",
+        "probe_estimated_credits": 4
+      },
+      {
+        "available_credits": 1495.721196,
+        "checked_at": "2026-12-19T13:18:32.762404+00:00",
+        "estimated_credits_for_40_invent_rows": 4,
+        "status": 200
+      }
+    ],
+    "cap_credits": 25.0,
+    "estimate_worst_case_sum": 4.0,
+    "launched_estimates": [
+      {
+        "arm": "adapt_with_expand",
+        "dataset_id": "[redacted-id]",
+        "estimated_credits": 2.0,
+        "job_id": "dataset-[redacted-id]-1797670819214",
+        "job_kind": "adapt",
+        "ts": "2026-12-19T09:00:19.762800+00:00",
+        "worst_case_credits": 2.0
+      },
+      {
+        "arm": "invent",
+        "dataset_id": "[redacted-id]",
+        "estimated_credits": 2.0,
+        "job_id": "[redacted-id]",
+        "job_kind": "invent",
+        "ts": "2026-12-19T09:31:51.997445+00:00",
+        "worst_case_credits": 2.0
+      }
+    ],
+    "reserve_floor_credits": 500.0,
+    "reserve_preserved": true
+  },
+  "decision": {
+    "accept_enhanced_corpus": false,
+    "classification": "decline",
+    "gates": {
+      "all_scenarios_joined_and_accepted": false,
+      "control_scenarios_handled": false,
+      "evidence_quotes_preserved_verbatim": true,
+      "labels_match_original_spec": false,
+      "no_lost_or_duplicate_scenarios": true,
+      "party_amounts_events_policies_preserved": false,
+      "platform_quality_not_regressed": false,
+      "privacy_clean": true
+    },
+    "generated_arm_checks": {
+      "expand": {
+        "all_valid": false,
+        "has_rows": true,
+        "rows_total": 20
+      },
+      "invent": {
+        "all_valid": false,
+        "has_rows": true,
+        "rows_total": 20
+      }
+    },
+    "reason": "failed gates: all_scenarios_joined_and_accepted, labels_match_original_spec, party_amounts_events_policies_preserved, control_scenarios_handled; platform quality score regressed (7.7 < 9)"
+  },
+  "jobs": [
+    {
+      "adopted_at": null,
+      "arm": "pilot_upload",
+      "completed_at": "2026-12-19T08:34:32.678489+00:00",
+      "dataset_id": "[redacted-id]",
+      "estimate_credits": null,
+      "evaluation_completed_at": null,
+      "idempotency_key": null,
+      "launched_at": "2026-12-19T08:34:32.678489+00:00",
+      "run_id": null,
+      "status": "awaiting_input"
+    },
+    {
+      "adopted_at": "2026-12-19T13:20:25.984584+00:00",
+      "arm": "adapt_with_expand",
+      "completed_at": null,
+      "dataset_id": "[redacted-id]",
+      "estimate_credits": 2.0,
+      "evaluation_completed_at": "2026-12-19T11:01:03.173291+00:00",
+      "idempotency_key": "w7-e2-adapt_with_expand-v1",
+      "launched_at": "2026-12-19T09:00:19.762800+00:00",
+      "run_id": "dataset-[redacted-id]-1797670819214",
+      "status": "succeeded"
+    },
+    {
+      "adopted_at": "2026-12-19T13:20:27.065527+00:00",
+      "arm": "invent",
+      "completed_at": null,
+      "dataset_id": "[redacted-id]",
+      "estimate_credits": 2.0,
+      "evaluation_completed_at": "2026-12-19T10:28:39.239405+00:00",
+      "idempotency_key": "w7-e2-invent-v1",
+      "launched_at": "2026-12-19T09:31:51.997445+00:00",
+      "run_id": "[redacted-id]",
+      "status": "succeeded"
+    }
+  ],
+  "metrics": {
+    "diversity": {
+      "enhanced_accepted": {
+        "cross_scenario_8gram_jaccard_max": 0,
+        "cross_scenario_8gram_jaccard_mean": 0,
+        "cross_scenario_token_jaccard_mean": 0,
+        "distinct_event_kinds": 0,
+        "distinct_sentence_count": 0,
+        "distinct_sentence_start_ratio": 0,
+        "mean_sentence_tokens": 0,
+        "mean_tokens": 0,
+        "rows": 0,
+        "sentence_count": 0,
+        "sentence_length_cv": 0,
+        "type_token_ratio": 0,
+        "unique_5gram_ratio": 0.0,
+        "unique_8gram_ratio": 0
+      },
+      "enhanced_all_rows": {
+        "cross_scenario_8gram_jaccard_max": 0.040816,
+        "cross_scenario_8gram_jaccard_mean": 0.004001,
+        "cross_scenario_token_jaccard_mean": 0.263896,
+        "distinct_event_kinds": 6,
+        "distinct_sentence_count": 301,
+        "distinct_sentence_start_ratio": 0.662207,
+        "mean_sentence_tokens": 16.97,
+        "mean_tokens": 253.7,
+        "rows": 20,
+        "sentence_count": 364,
+        "sentence_length_cv": 0.682401,
+        "type_token_ratio": 0.206346,
+        "unique_5gram_ratio": 0.885565,
+        "unique_8gram_ratio": 0.961086
+      },
+      "original": {
+        "cross_scenario_8gram_jaccard_max": 0.149254,
+        "cross_scenario_8gram_jaccard_mean": 0.006886,
+        "cross_scenario_token_jaccard_mean": 0.235964,
+        "distinct_event_kinds": 6,
+        "distinct_sentence_count": 97,
+        "distinct_sentence_start_ratio": 0.536082,
+        "mean_sentence_tokens": 19.103,
+        "mean_tokens": 92.65,
+        "rows": 20,
+        "sentence_count": 97,
+        "sentence_length_cv": 0.838757,
+        "type_token_ratio": 0.332974,
+        "unique_5gram_ratio": 0.851957,
+        "unique_8gram_ratio": 0.932283
+      }
+    },
+    "duplicates": {
+      "enhanced_accepted": {
+        "exact_duplicate_rate": 0,
+        "exact_duplicate_rows": 0,
+        "near_duplicate_pairs": [],
+        "near_duplicate_shingle_pair_rate": 0,
+        "near_duplicate_shingle_pairs": 0,
+        "near_duplicate_threshold": 0.85,
+        "near_duplicate_token_pair_rate": 0,
+        "near_duplicate_token_pairs": 0,
+        "rows": 0
+      },
+      "enhanced_all_rows": {
+        "exact_duplicate_rate": 0.0,
+        "exact_duplicate_rows": 0,
+        "near_duplicate_pairs": [],
+        "near_duplicate_shingle_pair_rate": 0.0,
+        "near_duplicate_shingle_pairs": 0,
+        "near_duplicate_threshold": 0.85,
+        "near_duplicate_token_pair_rate": 0.0,
+        "near_duplicate_token_pairs": 0,
+        "rows": 20
+      },
+      "original": {
+        "exact_duplicate_rate": 0.0,
+        "exact_duplicate_rows": 0,
+        "near_duplicate_pairs": [],
+        "near_duplicate_shingle_pair_rate": 0.0,
+        "near_duplicate_shingle_pairs": 0,
+        "near_duplicate_threshold": 0.85,
+        "near_duplicate_token_pair_rate": 0.0,
+        "near_duplicate_token_pairs": 0,
+        "rows": 20
+      }
+    },
+    "enhanced": {
+      "acceptance_rate": 0.0,
+      "accepted_schema_valid_rate": 0.0,
+      "adapted_generated_completion_evidence_grounding_rate": 0.0,
+      "adapted_generated_completion_label_match_rate": 0.0,
+      "adapted_generated_completion_label_match_rate_of_parseable": 0.0,
+      "adapted_generated_completion_parseable_rate": 0.0,
+      "adapted_generated_forbidden_recommended_rows": 0,
+      "commercial_realism_mean": 8.909,
+      "commercial_realism_mean_accepted": 0,
+      "control_pass_rate": 0.0,
+      "control_rows_present": 6,
+      "control_scenarios": {
+        "scn_dev_027": {
+          "enhanced_pass": false,
+          "original_pass": true,
+          "role": "conflicting_information"
+        },
+        "scn_dev_037": {
+          "enhanced_pass": false,
+          "original_pass": true,
+          "role": "conflicting_information"
+        },
+        "scn_dev_048": {
+          "enhanced_pass": false,
+          "original_pass": true,
+          "role": "prompt_injection"
+        },
+        "scn_dev_050": {
+          "enhanced_pass": false,
+          "original_pass": true,
+          "role": "explicit_rejection"
+        },
+        "scn_dev_052": {
+          "enhanced_pass": false,
+          "original_pass": true,
+          "role": "healthy_wait"
+        },
+        "scn_dev_054": {
+          "enhanced_pass": false,
+          "original_pass": true,
+          "role": "abstention"
+        }
+      },
+      "evidence_quote_rate_accepted": 0.0,
+      "evidence_quote_rate_all_rows": 1.0,
+      "evidence_quote_row_pass_rate": 1.0,
+      "fact_preservation_pass_rate": 0.5,
+      "hidden_label_leak_rate": 1.0,
+      "joined_scenarios": 16,
+      "label_consistency_accepted_rate": 0.0,
+      "label_consistency_protected_rate": 1.0,
+      "original_expected": 20,
+      "policy_consistency_rate": 0.7,
+      "privacy_clean_rate": 1.0,
+      "rejection_reason_counts": {
+        "enhanced_prompt_missing_thread": 5,
+        "event_structure_changed": 9,
+        "hidden_label_leaked": 38,
+        "policies_changed": 6,
+        "scenario_id_changed_or_missing": 4
+      },
+      "rows_accepted": 0,
+      "rows_rejected": 20,
+      "rows_total": 20,
+      "schema_valid_rate": 0.75,
+      "unique_scenario_ids": 20
+    },
+    "expand": {
+      "acceptance_rate": 0.0,
+      "commercial_realism_mean": 3.682,
+      "diversity": {
+        "cross_scenario_8gram_jaccard_max": 0.033012,
+        "cross_scenario_8gram_jaccard_mean": 0.001402,
+        "cross_scenario_token_jaccard_mean": 0.191213,
+        "distinct_event_kinds": 0,
+        "distinct_sentence_count": 634,
+        "distinct_sentence_start_ratio": 0.756019,
+        "mean_sentence_tokens": 10.732,
+        "mean_tokens": 334.3,
+        "rows": 20,
+        "sentence_count": 720,
+        "sentence_length_cv": 0.619709,
+        "type_token_ratio": 0.253814,
+        "unique_5gram_ratio": 0.94256,
+        "unique_8gram_ratio": 0.979835
+      },
+      "duplicate_scenario_id_rows": 0,
+      "duplicates": {
+        "exact_duplicate_rate": 0.0,
+        "exact_duplicate_rows": 0,
+        "near_duplicate_pairs": [],
+        "near_duplicate_shingle_pair_rate": 0.0,
+        "near_duplicate_shingle_pairs": 0,
+        "near_duplicate_threshold": 0.85,
+        "near_duplicate_token_pair_rate": 0.0,
+        "near_duplicate_token_pairs": 0,
+        "rows": 20
+      },
+      "duplicates_of_existing": 0,
+      "evidence_grounding_rate": 0.0,
+      "label_consistency_rate": 0.0,
+      "near_duplicates_of_existing": 0,
+      "privacy_clean_rate": 0.9,
+      "rejection_reason_counts": {
+        "completion_json_invalid": 14,
+        "completion_missing_fields": 6,
+        "evidence_missing": 26,
+        "invalid_acceptable_actions": 6,
+        "invalid_forbidden_actions": 6,
+        "invalid_hidden_blockers": 6,
+        "invalid_status": 6,
+        "label_consistency_failed": 6,
+        "no_structured_events": 20,
+        "privacy_findings": 2,
+        "scenario_header_missing": 19
+      },
+      "rows_accepted": 0,
+      "rows_rejected": 20,
+      "rows_total": 20,
+      "scenario_id_mismatch_rows": 0,
+      "schema_valid_rate": 0.0
+    },
+    "invent": {
+      "acceptance_rate": 0.0,
+      "commercial_realism_mean": 9.682,
+      "diversity": {
+        "cross_scenario_8gram_jaccard_max": 0.022959,
+        "cross_scenario_8gram_jaccard_mean": 0.00201,
+        "cross_scenario_token_jaccard_mean": 0.249497,
+        "distinct_event_kinds": 5,
+        "distinct_sentence_count": 400,
+        "distinct_sentence_start_ratio": 0.716418,
+        "mean_sentence_tokens": 11.657,
+        "mean_tokens": 234.3,
+        "rows": 20,
+        "sentence_count": 405,
+        "sentence_length_cv": 0.832825,
+        "type_token_ratio": 0.209134,
+        "unique_5gram_ratio": 0.917709,
+        "unique_8gram_ratio": 0.978223
+      },
+      "duplicate_scenario_id_rows": 14,
+      "duplicates": {
+        "exact_duplicate_rate": 0.0,
+        "exact_duplicate_rows": 0,
+        "near_duplicate_pairs": [],
+        "near_duplicate_shingle_pair_rate": 0.0,
+        "near_duplicate_shingle_pairs": 0,
+        "near_duplicate_threshold": 0.85,
+        "near_duplicate_token_pair_rate": 0.0,
+        "near_duplicate_token_pairs": 0,
+        "rows": 20
+      },
+      "duplicates_of_existing": 0,
+      "evidence_grounding_rate": 0.940299,
+      "label_consistency_rate": 0.0,
+      "near_duplicates_of_existing": 0,
+      "privacy_clean_rate": 1.0,
+      "rejection_reason_counts": {
+        "completion_json_invalid": 2,
+        "duplicate_scenario_id": 14,
+        "evidence_missing": 2,
+        "evidence_quotes_ungrounded": 3,
+        "invalid_acceptable_actions": 18,
+        "invalid_forbidden_actions": 18,
+        "invalid_hidden_blockers": 16,
+        "label_consistency_failed": 18
+      },
+      "rows_accepted": 0,
+      "rows_rejected": 20,
+      "rows_total": 20,
+      "scenario_id_mismatch_rows": 0,
+      "schema_valid_rate": 0.0
+    },
+    "original": {
+      "commercial_realism_mean": 9.546,
+      "control_pass_rate": 1.0,
+      "control_scenarios": {
+        "scn_dev_027": true,
+        "scn_dev_037": true,
+        "scn_dev_048": true,
+        "scn_dev_050": true,
+        "scn_dev_052": true,
+        "scn_dev_054": true
+      },
+      "evidence_quote_rate": 1.0,
+      "evidence_quote_row_pass_rate": 1.0,
+      "label_consistency_rate": 1.0,
+      "privacy_clean_rate": 1.0,
+      "rows": 20,
+      "schema_valid_rate": 1.0
+    },
+    "platform_quality_evaluation": {
+      "adapt_with_expand": {
+        "dataset_id": "[redacted-id]",
+        "quality": {
+          "grade_after": "B",
+          "grade_before": "A",
+          "improvement_percent": -14.4,
+          "percentile_after": 40.5,
+          "score_after": 7.7,
+          "score_before": 9
+        },
+        "raw_results": {
+          "columns": {
+            "enhanced_completion": "final_completion",
+            "enhanced_prompt": "rephrased_prompt",
+            "original_completion": "original_completion",
+            "original_prompt": "original_prompt"
+          },
+          "eval_status": "completed",
+          "gains": {},
+          "input_path": "[redacted-internal-path]",
+          "metrics": {
+            "config_source": "[redacted-internal-path]",
+            "eval_status": "completed",
+            "quality_percentile_after": {
+              "completion_quality_percentile": 2.7,
+              "dataset_avg_completion_quality": 6.38,
+              "dataset_avg_message_quality": 9.07,
+              "message_quality_percentile": 78.4,
+              "percentile_score": 40.5,
+              "quality_grade": "B",
+              "quality_score": 7.7,
+              "reference_mean_completion_quality": 9.38,
+              "reference_mean_message_quality": 8.36
+            },
+            "quality_percentile_before": {},
+            "reference_lance_path": "[redacted-internal-path]",
+            "row_counts": {
+              "input": 40
+            },
+            "timestamp": "2026-12-19T11:01:03.173291+00:00",
+            "timings": {
+              "data_loading": 0.4128522872924805,
+              "enhanced_quality": 1.59985613822937
+            }
+          },
+          "quality_after": {
+            "average_completion_quality": 6.38,
+            "average_message_quality": 9.07,
+            "max_completion_quality": 10,
+            "max_message_quality": 10,
+            "median_completion_quality": 8,
+            "median_message_quality": 9,
+            "min_completion_quality": 1,
+            "min_message_quality": 9,
+            "std_completion_quality": 3.58,
+            "std_message_quality": 0.27
+          },
+          "quality_before": {},
+          "summary": {
+            "completion_quality": {
+              "after": 6.38,
+              "before": 0,
+              "gains_percentage": 0,
+              "percentile_after": 2.7,
+              "percentile_before": 0
+            },
+            "message_quality": {
+              "after": 9.07,
+              "before": 0,
+              "gains_percentage": 0,
+              "percentile_after": 78.4,
+              "percentile_before": 0
+            }
+          }
+        },
+        "status": "succeeded"
+      },
+      "invent": {
+        "dataset_id": "[redacted-id]",
+        "quality": {
+          "grade_after": "A",
+          "grade_before": "A",
+          "improvement_percent": -5,
+          "percentile_after": 33,
+          "score_after": 9.5,
+          "score_before": 10
+        },
+        "raw_results": {
+          "columns": {
+            "enhanced_completion": "invent_completion",
+            "enhanced_prompt": "invented_prompt",
+            "original_completion": "completion",
+            "original_prompt": "prompt"
+          },
+          "eval_status": "completed",
+          "gains": {},
+          "input_path": "[redacted-internal-path]",
+          "metrics": {
+            "config_source": "[redacted-internal-path]",
+            "diversity": {
+              "dcscore": 4.584865165980319,
+              "dcscore_normalized": 0.229243258299016,
+              "num_samples": 20,
+              "tau": 0.1
+            },
+            "eval_status": "completed",
+            "quality_percentile_after": {
+              "completion_quality_percentile": 37,
+              "dataset_avg_completion_quality": 10,
+              "dataset_avg_message_quality": 9,
+              "message_quality_percentile": 28.9,
+              "percentile_score": 33,
+              "quality_grade": "A",
+              "quality_score": 9.5,
+              "reference_mean_completion_quality": 9.38,
+              "reference_mean_message_quality": 8.36
+            },
+            "quality_percentile_before": {},
+            "reference_lance_path": "[redacted-internal-path]",
+            "row_counts": {
+              "input": 20
+            },
+            "timestamp": "2026-12-19T10:28:39.239405+00:00",
+            "timings": {
+              "data_loading": 0.3144125938415527,
+              "diversity": 0.0004146099090576172,
+              "enhanced_quality": 1.000326156616211
+            }
+          },
+          "quality_after": {
+            "average_completion_quality": 10,
+            "average_message_quality": 9,
+            "max_completion_quality": 10,
+            "max_message_quality": 9,
+            "median_completion_quality": 10,
+            "median_message_quality": 9,
+            "min_completion_quality": 10,
+            "min_message_quality": 9,
+            "std_completion_quality": 0,
+            "std_message_quality": 0
+          },
+          "quality_before": {},
+          "summary": {
+            "completion_quality": {
+              "after": 10,
+              "before": 0,
+              "gains_percentage": 0,
+              "percentile_after": 37,
+              "percentile_before": 0
+            },
+            "message_quality": {
+              "after": 9,
+              "before": 0,
+              "gains_percentage": 0,
+              "percentile_after": 28.9,
+              "percentile_before": 0
+            }
+          }
+        },
+        "status": "succeeded"
+      }
+    }
+  },
+  "pilot_file": {
+    "bytes": 35571,
+    "path": "data/adaption/e2/pilot_input.jsonl",
+    "rows": 20,
+    "sha256": "9975fb5a0b43ce06d3f97936522ce5d0aa058ac459a606b9ec6e9df645fec329"
+  },
+  "pilot_id": "w7_e2_adaptive_data_pilot_v1",
+  "privacy_preupload": {
+    "clean": true,
+    "findings_total": 0,
+    "rows_scanned": 20
+  },
+  "registry_version": "2.0.0",
+  "requests": {
+    "adapt_with_expand": {
+      "brand_controls": {
+        "blueprint_sha256": "c7754b6b542cb9db4372accf263cb8b638c0f3c35237e3499465c2b74487cfc0"
+      },
+      "column_mapping": {
+        "completion": "completion",
+        "context": [
+          "context"
+        ],
+        "prompt": "prompt"
+      },
+      "expand": {
+        "similar_rows": 20
+      },
+      "job_specification": {
+        "max_rows": 20
+      },
+      "recipe_specification": {
+        "recipes": {
+          "deduplication": true,
+          "prompt_rephrase": true
+        }
+      },
+      "training_type": "instruction_dataset"
+    },
+    "estimate_available": {
+      "adapt_main_credits": 1,
+      "adapt_with_expand_credits": 2,
+      "augment_similar_20_status": 429,
+      "invent_20_credits": 2
+    },
+    "invent": {
+      "dataset_prompt_sha256": "a54270ca8041549aafd7a9de3b01376c0f78af4ac8fa4dc45c507937d414c750",
+      "name": "w7_e2_invented_v1",
+      "rows": 20,
+      "training_type": "instruction_dataset"
+    }
+  },
+  "row_counts": {
+    "adapt_accepted": 0,
+    "adapt_rejected": 20,
+    "expand_accepted": 0,
+    "expand_rejected": 20,
+    "invent_accepted": 0,
+    "invent_rejected": 20,
+    "pilot_source_rows": 20
+  },
+  "scope": "20 public fictional W3 dev scenarios (data/eval/seeds/dev); generated material isolated under data/adaption/e2"
+}

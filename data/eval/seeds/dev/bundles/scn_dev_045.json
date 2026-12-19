@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_22",
+    "name": "Rachel Boateng",
+    "niche": "pilates",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@rachelcore",
+        "followers": 153000
+      }
+    ],
+    "rate_floor_cents": 330000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "no_account_whitelisting": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_21",
+    "name": "Marigold Pantry",
+    "category": "grocery_snacks",
+    "contacts": [
+      {
+        "name": "Daniel Park",
+        "email": "daniel@marigoldpantry.example",
+        "role": "brand_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_045",
+    "creator_id": "creator_dev_22",
+    "brand_id": "brand_dev_21",
+    "title": "Marigold Pantry x Rachel Boateng - Relationship-First Update",
+    "stage": "negotiation",
+    "status": "active",
+    "value_cents": 340000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d45_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": "2027-02-05T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-07T10:00:00-05:00",
+    "updated_at": "2026-12-07T10:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_045_00",
+      "deal_id": "deal_dev_045",
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:daniel@marigoldpantry.example",
+      "actor": "brand",
+      "raw_text": "We'd love Rachel at $3,400 organic — open to chatting if you want to bundle a spring bonus.",
+      "metadata": {}
+    }
+  ]
+}

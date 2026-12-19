@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_05",
+    "name": "Sofia Alvarez",
+    "niche": "beauty",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@sofiastudio",
+        "followers": 158000
+      }
+    ],
+    "rate_floor_cents": 320000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_05",
+    "name": "Mireille Beauty",
+    "category": "cosmetics",
+    "contacts": [
+      {
+        "name": "Claire Wu",
+        "email": "claire@mireillebeauty.example",
+        "role": "influencer_lead"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_004",
+    "creator_id": "creator_dev_05",
+    "brand_id": "brand_dev_05",
+    "title": "Mireille Beauty x Sofia Alvarez - Lip Gloss Whitelisting",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 420000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d04_1",
+          "description": "1 TikTok video",
+          "platform": "tiktok",
+          "due_at": "2027-01-24T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "60d whitelisting via account-level Business Manager",
+        "channels": [
+          "tiktok",
+          "meta_partnership_ads"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 100000,
+        "status": "unknown"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-07T10:00:00-05:00",
+    "updated_at": "2026-12-08T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_004_00",
+      "deal_id": "deal_dev_004",
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:claire@mireillebeauty.example",
+      "actor": "brand",
+      "raw_text": "We're ready at $3,200 base plus $1,000 for 60 days of dark posting — we just need full account-level Business Manager access so our media agency can spin up audiences directly from Sofia's handle.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_004_01",
+      "deal_id": "deal_dev_004",
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Checked Sofia's profile: no documented preference on whitelisting or dark-posting access level. Must confirm with Sofia before replying.",
+      "metadata": {}
+    }
+  ]
+}

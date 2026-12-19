@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_show_tessa",
+    "name": "Tessa Morales",
+    "niche": "running",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@tessastrides",
+        "followers": 225000
+      }
+    ],
+    "rate_floor_cents": 400000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "perpetual_uplift_cents": 210000,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_show_stridewell",
+    "name": "Stridewell Apparel",
+    "category": "activewear",
+    "contacts": [
+      {
+        "name": "Alex Rivera",
+        "email": "alex@stridewell.example",
+        "role": "brand_marketing"
+      },
+      {
+        "name": "Morgan Shaw",
+        "email": "finance@stridewell.example",
+        "role": "brand_finance"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_show_003",
+    "creator_id": "creator_show_tessa",
+    "brand_id": "brand_show_stridewell",
+    "title": "Stridewell Apparel x Tessa Morales - Marathon Series",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 420000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_s3_1",
+          "description": "2 Instagram Reels + Story frames",
+          "platform": "instagram",
+          "due_at": "2027-01-25T17:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "perpetual paid social",
+        "channels": [
+          "instagram",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": {
+        "category": "running_apparel",
+        "duration_days": 90,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T10:00:00-05:00",
+    "updated_at": "2026-12-16T16:45:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_show_003_00",
+      "deal_id": "deal_show_003",
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:alex@stridewell.example",
+      "actor": "brand",
+      "raw_text": "Hi Sam, Stridewell has $4,200 allocated for Tessa's marathon Reels including open-ended paid social rights and 90 days running-apparel exclusivity.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_003_01",
+      "deal_id": "deal_show_003",
+      "occurred_at": "2026-12-10T13:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "My base is $4,000, perpetual paid rights need +$2,100 ($6,100 total minimum), and exclusivity can't exceed 30 days or block my Ridgeway Running shoe deal.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_003_02",
+      "deal_id": "deal_show_003",
+      "occurred_at": "2026-12-12T11:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Thanks Alex — for open-ended paid usage we'd need $6,300 all-in and exclusivity capped at 30 days with a written carve-out for Ridgeway Running footwear.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_003_03",
+      "deal_id": "deal_show_003",
+      "occurred_at": "2026-12-14T15:30:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "No reply from brand for 52 hours while finance review is pending.",
+      "metadata": {
+        "rule": "review_reminder"
+      }
+    },
+    {
+      "id": "evt_scn_show_003_04",
+      "deal_id": "deal_show_003",
+      "occurred_at": "2026-12-16T16:45:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:finance@stridewell.example",
+      "actor": "brand",
+      "raw_text": "Good news from Stridewell Finance: we unlocked an extra $2,400 from Q1 paid media. We can approve $6,600 total for evergreen paid usage, narrow exclusivity to 30 days on apparel only, and explicitly carve out Ridgeway Running footwear.",
+      "metadata": {}
+    }
+  ]
+}

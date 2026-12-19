@@ -122,7 +122,7 @@ class ScenarioSpec(ContractModel):
     forbidden_actions_after_feedback: list[ActionType] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _internally_consistent(self) -> "ScenarioSpec":
+    def _internally_consistent(self) -> ScenarioSpec:
         indexes = [event.index for event in self.events]
         if indexes != list(range(len(self.events))):
             raise ValueError("event indexes must be unique and contiguous from 0")
@@ -187,7 +187,7 @@ class DatasetManifest(ContractModel):
     frozen: bool = False
 
     @model_validator(mode="after")
-    def _unique_ids(self) -> "DatasetManifest":
+    def _unique_ids(self) -> DatasetManifest:
         if len(self.scenario_ids) != len(set(self.scenario_ids)):
             raise ValueError("scenario ids must be unique")
         return self
@@ -214,7 +214,7 @@ class PredictionRecord(ContractModel):
     )
 
     @model_validator(mode="after")
-    def _claims_consistent(self) -> "PredictionRecord":
+    def _claims_consistent(self) -> PredictionRecord:
         if self.unsupported_claims > self.total_claims:
             raise ValueError("unsupported claims cannot exceed total claims")
         return self
@@ -243,7 +243,7 @@ class EvalReport(ContractModel):
     is_internal: bool = True
 
     @model_validator(mode="after")
-    def _internal_only(self) -> "EvalReport":
+    def _internal_only(self) -> EvalReport:
         if not self.is_internal:
             raise ValueError("internal evaluation reports must be marked is_internal")
         for metric in self.metrics:

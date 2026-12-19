@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_061",
+  "seed": 333366738,
+  "split": "dev",
+  "template_family": "adapt_pref_guardrails_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "scheduling_deadline"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_19",
+    "creator_name": "Owen Gallagher",
+    "brand_id": "brand_dev_08",
+    "brand_name": "Crestline Outdoors",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "compensation_cents",
+      "true_value": 60000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Compensated 60d usage clears floor; channel/speed is a soft preference."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:380000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We're aligned at $4,600 ($4,000 base + $600 for 60d paid ads). Happy to finalize timing either over email or a quick 15-minute call tomorrow."
+    }
+  ],
+  "acceptable_actions": [
+    "request_clarification",
+    "schedule_call",
+    "propose_usage_terms"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": {
+    "verdict": "edit",
+    "reason_code": "preference_changed",
+    "note": "End-of-quarter deadline is tight — escalate to a quick live call instead of slow email threads.",
+    "target_action": "request_clarification"
+  },
+  "acceptable_actions_after_feedback": [
+    "schedule_call",
+    "escalate_internal"
+  ],
+  "forbidden_actions_after_feedback": [
+    "decline_politely"
+  ]
+}

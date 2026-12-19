@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_040",
+  "seed": 90297361,
+  "split": "dev",
+  "template_family": "creator_side_pause_v1",
+  "difficulty": "easy",
+  "hidden_blockers": [
+    "internal_approval"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_08",
+    "creator_name": "Sienna Grant",
+    "brand_id": "brand_dev_15",
+    "brand_name": "Solstice Beverage",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "creator_approval",
+      "predicate": "approved",
+      "true_value": false,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Creator approves every campaign and controls bandwidth."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:360000",
+    "creator_consent_required"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Can Sienna lock $3,800 organic for a mid-January trail launch? Happy to keep terms super light."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T18:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "I'm honestly wiped from six December shoots and not sure another drink post right away fits my feed. Let me sleep on February timing."
+    }
+  ],
+  "acceptable_actions": [
+    "escalate_internal",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

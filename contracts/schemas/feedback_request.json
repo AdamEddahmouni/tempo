@@ -233,10 +233,114 @@
       ],
       "title": "PartyRole",
       "type": "string"
+    },
+    "PreferenceDirection": {
+      "additionalProperties": false,
+      "description": "Explicit directional preference intent for preference_changed feedback.",
+      "properties": {
+        "over": {
+          "anyOf": [
+            {
+              "enum": [
+                "expected_progress",
+                "revenue_impact",
+                "relationship_risk",
+                "time_to_effect",
+                "evidence_confidence",
+                "preference_fit"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Over"
+        },
+        "prefer": {
+          "anyOf": [
+            {
+              "enum": [
+                "expected_progress",
+                "revenue_impact",
+                "relationship_risk",
+                "time_to_effect",
+                "evidence_confidence",
+                "preference_fit"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prefer"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 0.05,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "weight_deltas": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "propertyNames": {
+                "enum": [
+                  "expected_progress",
+                  "revenue_impact",
+                  "relationship_risk",
+                  "time_to_effect",
+                  "evidence_confidence",
+                  "preference_fit"
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Deltas"
+        }
+      },
+      "title": "PreferenceDirection",
+      "type": "object"
+    },
+    "PreferenceScope": {
+      "enum": [
+        "manager",
+        "creator",
+        "brand",
+        "deal",
+        "agency"
+      ],
+      "title": "PreferenceScope",
+      "type": "string"
     }
   },
   "additionalProperties": false,
   "properties": {
+    "creator_consent_confirmed": {
+      "default": false,
+      "description": "Explicit manager attestation that creator consent has been obtained for an action whose governance requires creator sign-off.",
+      "title": "Creator Consent Confirmed",
+      "type": "boolean"
+    },
     "edited_action": {
       "anyOf": [
         {
@@ -251,6 +355,7 @@
     "note": {
       "anyOf": [
         {
+          "maxLength": 4000,
           "type": "string"
         },
         {
@@ -260,8 +365,61 @@
       "default": null,
       "title": "Note"
     },
+    "preference_direction": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PreferenceDirection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Directional preference update transported to W2 when reason_code='preference_changed'."
+    },
     "reason_code": {
       "$ref": "#/$defs/FeedbackReason"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PreferenceScope"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional preference scope for bounded learning (agency, manager, creator, brand, deal)."
+    },
+    "scope_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional identifier matching the requested preference scope.",
+      "title": "Scope Id"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional expiry timestamp for temporary scoped preference adjustments.",
+      "title": "Valid To"
     },
     "verdict": {
       "$ref": "#/$defs/FeedbackVerdict"

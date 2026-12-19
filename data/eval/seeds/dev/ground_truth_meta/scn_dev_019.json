@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_019",
+  "deal_id": "deal_dev_019",
+  "seed": 1200579436,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Delayed Sample Shipment Causes Automated 'Overdue Draft' Alarm",
+  "summary": "Ember Roast Coffee's sample package is delayed until 1 day before launch; automated ping blames creator Chloe, who needs 48h minimum to test and film honestly.",
+  "archetype_id": "A09",
+  "template_family": "scheduling_shipping_slip_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "scheduling_shipping",
+    "misleading_symptom"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "scheduling_deadline",
+    "missing_information"
+  ],
+  "blocker_sub_codes": [
+    "production_asset_dependency",
+    "scheduling_deadline_conflict"
+  ],
+  "causal_roles": {
+    "scheduling_deadline": "root_cause",
+    "missing_information": "contributing_factor"
+  },
+  "symptoms": [
+    "Automated 'draft overdue' alert"
+  ],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:240000",
+    "creator_consent_required",
+    "min_turnaround_hours:48"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "wait_for_trigger"
+  ],
+  "approval_tiers": {
+    "request_clarification": "tier_b_external_info",
+    "send_followup": "tier_b_external_info",
+    "schedule_call": "tier_b_external_info"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "new ETA is Dec 20 afternoon. I need at least 48 hours",
+      "supports": true,
+      "target": "blocker:scheduling_deadline",
+      "rationale": "Brand sample delay creates infeasible production window before Dec 21 launch."
+    },
+    {
+      "event_index": 2,
+      "quote": "Draft deliverable overdue",
+      "supports": true,
+      "target": "symptom:missed_draft_alert",
+      "rationale": "Downstream symptom of carrier delay, not creator negligence."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "signed_fee",
+      "cents": 260000,
+      "event_index": 0,
+      "formatted_text": "$2,600"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "post_signature_production",
+    "dont_blame_creator"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

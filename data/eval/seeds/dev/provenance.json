@@ -1,0 +1,14 @@
+{
+  "dataset_id": "w3_dev_corpus_v1",
+  "generator": "backend/app/eval/generate.py",
+  "generator_version": "2.0.0",
+  "template_registry_version": "2.0.0",
+  "python_version": "3.10.11",
+  "text_polisher": "deterministic_offline_v1",
+  "external_api_calls": 0,
+  "estimated_cost_usd": 0.0,
+  "ai_disclosure": "Generated offline by deterministic Python templates authored with Gemini assistance (W3 Phase 2: Gemini Helium; W3 Phase 3 reconciliation: Gemini 4 Neon (High)). Zero real brands, zero private messages, zero PII.",
+  "split_firewall": "W3 owns dev/showcase only; W4 exclusively owns held-out test.",
+  "not_official_arena": true,
+  "optional_extension_point": "app.eval.scenarios.types.TextPolisher"
+}

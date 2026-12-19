@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_13",
+    "name": "Amara Diallo",
+    "niche": "wellness",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@amarabalance",
+        "followers": 204000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "brand_safety_strict": true,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_22",
+    "name": "Velvetline Hair",
+    "category": "haircare",
+    "contacts": [
+      {
+        "name": "Imogen Clark",
+        "email": "imogen@velvetline.example",
+        "role": "uk_marketing"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_051",
+    "creator_id": "creator_dev_13",
+    "brand_id": "brand_dev_22",
+    "title": "Velvetline Hair x Amara Diallo - Confirmed Recall Decline",
+    "stage": "closed_lost",
+    "status": "lost",
+    "value_cents": 460000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d51_1",
+          "description": "1 Instagram Reel",
+          "platform": "instagram",
+          "due_at": null,
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T10:00:00-05:00",
+    "updated_at": "2026-12-09T13:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_051_00",
+      "deal_id": "deal_dev_051",
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:imogen@velvetline.example",
+      "actor": "brand",
+      "raw_text": "We can do $4,600 for one Reel next month.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_051_01",
+      "deal_id": "deal_dev_051",
+      "occurred_at": "2026-12-09T13:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Their batch recall was confirmed this morning by regulators. Hard pass for me at any dollar amount — please decline respectfully.",
+      "metadata": {}
+    }
+  ]
+}

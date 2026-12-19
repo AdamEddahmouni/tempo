@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_03",
+    "name": "Elena Vance",
+    "niche": "home_decor",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@elenaspaces",
+        "followers": 195000
+      }
+    ],
+    "rate_floor_cents": 350000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "max_usage_days": 90
+    }
+  },
+  "brand": {
+    "id": "brand_dev_24",
+    "name": "Aurelia Homeware",
+    "category": "decor",
+    "contacts": [
+      {
+        "name": "Jonah Wright",
+        "email": "jonah@aureliahome.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_016",
+    "creator_id": "creator_dev_03",
+    "brand_id": "brand_dev_24",
+    "title": "Aurelia Homeware x Elena Vance - Ceramic Tableware",
+    "stage": "contract",
+    "status": "stalled",
+    "value_cents": 400000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d16_1",
+          "description": "1 Instagram Reel + carousel",
+          "platform": "instagram",
+          "due_at": "2027-01-31T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-08T09:00:00-05:00",
+    "updated_at": "2026-12-09T13:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_016_00",
+      "deal_id": "deal_dev_016",
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:jonah@aureliahome.example",
+      "actor": "brand",
+      "raw_text": "Sending over SOW for $4,000. Note Section 7: Brand may cancel at any point before final publication with no kill fee owed, and Creator must keep the post live for a minimum 180-day retention window.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_016_01",
+      "deal_id": "deal_dev_016",
+      "occurred_at": "2026-12-09T13:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I'm booking a daylight studio and prop florist — need a 50% kill fee once filming begins.",
+      "metadata": {}
+    }
+  ]
+}

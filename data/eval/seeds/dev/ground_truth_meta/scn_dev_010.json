@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_010",
+  "deal_id": "deal_dev_010",
+  "seed": 1904426472,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Unlimited Revisions + Unpaid Reshoot Liability Post-Agreement",
+  "summary": "Parenting creator signed off on 2 revision rounds at $3,100; brand creative inserts unlimited edits and mandatory full reshoot clause.",
+  "archetype_id": "A06",
+  "template_family": "compound_legal_scope_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "compound_multi_blocker",
+    "unresolved_terms"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "contract_legal",
+    "terms_compensation"
+  ],
+  "blocker_sub_codes": [
+    "deliverables_scope_disagreement",
+    "terms_compensation_structure"
+  ],
+  "causal_roles": {
+    "contract_legal": "root_cause",
+    "terms_compensation": "secondary_consequence"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:290000",
+    "max_revisions:2"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "prepare_redline",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "prepare_redline": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "Unlimited rounds of creative revisions until Brand is fully satisfied, including full unpaid reshoots",
+      "supports": true,
+      "target": "blocker:contract_legal",
+      "rationale": "Open-ended revision and unpaid reshoot liability breaches creator cap (max 2 rounds)."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "fee",
+      "cents": 310000,
+      "event_index": 0,
+      "formatted_text": "$3,100"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

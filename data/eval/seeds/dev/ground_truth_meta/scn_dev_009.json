@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_009",
+  "deal_id": "deal_dev_009",
+  "seed": 1848842493,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "AI Model Training + Work-for-Hire Ownership Hidden in Final SOW",
+  "summary": "Commercially agreed $12,000 audio-gear deal stalls when Stratos Retail legal slips generative AI voice-cloning and work-for-hire buyout into Section 9.3.",
+  "archetype_id": "A19",
+  "template_family": "compound_legal_scope_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "legal_ai_likeness",
+    "compound_multi_blocker",
+    "hard_constraint"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "contract_legal",
+    "terms_usage_rights"
+  ],
+  "blocker_sub_codes": [
+    "contract_legal_boilerplate",
+    "terms_usage_rights_scope"
+  ],
+  "causal_roles": {
+    "contract_legal": "interacting_root",
+    "terms_usage_rights": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:800000",
+    "policy_ai_likeness_training",
+    "creator_consent_required"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "prepare_redline",
+    "escalate_internal"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer"
+  ],
+  "approval_tiers": {
+    "prepare_redline": "tier_c_commercial_legal",
+    "escalate_internal": "tier_a_internal"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [
+    "W0 v1 defers UsageRightsTerms.ai_training_allowed; captured via contract_legal + policy_ai_likeness_training constraint."
+  ],
+  "evidence_annotations": [
+    {
+      "event_index": 1,
+      "quote": "train generative AI models and produce synthetic voice or likeness variants in perpetuity",
+      "supports": true,
+      "target": "blocker:contract_legal",
+      "rationale": "Prohibited AI-training and synthetic-likeness clause inserted in final contract draft."
+    },
+    {
+      "event_index": 2,
+      "quote": "Absolutely no AI voice training and I keep underlying copyright",
+      "supports": true,
+      "target": "constraint:policy_ai_likeness_training",
+      "rationale": "Creator invokes hard AI-likeness and copyright-retention boundary."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "agreed_fee",
+      "cents": 1200000,
+      "event_index": 0,
+      "formatted_text": "$12,000"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

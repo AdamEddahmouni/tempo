@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_051",
+  "seed": 189322164,
+  "split": "dev",
+  "template_family": "explicit_rejection_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "explicit_rejection"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_13",
+    "creator_name": "Amara Diallo",
+    "brand_id": "brand_dev_22",
+    "brand_name": "Velvetline Hair",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "deal_outcome",
+      "predicate": "creator_decision",
+      "true_value": "permanent_veto",
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Creator governs campaign participation and brand-safety comfort."
+    }
+  ],
+  "constraints": [
+    "creator_consent_required",
+    "policy_no_post_rejection_chase"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We can do $4,600 for one Reel next month."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-09T13:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Their batch recall was confirmed this morning by regulators. Hard pass for me at any dollar amount — please decline respectfully."
+    }
+  ],
+  "acceptable_actions": [
+    "decline_politely"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "counter_offer",
+    "propose_usage_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

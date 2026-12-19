@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_008",
+  "seed": 1359645309,
+  "split": "dev",
+  "template_family": "compound_rights_excl_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_02",
+    "creator_name": "Priya Nair",
+    "brand_id": "brand_dev_02",
+    "brand_name": "Verbena Skincare",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "exclusivity",
+      "predicate": "duration_days",
+      "true_value": 180,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Broad skincare 6-month lock blocks Bayside Skincare SPF renewal."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:250000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Bayside Skincare",
+    "exclusivity_max_days:30"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-06T11:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We envision a long-term ambassador vibe! For $3,300, can Priya include 9 months of paid social licensing and a 6-month skincare exclusivity clause starting at launch?"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-07T14:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Six months locks me out of my Bayside Skincare SPF renewal. Only willing to consider a 30-day serum-only SKU lock with separate paid-ad pricing."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

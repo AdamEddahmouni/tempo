@@ -8,7 +8,7 @@ from math import isclose
 from pydantic import AwareDatetime, Field, model_validator
 
 from app.domain.base import SCHEMA_VERSION, ContractModel, JsonValue
-from app.domain.context import DealState, EvidenceRef, PartyRole
+from app.domain.context import EvidenceRef, PartyRole
 
 
 class BlockerCode(str, Enum):
@@ -72,7 +72,7 @@ class DiagnosisResult(ContractModel):
     unknowns: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _ranking_and_primary(self) -> "DiagnosisResult":
+    def _ranking_and_primary(self) -> DiagnosisResult:
         confidences = [h.confidence for h in self.hypotheses]
         if confidences != sorted(confidences, reverse=True):
             raise ValueError("hypotheses must be sorted by descending confidence")
@@ -170,7 +170,7 @@ class ScoreComponent(ContractModel):
     contribution: float = Field(ge=0)
 
     @model_validator(mode="after")
-    def _contribution_is_product(self) -> "ScoreComponent":
+    def _contribution_is_product(self) -> ScoreComponent:
         if not isclose(self.contribution, self.normalized * self.weight, abs_tol=1e-6):
             raise ValueError("contribution must equal normalized * weight")
         return self
@@ -187,7 +187,7 @@ class ActionScore(ContractModel):
     )
 
     @model_validator(mode="after")
-    def _total_reconciles(self) -> "ActionScore":
+    def _total_reconciles(self) -> ActionScore:
         if self.components and not isclose(
             self.total, sum(c.contribution for c in self.components), abs_tol=0.01
         ):
@@ -215,7 +215,7 @@ class ObjectiveWeights(ContractModel):
     preference_fit: float = Field(ge=0, le=1)
 
     @model_validator(mode="after")
-    def _sums_to_one(self) -> "ObjectiveWeights":
+    def _sums_to_one(self) -> ObjectiveWeights:
         total = sum(self.model_dump().values())
         if not isclose(total, 1.0, abs_tol=1e-6):
             raise ValueError(f"objective weights must sum to 1, got {total}")
@@ -233,7 +233,7 @@ class RankingResult(ContractModel):
     weights_version: str = Field(min_length=1)
 
     @model_validator(mode="after")
-    def _ranking_consistency(self) -> "RankingResult":
+    def _ranking_consistency(self) -> RankingResult:
         totals = [score.total for score in self.ranked]
         if totals != sorted(totals, reverse=True):
             raise ValueError("ranked scores must be sorted by descending total")
@@ -306,7 +306,7 @@ class Decision(ContractModel):
     weights_version: str = "weights_v1"
 
     @model_validator(mode="after")
-    def _cross_references(self) -> "Decision":
+    def _cross_references(self) -> Decision:
         if self.engine_mode is not EngineMode.FULL and not self.degraded_reasons:
             raise ValueError("a degraded decision must state at least one reason")
         candidate_ids = {candidate.id for candidate in self.candidates}
@@ -352,7 +352,7 @@ class DecisionFeedback(ContractModel):
     context: dict[str, JsonValue] = Field(default_factory=dict)
 
     @model_validator(mode="after")
-    def _edit_requires_action(self) -> "DecisionFeedback":
+    def _edit_requires_action(self) -> DecisionFeedback:
         if self.verdict is FeedbackVerdict.EDIT and self.edited_action is None:
             raise ValueError("an edit feedback must include the edited action")
         if self.verdict is not FeedbackVerdict.EDIT and self.edited_action is not None:
@@ -395,7 +395,7 @@ class PreferenceSnapshot(ContractModel):
     updated_at: AwareDatetime
 
     @model_validator(mode="after")
-    def _updates_match_weights(self) -> "PreferenceSnapshot":
+    def _updates_match_weights(self) -> PreferenceSnapshot:
         available = self.weights.as_dict()
         for update in self.updates:
             if update.key not in available:

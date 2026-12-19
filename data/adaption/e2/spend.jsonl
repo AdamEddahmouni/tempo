@@ -1,0 +1,2 @@
+{"arm":"adapt_with_expand","dataset_id":"[redacted-id]","estimated_credits":2.0,"job_id":"dataset-[redacted-id]-1797670819214","job_kind":"adapt","ts":"2026-12-19T09:00:19.762800+00:00","worst_case_credits":2.0}
+{"arm":"invent","dataset_id":"[redacted-id]","estimated_credits":2.0,"job_id":"[redacted-id]","job_kind":"invent","ts":"2026-12-19T09:31:51.997445+00:00","worst_case_credits":2.0}

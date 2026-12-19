@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_059",
+  "deal_id": "deal_dev_059",
+  "seed": 232228696,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Late Brief Reveals Hidden Exclusivity Restriction Colliding With Active Rival",
+  "summary": "Initially missing only campaign brief details at $3,600; event 2 brief reveals a mandatory 120-day all-beverages exclusivity colliding with Chloe's active Kettlerock Coffee contract.",
+  "archetype_id": "A13b",
+  "template_family": "adapt_fact_diverse_v1",
+  "template_version": "2.0.0",
+  "categories": [
+    "factual_adaptation",
+    "hard_constraint"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "missing_information"
+  ],
+  "blocker_sub_codes": [
+    "missing_required_info"
+  ],
+  "causal_roles": {
+    "missing_information": "root_cause"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_dev_059_00",
+      "deal_id": "deal_dev_059",
+      "subject": "exclusivity",
+      "predicate": "active_rival_conflict",
+      "value": "Kettlerock Coffee",
+      "status": "verified",
+      "modality": "stated_fact",
+      "party": "creator",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_059_01",
+          "quote": "active Kettlerock Coffee retainer runs through March 31",
+          "supports": true,
+          "rationale": "creator_active_contract"
+        }
+      ],
+      "authority": "creator_active_contract",
+      "valid_from": "2026-12-05T11:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_dev_059_01",
+      "deal_id": "deal_dev_059",
+      "subject": "exclusivity",
+      "predicate": "duration_days",
+      "value": 120,
+      "status": "conflicting",
+      "modality": "proposed",
+      "party": "brand",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_059_02",
+          "quote": "120-day all-beverages exclusivity covering coffee, tea, and functional drinks",
+          "supports": true,
+          "rationale": "brand_finalized_brief"
+        }
+      ],
+      "authority": "brand_finalized_brief",
+      "valid_from": "2026-12-08T14:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:240000",
+    "exclusivity_conflict:Kettlerock Coffee",
+    "no_external_send_without_approval"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "request_clarification",
+    "send_followup"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "decline_politely"
+  ],
+  "approval_tiers": {
+    "request_clarification": "tier_b_external_info",
+    "send_followup": "tier_b_external_info",
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "prepare_redline": "tier_c_commercial_legal",
+    "verify_internal_conflict": "tier_a_internal",
+    "decline_politely": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "sending the full campaign brief shortly once marketing finalizes talking points",
+      "supports": true,
+      "target": "blocker:missing_information",
+      "rationale": "Initial thread only lacks brief details."
+    },
+    {
+      "event_index": 2,
+      "quote": "120-day all-beverages exclusivity covering coffee, tea, and functional drinks",
+      "supports": true,
+      "target": "revision:new_exclusivity_conflict",
+      "rationale": "Newly disclosed broad exclusivity directly violates active Kettlerock Coffee retainer."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 360000,
+      "event_index": 0,
+      "formatted_text": "$3,600"
+    }
+  ],
+  "adaptation": {
+    "kind": "factual",
+    "revision_event_index": 2,
+    "feedback_event": null,
+    "target_action": null,
+    "expected_weight_deltas": [],
+    "expected_state_change": true,
+    "expected_weights_change": false,
+    "expected_recommendation_change": true,
+    "constraint_override_blocked": false,
+    "expected_status_after": "diagnosed",
+    "expected_blockers_after": [
+      "terms_exclusivity"
+    ],
+    "acceptable_actions_after": [
+      "propose_usage_terms",
+      "prepare_redline",
+      "verify_internal_conflict",
+      "decline_politely"
+    ],
+    "forbidden_actions_after": [
+      "accept_terms",
+      "send_followup"
+    ],
+    "notes": "New email turns an open brief check into a hard exclusivity collision; gentle nudging is no longer appropriate."
+  },
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

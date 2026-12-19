@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_21",
+    "name": "Lucas Meyer",
+    "niche": "meal_prep",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@lucaspreps",
+        "followers": 221000
+      }
+    ],
+    "rate_floor_cents": 310000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_28",
+    "name": "Fernwood Pet",
+    "category": "pet_nutrition",
+    "contacts": [
+      {
+        "name": "Elena Cruz",
+        "email": "elena@fernwoodpet.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_003",
+    "creator_id": "creator_dev_21",
+    "brand_id": "brand_dev_28",
+    "title": "Fernwood Pet x Lucas Meyer - Fresh Bowl Series",
+    "stage": "proposal",
+    "status": "stalled",
+    "value_cents": 310000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d03_1",
+          "description": "1 TikTok video",
+          "platform": "tiktok",
+          "due_at": "2027-01-28T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "in-store displays and programmatic ads indefinitely",
+        "channels": [
+          "retail_display",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T11:00:00-05:00",
+    "updated_at": "2026-12-06T12:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_003_00",
+      "deal_id": "deal_dev_003",
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:elena@fernwoodpet.example",
+      "actor": "brand",
+      "raw_text": "Hi Sam, we'd like to book Lucas for $3,100 — also hoping our retail partner can loop the clip on end-cap store monitors and display banners continuously without renewal fees. Any chance we can finalize before Tuesday?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_003_01",
+      "deal_id": "deal_dev_003",
+      "occurred_at": "2026-12-06T12:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Lucas's organic floor is $3,100; retail monitor + display buyout needs a separate tiered fee and sunset window.",
+      "metadata": {}
+    }
+  ]
+}

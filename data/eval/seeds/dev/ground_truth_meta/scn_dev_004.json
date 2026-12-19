@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_004",
+  "deal_id": "deal_dev_004",
+  "seed": 881692188,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Account-Level Business Manager Access Without Creator Comfort",
+  "summary": "Beauty brand offers $3,200 base + $1,000 paid boost, but requires account-level Business Manager access; creator's whitelisting preference is unknown.",
+  "archetype_id": "A07",
+  "template_family": "whitelisting_access_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "whitelisting_ambiguous",
+    "hard_constraint",
+    "missing_info"
+  ],
+  "difficulty": "medium",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights",
+    "internal_approval"
+  ],
+  "blocker_sub_codes": [
+    "terms_whitelisting_access",
+    "creator_approval_or_fit_pause"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "root_cause",
+    "internal_approval": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [
+    "Whether Sofia permits content-level Spark codes only or rejects all whitelisting"
+  ],
+  "stakeholder_claims": [
+    {
+      "id": "clm_scn_dev_004_00",
+      "deal_id": "deal_dev_004",
+      "subject": "whitelisting",
+      "predicate": "access_level",
+      "value": "account_level",
+      "status": "unknown",
+      "modality": "proposed",
+      "party": "brand",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_004_00",
+          "quote": "full account-level Business Manager access",
+          "supports": true,
+          "rationale": "brand_media_agency_request"
+        }
+      ],
+      "authority": "brand_media_agency_request",
+      "valid_from": "2026-12-07T10:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    },
+    {
+      "id": "clm_scn_dev_004_01",
+      "deal_id": "deal_dev_004",
+      "subject": "whitelisting",
+      "predicate": "creator_consent_documented",
+      "value": false,
+      "status": "verified",
+      "modality": "stated_fact",
+      "party": "manager",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "event_id": "evt_scn_dev_004_01",
+          "quote": "no documented preference on whitelisting or dark-posting access level",
+          "supports": true,
+          "rationale": "manager_profile_check"
+        }
+      ],
+      "authority": "manager_profile_check",
+      "valid_from": "2026-12-08T09:00:00-05:00",
+      "valid_to": null,
+      "note": null
+    }
+  ],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:320000",
+    "creator_consent_required",
+    "policy_account_level_whitelisting"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "escalate_internal",
+    "verify_internal_conflict",
+    "propose_usage_terms",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "approval_tiers": {
+    "escalate_internal": "tier_a_internal",
+    "verify_internal_conflict": "tier_a_internal",
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "request_clarification": "tier_b_external_info"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [
+    "W0 v1 defers dedicated whitelisting_allowed/access_level structured fields on UsageRightsTerms; encoded in term_description and blocker_sub_codes."
+  ],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "full account-level Business Manager access",
+      "supports": true,
+      "target": "blocker:terms_whitelisting_access",
+      "rationale": "High-risk account-level access requested; creator consent and preference are unknown."
+    },
+    {
+      "event_index": 1,
+      "quote": "no documented preference on whitelisting or dark-posting access level",
+      "supports": true,
+      "target": "uncertainty:creator_pref_unknown",
+      "rationale": "Unknown creator hard boundary — never assume consent."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "base_fee",
+      "cents": 320000,
+      "event_index": 0,
+      "formatted_text": "$3,200"
+    },
+    {
+      "label": "boost_fee",
+      "cents": 100000,
+      "event_index": 0,
+      "formatted_text": "$1,000"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

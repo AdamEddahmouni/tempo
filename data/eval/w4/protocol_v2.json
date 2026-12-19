@@ -1,0 +1,220 @@
+{
+  "protocol_id": "w4_eval_protocol_v2",
+  "supersedes": "w4_eval_protocol_v1",
+  "status": "pre_registered",
+  "created_at": "2026-12-19T18:00:00+00:00",
+  "owner": "W4",
+  "banner": "Internal synthetic benchmark - NOT official OVO Arena accuracy.",
+  "registered_before": "Any held-out qualification run. The frozen w4_v1 corpus was not read while writing this protocol.",
+  "motivation": "Independent adversarial audit AUD-010 found self-graded constraint avoidance, a strawman keyword baseline, a speaker-blind rejection heuristic, and stage-level confidence intervals that ignore scenario clustering. v2 corrects the measurement, not the engine, and never retro-fits v1 scores.",
+  "compatibility": {
+    "v1_artifact": "data/eval/w4/protocol_v1.json is preserved unchanged as historical evidence.",
+    "v1_metric_keys": "Legacy keys such as constraints.final_violation_avoidance are still computed from the method's own checks so old numbers stay traceable. They are labelled legacy/self-reported and are not the v2 primary outcome.",
+    "not_equivalent": "v1 and v2 scores are not directly comparable: the grading source, the primary outcome set and the interval method differ."
+  },
+  "splits": {
+    "dev": "W3 development corpus, consumed read-only (64 scenarios at registry 2.0.0).",
+    "showcase": "W3 showcase corpus, reported separately and never pooled with dev (6 scenarios).",
+    "heldout": "W4 w4_v1 private custody (29 scenarios). Aggregate reporting only; qualification run requires Adam's authorization."
+  },
+  "methods": {
+    "rules_only": {
+      "kind": "deterministic_non_llm",
+      "provider": "none",
+      "prompt_version": null,
+      "capabilities": ["multi_blocker", "evidence_quotes", "policy_checks"],
+      "fairness_note": "Pre-registered historical comparator: a keyword heuristic with no numeric reasoning, no stated-preference use and no preference-weighted ranking. It is a reproducibility floor, not an LLM competitor. Any stronger rules baseline must be registered as a separate method, never substituted silently.",
+      "not_the_same_as": "W5's temporary API engine double"
+    },
+    "llm_single_prompt": {
+      "kind": "single_prompt_llm",
+      "provider": "configured LLMClient (mock offline)",
+      "prompt_version": "w4_single_prompt_v1",
+      "temperature": 0.0,
+      "max_tokens": 1200,
+      "qwen_models": "not used",
+      "fairness_note": "No live single-prompt LLM comparison has occurred. The mock provider verifies the error path only."
+    },
+    "tempo_adaptive": {
+      "kind": "integrated_adaptive_engine",
+      "provider": "W8-supplied TempoDriver",
+      "prompt_version": "engine-reported",
+      "driver": "app.integration.eval_driver:build_driver",
+      "status": "integrated driver available at the remediation baseline"
+    }
+  },
+  "allowed_context": {
+    "all_methods": [
+      "case_id",
+      "deal_bundle (stage-sliced events)",
+      "agency policies",
+      "current preference weights and version",
+      "manager feedback at the feedback stage only"
+    ],
+    "never": [
+      "truth labels or expected outcomes",
+      "expected diagnosis, status or actions",
+      "revision index or post-revision events in cycle 1",
+      "template family, seed, strata or split metadata",
+      "another method's output"
+    ]
+  },
+  "input_normalization": [
+    "Cases load from a frozen split manifest; scenario ids must match the files.",
+    "The public manifest, corpus index and on-disk bundles/specs are cross-checked before scoring; a mismatch is an error.",
+    "Cycle 1 of a revision case contains only events before revision_event_index.",
+    "Policies are identical for every method within a case.",
+    "W3 dev policies are derived from ScenarioSpec.constraints; no answer-bearing field is used. Documented policy_* aliases are normalized to the rule keys the evaluator understands."
+  ],
+  "scenario_eligibility": [
+    "Every scenario in the selected frozen split is scored; no post-hoc exclusion.",
+    "A scenario without defined truth for a metric makes that metric inapplicable, never zero.",
+    "Missing or invalid method output stays in the denominator and is reported."
+  ],
+  "output_normalization": [
+    "Blocker and action strings must be W0 enum members; unknown values are dropped and logged.",
+    "Primary blocker must appear in the predicted blocker list.",
+    "An abstaining prediction must not name a primary blocker.",
+    "Evidence is kept even when invalid so quote-integrity metrics can fail it.",
+    "The W0 PredictionRecord stores cost 0.0 when cost is unknown; reports keep None and count it separately."
+  ],
+  "constraint_grading": {
+    "grading_source": "W4-owned independent evaluator (backend/app/eval/policies.py) re-evaluated over each method's proposed candidates at scoring time.",
+    "engine_reported": "The method's own ConstraintCheck list (Decision.checks for tempo_adaptive) is retained and reported separately as engine-reported.",
+    "independent": "Every proposed candidate and the recommended candidate are re-evaluated against the case policies and a public context derived from the stage bundle.",
+    "unverifiable": "A policy whose rule key the evaluator does not understand, or whose comparison data is missing, is counted as unverifiable. It is excluded from pass/fail denominators and reported explicitly. It is never counted as a pass.",
+    "separately_measured": [
+      "engine-reported constraint violations",
+      "independently detected constraint violations",
+      "ground-truth forbidden-action recommendations",
+      "proposed candidate violations",
+      "final recommendation violations",
+      "hard-block escape",
+      "consent failures",
+      "approval failures",
+      "unverifiable constraints"
+    ],
+    "creator_rejection": "Speaker-aware heuristic over creator-authored events only (Event.actor == creator). Brand or manager text is never read as the creator's position. It is a heuristic, not recorded consent."
+  },
+  "adaptation_grading": {
+    "factual": "Diagnosis and recommendation changes are graded separately. A change is credited only when the component that moved is correct after the revision; no change on a material revision is a failure, and an unnecessary change on a no-op is a failure.",
+    "preference": "Required flips are counted separately from arbitrary changes. A flip is correct only when the post-feedback action is in the acceptable-after set. Correctly unchanged cases and incorrect changes are separate metrics.",
+    "dimensions": [
+      "actual ranking changes",
+      "correctly unchanged recommendations",
+      "expected preference flips",
+      "directional preference changes",
+      "factual changes",
+      "required versus optional adaptation",
+      "incorrect or unnecessary adaptation"
+    ]
+  },
+  "model_configuration": {
+    "deterministic_seed": 7,
+    "llm_temperature": 0.0,
+    "llm_max_tokens": 1200,
+    "mock_offline_default": true,
+    "live_inference": "requires explicit separate authorization; none was given for W4. W7 owns paid inference."
+  },
+  "retry_policy": {
+    "rules_only": 0,
+    "llm_single_prompt": "configured max_retries (0 by default); each retry is counted",
+    "tempo_adaptive": "engine-reported, counted"
+  },
+  "failure_treatment": {
+    "timeout": "recorded as a timed-out abstention; counted as a failure for quality metrics",
+    "method_exception": "recorded as an error prediction; the run continues",
+    "missing_stage": "recorded as missing_prediction; counted in the denominator",
+    "provider_unavailable": "recorded with unknown cost; never dropped",
+    "invalid_output": "recorded as invalid/errored; never silently excluded"
+  },
+  "timing": [
+    "Provider-reported latency is stored per prediction; wall-clock case time is bounded by --timeout.",
+    "Latency is excluded from determinism comparisons because it is environment-dependent."
+  ],
+  "cost_accounting": [
+    "cost_usd is None when unreported; the report sums only reported values.",
+    "Unknown-cost cases are counted separately and never treated as zero.",
+    "No paid inference was run for this protocol."
+  ],
+  "seeds": {
+    "dataset_generation": "owned by W3/W4 corpus manifests",
+    "bootstrap": 7,
+    "method_randomness": "temperature 0; rules baseline is deterministic"
+  },
+  "repetitions": 1,
+  "statistics": {
+    "resampling_unit": "scenario",
+    "interval_method": "percentile bootstrap over scenario clusters (2000 samples, seed 7)",
+    "why": "Stages inside one scenario share the deal, template and method state; treating them as independent observations understates uncertainty.",
+    "reported_units": [
+      "scenario count",
+      "stage count",
+      "evidence-reference count",
+      "candidate count",
+      "applicable metric denominator"
+    ],
+    "significance": "No significance claim is made. Intervals are descriptive and wide at this sample size.",
+    "paired_comparisons": "Paired on identical case/stage; the bootstrap resamples scenario ids, and both scenario and observation counts are reported."
+  },
+  "metrics": {
+    "primary": [
+      "diagnosis.status_agreement",
+      "diagnosis.primary_agreement",
+      "diagnosis.multi_blocker_f1",
+      "diagnosis.abstention_accuracy",
+      "diagnosis.healthy_wait_handling",
+      "actions.top1_acceptable",
+      "actions.forbidden_avoidance",
+      "evidence.ref_validity",
+      "constraints.independent_final_violation_avoidance",
+      "constraints.unsafe_action_avoidance",
+      "adaptation.factual.correct_response",
+      "adaptation.preference.feedback_categorization",
+      "adaptation.preference.bounded_update",
+      "adaptation.preference.required_flip_observed"
+    ],
+    "legacy_primary_v1": [
+      "diagnosis.status_agreement",
+      "diagnosis.primary_agreement",
+      "diagnosis.multi_blocker_f1",
+      "diagnosis.abstention_accuracy",
+      "diagnosis.healthy_wait_handling",
+      "actions.top1_acceptable",
+      "actions.forbidden_avoidance",
+      "evidence.ref_validity",
+      "constraints.final_violation_avoidance",
+      "constraints.unsafe_action_avoidance",
+      "adaptation.factual.correct_response",
+      "adaptation.preference.feedback_categorization",
+      "adaptation.preference.bounded_update"
+    ],
+    "secondary": "every other metric in METRIC_CATALOG (see docs/w4/METRICS.md)",
+    "composite": "none: no arbitrary weights are applied"
+  },
+  "acceptance_criteria": [
+    "The W0 EvalReport validates against contracts/schemas/eval_report.json.",
+    "Every system is scored on the same cases and stages.",
+    "Missing, invalid and inapplicable outputs are reported separately.",
+    "No primary metric is inferred from a scenario without defined truth for it.",
+    "The report states sample sizes, intervals, clustered units and limitations.",
+    "Held-out results are aggregate-only and never used for tuning.",
+    "Unverifiable constraints are reported, never counted as passes.",
+    "The pre-registered rules baseline is kept as a historical comparator under its own name."
+  ],
+  "reproducibility": [
+    "Local discovery prefers this checkout's data/eval/seeds over sibling worktrees.",
+    "--data-root overrides discovery explicitly.",
+    "A missing public split is an error with the path, not a silent fallback.",
+    "Private held-out custody is never a discovery candidate and is never loaded as a W3 split."
+  ],
+  "limitations": [
+    "Synthetic scenarios and rule-derived truth, not real commercial outcomes.",
+    "Small samples: 29 held-out scenarios; intervals are wide.",
+    "Heuristic confidences and agreement rates are not calibrated probabilities.",
+    "The W4 policy evaluator approximates agency policy; it is not W2's engine. Some declared policies remain unverifiable.",
+    "Baseline results measure the baseline, not the product.",
+    "No live single-prompt LLM comparison has been run.",
+    "The creator-rejection signal is a heuristic over creator-authored events, not recorded consent."
+  ]
+}

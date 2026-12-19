@@ -1,0 +1,51 @@
+{
+  "dataset_id": "w3_showcase_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true,
+  "split": "dev",
+  "total_scenarios": 6,
+  "v1_compliant_count": 6,
+  "pending_w0_contract_count": 0,
+  "expected_status_counts": {
+    "diagnosed": 5,
+    "insufficient_evidence": 1
+  },
+  "blocker_counts": {
+    "contract_legal": 1,
+    "terms_compensation": 1,
+    "terms_exclusivity": 2,
+    "terms_usage_rights": 5
+  },
+  "action_counts": {
+    "abstain_gather_evidence": 1,
+    "accept_terms": 1,
+    "counter_offer": 4,
+    "decline_politely": 1,
+    "escalate_internal": 1,
+    "propose_usage_terms": 5,
+    "request_clarification": 1,
+    "schedule_call": 3,
+    "send_followup": 1,
+    "wait_for_trigger": 1
+  },
+  "factual_adaptation_ids": [
+    "scn_show_003"
+  ],
+  "preference_adaptation_ids": [
+    "scn_show_004"
+  ],
+  "noop_adaptation_ids": [],
+  "feedback_noop_ids": [],
+  "v1_scenario_ids": [
+    "scn_show_001",
+    "scn_show_002",
+    "scn_show_003",
+    "scn_show_004",
+    "scn_show_005",
+    "scn_show_006"
+  ],
+  "pending_scenario_ids": [],
+  "full_corpus_sha256": "650d37b8af33baeadf6495c9af2a0e1c6736d5f9c87b0851942b851484984c8f",
+  "v1_manifest_sha256": "650d37b8af33baeadf6495c9af2a0e1c6736d5f9c87b0851942b851484984c8f",
+  "hash_algorithm": "sha256(canonical_json(sorted_scenario_payloads))"
+}

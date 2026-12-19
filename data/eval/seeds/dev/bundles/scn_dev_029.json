@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_19",
+    "name": "Owen Gallagher",
+    "niche": "camping",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@owensummits",
+        "followers": 198000
+      }
+    ],
+    "rate_floor_cents": 380000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "prefers_async_email": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_01",
+    "name": "Keystone Audio",
+    "category": "audio_accessories",
+    "contacts": [
+      {
+        "name": "Tessa Lin",
+        "email": "tessa@keystoneaudio.example",
+        "role": "marketing_manager"
+      },
+      {
+        "name": "Victor Cho",
+        "email": "legal@keystoneaudio.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_029",
+    "creator_id": "creator_dev_19",
+    "brand_id": "brand_dev_01",
+    "title": "Keystone Audio x Owen Gallagher - Camp Speaker",
+    "stage": "contract",
+    "status": "at_risk",
+    "value_cents": 510000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d29_1",
+          "description": "1 YouTube video",
+          "platform": "youtube",
+          "due_at": "2027-02-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T10:00:00-05:00",
+    "updated_at": "2026-12-07T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_029_00",
+      "deal_id": "deal_dev_029",
+      "occurred_at": "2026-12-04T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:tessa@keystoneaudio.example",
+      "actor": "brand",
+      "raw_text": "Great news — legal verbally told me your $5,100 deal and Cobalt Hydration carve-out are totally fine!",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_029_01",
+      "deal_id": "deal_dev_029",
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:legal@keystoneaudio.example",
+      "actor": "brand",
+      "raw_text": "Legal review note: We cannot grant any beverage/hydration carve-out for the 60-day launch window.",
+      "metadata": {}
+    }
+  ]
+}

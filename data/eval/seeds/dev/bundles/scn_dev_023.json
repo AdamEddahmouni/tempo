@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_09",
+    "name": "Omar Haddad",
+    "niche": "productivity",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@omarflows",
+        "followers": 142000
+      }
+    ],
+    "rate_floor_cents": 300000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_18",
+    "name": "Breezeway Sleep",
+    "category": "mattress_home",
+    "contacts": [
+      {
+        "name": "Gina Rossi",
+        "email": "gina@breezeway.example",
+        "role": "marketing_lead"
+      },
+      {
+        "name": "AP Desk",
+        "email": "ap@breezeway.example",
+        "role": "accounts_payable"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_023",
+    "creator_id": "creator_dev_09",
+    "brand_id": "brand_dev_18",
+    "title": "Breezeway Sleep x Omar Haddad - Night Routine YouTube",
+    "stage": "proposal",
+    "status": "stalled",
+    "value_cents": 340000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d23_1",
+          "description": "1 YouTube integration",
+          "platform": "youtube",
+          "due_at": "2027-02-02T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-04T11:00:00-05:00",
+    "updated_at": "2026-12-07T16:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_023_00",
+      "deal_id": "deal_dev_023",
+      "occurred_at": "2026-12-04T11:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:gina@breezeway.example",
+      "actor": "brand",
+      "raw_text": "We want to book Omar at $3,400! Just submitted the budget transfer request to our CFO office — they review campaign spend every Wednesday.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_023_01",
+      "deal_id": "deal_dev_023",
+      "occurred_at": "2026-12-07T16:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:manager",
+      "actor": "manager",
+      "raw_text": "Note: today is Monday; CFO batch runs Wednesday Dec 9.",
+      "metadata": {}
+    }
+  ]
+}

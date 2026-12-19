@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_06",
+    "name": "Tariq Hassan",
+    "niche": "travel",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@tariqroams",
+        "followers": 260000
+      }
+    ],
+    "rate_floor_cents": 500000,
+    "stated_preferences": {
+      "single_integration_floor_cents": 320000,
+      "requires_paid_media_compensation": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_06",
+    "name": "Compass Luggage",
+    "category": "travel_gear",
+    "contacts": [
+      {
+        "name": "Rachel Kim",
+        "email": "rachel@compassluggage.example",
+        "role": "brand_partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_017",
+    "creator_id": "creator_dev_06",
+    "brand_id": "brand_dev_06",
+    "title": "Compass Luggage x Tariq Hassan - Carry-On Drop",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 350000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d17_1",
+          "description": "2 YouTube integrations + 2 Shorts",
+          "platform": "youtube",
+          "due_at": "2027-02-10T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-08T09:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_017_00",
+      "deal_id": "deal_dev_017",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Tariq's rate for 2 YouTube integrations plus 2 Shorts is $5,000 organic.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_017_01",
+      "deal_id": "deal_dev_017",
+      "occurred_at": "2026-12-07T14:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:rachel@compassluggage.example",
+      "actor": "brand",
+      "raw_text": "Finance locked the Q1 travel pool — we're strictly capped at $3,500, not a penny more. We'd still love to partner with Tariq if there's any structure that fits.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_017_02",
+      "deal_id": "deal_dev_017",
+      "occurred_at": "2026-12-08T09:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I can't do 2 integrations + 2 Shorts for $3,500, but 1 integration + 1 Short organic works cleanly at $3,500.",
+      "metadata": {}
+    }
+  ]
+}

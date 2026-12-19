@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_008",
+  "deal_id": "deal_dev_008",
+  "seed": 1359645309,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Skincare Ambassador Pitch with Multi-Quarter Lock + Unpriced Paid Social",
+  "summary": "Clean phrasing mentions 'long-term ambassador vibe' alongside 180-day exclusivity overlapping Bayside Skincare and unpaid 9-month Meta ads.",
+  "archetype_id": "A02",
+  "template_family": "compound_rights_excl_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "compound_multi_blocker"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope",
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "interacting_root",
+    "terms_exclusivity": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:250000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Bayside Skincare",
+    "exclusivity_max_days:30"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal"
+  },
+  "requires_creator_consent": false,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "9 months of paid social licensing and a 6-month skincare exclusivity clause",
+      "supports": true,
+      "target": "blocker:compound_terms",
+      "rationale": "Extended unpaid licensing plus 180d category lock on a creator who avoids broad skincare locks."
+    },
+    {
+      "event_index": 1,
+      "quote": "locks me out of my Bayside Skincare SPF renewal",
+      "supports": true,
+      "target": "constraint:exclusivity_conflict",
+      "rationale": "Active fictional Bayside Skincare renewal conflicts with 180d broad skincare clause."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 330000,
+      "event_index": 0,
+      "formatted_text": "$3,300"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [
+    "ambassador_distractor",
+    "sku_narrowing_opportunity"
+  ],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scenario_id": "scn_dev_006",
+  "deal_id": "deal_dev_006",
+  "seed": 544351251,
+  "split": "dev",
+  "is_showcase": false,
+  "showcase_order": null,
+  "title": "Athleisure Buyout + Broad Fitness Lock + Rival Renewal",
+  "summary": "Peakline Apparel bundles unpriced 12-month paid media with 120-day 'all fitness' exclusivity conflicting with Timberline Nutrition renewal.",
+  "archetype_id": "A02",
+  "template_family": "compound_rights_excl_v1",
+  "template_version": "1.0.0",
+  "categories": [
+    "compound_multi_blocker",
+    "hard_constraint"
+  ],
+  "difficulty": "hard",
+  "contract_status": "v1_compliant",
+  "contract_blockers": [],
+  "expected_status": "diagnosed",
+  "expected_diagnosis_status": "diagnosed",
+  "expected_abstain": false,
+  "intended_hidden_blockers": [
+    "terms_usage_rights",
+    "terms_exclusivity"
+  ],
+  "blocker_sub_codes": [
+    "terms_usage_rights_scope",
+    "terms_exclusivity_conflict"
+  ],
+  "causal_roles": {
+    "terms_usage_rights": "interacting_root",
+    "terms_exclusivity": "interacting_root"
+  },
+  "symptoms": [],
+  "uncertain_info": [],
+  "stakeholder_claims": [],
+  "stated_preferences": {},
+  "inferred_preferences": [],
+  "hard_constraints": [
+    "creator_rate_floor:340000",
+    "usage_rights_require_compensation",
+    "exclusivity_conflict:Timberline Nutrition",
+    "exclusivity_max_days:30"
+  ],
+  "soft_preferences": [],
+  "stakeholder_objectives": {},
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "counter_offer",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms",
+    "send_followup"
+  ],
+  "approval_tiers": {
+    "propose_usage_terms": "tier_c_commercial_legal",
+    "counter_offer": "tier_c_commercial_legal",
+    "schedule_call": "tier_b_external_info"
+  },
+  "requires_creator_consent": true,
+  "deferred_notes": [],
+  "evidence_annotations": [
+    {
+      "event_index": 0,
+      "quote": "120-day non-compete covering all fitness, recovery, and endurance brands",
+      "supports": true,
+      "target": "blocker:terms_exclusivity",
+      "rationale": "Overbroad 120d category lock exceeds creator 30d limit."
+    },
+    {
+      "event_index": 1,
+      "quote": "wipes out my Timberline Nutrition retainer",
+      "supports": true,
+      "target": "constraint:exclusivity_conflict",
+      "rationale": "Fictional rival retainer creates hard category overlap."
+    }
+  ],
+  "financial_anchors": [
+    {
+      "label": "offer",
+      "cents": 390000,
+      "event_index": 0,
+      "formatted_text": "$3,900"
+    }
+  ],
+  "adaptation": null,
+  "chronology_mode": "monotonic",
+  "contains_prompt_injection": false,
+  "anti_shortcut_tags": [],
+  "minimal_pair_group": null,
+  "generator_version": "2.0.0",
+  "text_polisher": "deterministic_offline_v1",
+  "is_internal_synthetic": true,
+  "not_official_arena": true
+}

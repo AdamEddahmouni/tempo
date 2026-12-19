@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T20:10:00-05:00",
+  "updated_at": "2026-12-19T01:00:00-05:00",
   "project": "Adaptive Deal Intelligence",
   "competition": "OVO Hack 48 - Track 3",
   "coordination_note": "W0 is complete. W1-W10 are independently assignable. Dependencies below are task-level; a workstream does not need another workstream fully finished to start.",
@@ -352,10 +352,18 @@
     },
     {
       "id": "W8",
-      "name": "Independent security, quality and reliability verification",
+      "name": "System integration, security, quality assurance and end-to-end qualification",
       "status": "ready",
       "depends_on": ["W0"],
-      "owns": ["backend/tests/security/**", "docs/QA.md"],
+      "owns": [
+        "backend/app/integration/**",
+        "backend/app/inference.py",
+        "backend/tests/integration/**",
+        "backend/scripts/w8_showcase.py",
+        "docs/w8/**",
+        "backend/tests/security/**",
+        "docs/QA.md"
+      ],
       "preserves": ["all contracts"],
       "entry_tasks": [
         {
@@ -372,16 +380,34 @@
           "id": "W8-T3",
           "deliverable": "End-to-end reliability review against the acceptance criteria",
           "depends_on": ["W5-T3", "W6-T3"]
+        },
+        {
+          "id": "W8-T4",
+          "deliverable": "Integrate W1, W2, W3, W4(public), W5, W6 and W7 into one coherent application behind the W0 protocol",
+          "depends_on": ["W1-T4", "W2-T4", "W3-T3", "W5-T3", "W6-T3", "W7-T1"]
+        },
+        {
+          "id": "W8-T5",
+          "deliverable": "Cross-workstream qualification suite, policy coverage audit and W4 evaluation driver",
+          "depends_on": ["W8-T4", "W4-T3"]
+        },
+        {
+          "id": "W8-T6",
+          "deliverable": "Explicit inference modes (rules-only default, labelled mock, opt-in model-assisted) with paid-call prevention",
+          "depends_on": ["W7-T1"]
         }
       ],
       "acceptance": [
         "No secrets or personal contact data in tracked files",
         "Malformed model output cannot crash the pipeline",
-        "Findings are reported with evidence and severity"
+        "Findings are reported with evidence and severity",
+        "One coherent application runs from the integrated branch and every public quote is verbatim",
+        "Every supported policy is proven end to end or explicitly reported as unsupported",
+        "No paid inference can happen without an explicit model_assisted opt-in"
       ],
-      "estimated_effort_hours": 4,
-      "required_capabilities": ["security review", "adversarial testing"],
-      "handoff": "File findings; owners fix in their own workstreams."
+      "estimated_effort_hours": 14,
+      "required_capabilities": ["system integration", "security review", "adversarial testing", "evaluation rigor"],
+      "handoff": "Publish docs/w8 (integration matrix, reconciliation, verification, risks, runbook, W4 and W10 handoffs); file findings for owning workstreams."
     },
     {
       "id": "W9",

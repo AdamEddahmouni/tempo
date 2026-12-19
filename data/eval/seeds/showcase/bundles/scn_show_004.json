@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_show_lina",
+    "name": "Lina Zhou",
+    "niche": "home_design",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@linainterior",
+        "followers": 164000
+      }
+    ],
+    "rate_floor_cents": 320000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "prefers_async_email": true
+    }
+  },
+  "brand": {
+    "id": "brand_show_bramble",
+    "name": "Bramble Home",
+    "category": "home_goods",
+    "contacts": [
+      {
+        "name": "Greg Moss",
+        "email": "greg@bramblehome.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_show_004",
+    "creator_id": "creator_show_lina",
+    "brand_id": "brand_show_bramble",
+    "title": "Bramble Home x Lina Zhou - Spring Entryway Refresh",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 360000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_s4_1",
+          "description": "2 TikTok videos",
+          "platform": "tiktok",
+          "due_at": "2027-02-10T17:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "90 days organic + optional paid boost",
+        "channels": [
+          "tiktok",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 40000,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-06T10:00:00-05:00",
+    "updated_at": "2026-12-13T09:15:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_show_004_00",
+      "deal_id": "deal_show_004",
+      "occurred_at": "2026-12-06T10:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:greg@bramblehome.example",
+      "actor": "brand",
+      "raw_text": "Hi Sam, Bramble Home can do $3,200 base plus $400 for 90-day Spark boosting on two TikToks. Open to adjusting the window if your team wants something tighter.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_004_01",
+      "deal_id": "deal_show_004",
+      "occurred_at": "2026-12-09T11:30:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Thanks Greg! Sharing with Lina and checking whether she prefers a 60-day boost cap or keeping 90 days with a paid renewal option.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_004_02",
+      "deal_id": "deal_show_004",
+      "occurred_at": "2026-12-13T09:15:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "Either 60 days or 90 days works at that fee — I'd rather get it resolved smoothly via email without a long back-and-forth.",
+      "metadata": {}
+    }
+  ]
+}

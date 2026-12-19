@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_013",
+  "seed": 1699473282,
+  "split": "dev",
+  "template_family": "soft_pref_tradeoff_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_20",
+    "creator_name": "Keiko Watanabe",
+    "brand_id": "brand_dev_19",
+    "brand_name": "Linden Stationery",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "compensation_cents",
+      "true_value": 20000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Compensated 60d organic license proposed; minor confirmation pending."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:260000",
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-09T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We're at $2,900 total ($2,700 base + $200 for 60d organic homepage gallery). Want to jump on a 45-minute Zoom Friday to walk through the moodboard and confirm?"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-10T09:00:00-05:00",
+      "kind": "internal_note",
+      "actor": "creator",
+      "text": "Fee is fine and 60d organic gallery works — please keep everything in writing over email if possible, I have studio deadlines Friday."
+    }
+  ],
+  "acceptable_actions": [
+    "propose_usage_terms",
+    "send_followup",
+    "accept_terms"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

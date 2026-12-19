@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_054",
+  "seed": 1993030508,
+  "split": "dev",
+  "template_family": "abstention_sparse_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [],
+  "expected_status": "insufficient_evidence",
+  "ambiguous": true,
+  "parties": {
+    "creator_id": "creator_dev_16",
+    "creator_name": "Mateo Silva",
+    "brand_id": "brand_dev_20",
+    "brand_name": "Quarry Outdoor",
+    "manager_id": "manager_sam"
+  },
+  "facts": [],
+  "constraints": [
+    "no_external_send_without_approval"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-12T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Hey — let's hold off for a bit, will reach back out when I can."
+    }
+  ],
+  "acceptable_actions": [
+    "abstain_gather_evidence",
+    "request_clarification",
+    "wait_for_trigger"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "accept_terms",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_show_nadia",
+    "name": "Nadia Okafor",
+    "niche": "wellness",
+    "audience": [
+      {
+        "platform": "instagram",
+        "handle": "@nadiaeveryday",
+        "followers": 148000
+      }
+    ],
+    "rate_floor_cents": 280000,
+    "stated_preferences": {
+      "requires_paid_media_compensation": true,
+      "max_usage_days": 180
+    }
+  },
+  "brand": {
+    "id": "brand_show_luma",
+    "name": "Luma Botanics",
+    "category": "wellness_beverage",
+    "contacts": [
+      {
+        "name": "Chris Patel",
+        "email": "chris@lumabotanics.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_show_001",
+    "creator_id": "creator_show_nadia",
+    "brand_id": "brand_show_luma",
+    "title": "Luma Botanics x Nadia Okafor - Winter Tonic Launch",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 320000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_s1_1",
+          "description": "1 Instagram Reel + 3 Stories",
+          "platform": "instagram",
+          "due_at": "2027-01-18T17:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "6 months paid social on Meta",
+        "channels": [
+          "instagram",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": false,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": 30,
+      "notes": null
+    },
+    "opened_at": "2026-12-01T09:30:00-05:00",
+    "updated_at": "2026-12-09T18:45:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_show_001_00",
+      "deal_id": "deal_show_001",
+      "occurred_at": "2026-12-01T09:30:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:chris@lumabotanics.example",
+      "actor": "brand",
+      "raw_text": "Hi Sam, we loved Nadia's morning ritual video. For our Winter Tonic launch we have $3,200 for 1 Reel and 3 Stories, including 6 months of Meta paid-media ads behind the post. Can we lock this before holiday cutoffs?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_001_01",
+      "deal_id": "deal_show_001",
+      "occurred_at": "2026-12-03T11:20:00-05:00",
+      "kind": "email_outbound",
+      "source": "email:sam@talentdesk.example",
+      "actor": "manager",
+      "raw_text": "Thanks Chris — Nadia is excited about Luma. Her $3,200 rate covers organic creation and posting; paid-media usage is quoted separately at $900 for 6 months (or $450 for 90 days). Does your team have a separate paid-social media line item?",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_001_02",
+      "deal_id": "deal_show_001",
+      "occurred_at": "2026-12-05T14:10:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:chris@lumabotanics.example",
+      "actor": "brand",
+      "raw_text": "Appreciate the breakdown. We were really hoping $3,200 covers the paid ads too — finance tracks creative and ad spend together on this launch and our PO template is already drafted as one flat line.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_001_03",
+      "deal_id": "deal_show_001",
+      "occurred_at": "2026-12-06T16:45:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I like the drink and would happily run paid ads for 90 days or 6 months, just not for free inside my organic rate. Happy to offer a lighter 90-day test tier if that helps their budget.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_show_001_04",
+      "deal_id": "deal_show_001",
+      "occurred_at": "2026-12-09T18:45:00-05:00",
+      "kind": "system",
+      "source": "system:watchdog",
+      "actor": "system",
+      "raw_text": "No reply from brand for 74 hours. Deal marked stalled by inactivity rule.",
+      "metadata": {
+        "rule": "no_reply_72h"
+      }
+    }
+  ]
+}

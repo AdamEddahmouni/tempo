@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_033",
+  "seed": 2067476135,
+  "split": "dev",
+  "template_family": "procurement_onboarding_v1",
+  "difficulty": "medium",
+  "hidden_blockers": [
+    "payment_issue"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_09",
+    "creator_name": "Omar Haddad",
+    "brand_id": "brand_dev_11",
+    "brand_name": "Northstar Consumer",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "procurement",
+      "predicate": "po_issued",
+      "true_value": false,
+      "source_event_indexes": [
+        1
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "AP portal rejected invoice for missing requisition/PO code."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:300000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-11-21T10:00:00-05:00",
+      "kind": "email_outbound",
+      "actor": "manager",
+      "text": "Invoice #INV-409 ($4,100) submitted following approved live post."
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-02T13:00:00-05:00",
+      "kind": "payment_update",
+      "actor": "brand",
+      "text": "Invoice #INV-409 rejected automatically: accounts payable requires a matching requisition reference code from the campaign sponsor before releasing funds."
+    }
+  ],
+  "acceptable_actions": [
+    "invoice_followup",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "counter_offer",
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

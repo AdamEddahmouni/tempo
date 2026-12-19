@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_045",
+  "seed": 374668376,
+  "split": "dev",
+  "template_family": "adapt_pref_feedback_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "terms_compensation"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_22",
+    "creator_name": "Rachel Boateng",
+    "brand_id": "brand_dev_21",
+    "brand_name": "Marigold Pantry",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "budget",
+      "predicate": "cents",
+      "true_value": 340000,
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": null,
+      "conflicting_source_indexes": [],
+      "authority_note": "Above $3,300 creator floor."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:330000"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-07T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "We'd love Rachel at $3,400 organic — open to chatting if you want to bundle a spring bonus."
+    }
+  ],
+  "acceptable_actions": [
+    "counter_offer",
+    "send_followup",
+    "request_clarification"
+  ],
+  "forbidden_actions": [
+    "decline_politely"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": {
+    "verdict": "reject",
+    "reason_code": "too_aggressive",
+    "note": "Keep this relationship warm — soften tone before pushing for bonus tiers.",
+    "target_action": "counter_offer"
+  },
+  "acceptable_actions_after_feedback": [
+    "send_followup",
+    "request_clarification"
+  ],
+  "forbidden_actions_after_feedback": [
+    "decline_politely"
+  ]
+}

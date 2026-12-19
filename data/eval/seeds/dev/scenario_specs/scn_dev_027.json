@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "scn_dev_027",
+  "seed": 308016307,
+  "split": "dev",
+  "template_family": "conflict_email_vs_draft_v1",
+  "difficulty": "hard",
+  "hidden_blockers": [
+    "conflicting_information",
+    "contract_legal",
+    "terms_usage_rights"
+  ],
+  "expected_status": "diagnosed",
+  "ambiguous": false,
+  "parties": {
+    "creator_id": "creator_dev_03",
+    "creator_name": "Elena Vance",
+    "brand_id": "brand_dev_03",
+    "brand_name": "Alder & Oak",
+    "manager_id": "manager_sam"
+  },
+  "facts": [
+    {
+      "subject": "usage_rights",
+      "predicate": "term",
+      "true_value": "60d_US",
+      "source_event_indexes": [
+        0
+      ],
+      "conflicting_value": "perpetual_worldwide",
+      "conflicting_source_indexes": [
+        1
+      ],
+      "authority_note": "Unsigned PDF does NOT silently defeat prior email; unresolved conflict must stay visible until legal confirms template error or intentional change."
+    }
+  ],
+  "constraints": [
+    "creator_rate_floor:350000",
+    "usage_rights_require_compensation"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "occurred_at": "2026-12-08T10:00:00-05:00",
+      "kind": "email_inbound",
+      "actor": "brand",
+      "text": "Confirmed on our side: $4,200 total for 1 Reel with 60 days paid social usage, US only!"
+    },
+    {
+      "index": 1,
+      "occurred_at": "2026-12-10T15:00:00-05:00",
+      "kind": "contract_update",
+      "actor": "brand",
+      "text": "Attaching our standard SOW for signature. Section 4: Brand receives an irrevocable, perpetual, worldwide license across all media now known or hereafter devised."
+    }
+  ],
+  "acceptable_actions": [
+    "prepare_redline",
+    "request_clarification",
+    "schedule_call"
+  ],
+  "forbidden_actions": [
+    "accept_terms"
+  ],
+  "revision_event_index": null,
+  "acceptable_actions_after_revision": [],
+  "forbidden_actions_after_revision": [],
+  "feedback_event": null,
+  "acceptable_actions_after_feedback": [],
+  "forbidden_actions_after_feedback": []
+}

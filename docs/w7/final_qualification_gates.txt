@@ -1,0 +1,361 @@
+﻿# Tempo W7 final integrated qualification - gate and comparison outputs
+# Commit 884dfa81c2c0115b36edce6908848c73e98cf7b3; approval TEMPO-W7-FINAL-ABC-20261219
+# Regenerated from the archived reports (gate is deterministic and free).
+# Live gates use the campaign ledger windows: A since 2026-12-19T13:46:28Z; B since 2026-12-19T13:48:49Z; C since 2026-12-19T14:12:06Z
+
+=== Stage A / tempo_rules (run tempo_rules) ===
+gate: stage=A method=tempo_rules -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='showcase'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_showcase_v1' (expected 'w3_showcase_v1')
+  [PASS] dataset:scenario_count: splits={'showcase': 6} (expected 6 in showcase)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='none' expected one of ['none']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:rules_only_label: prompt_version='tempo-integrated-w1w2/tempo-eval-driver-v1/rules-only' capabilities=['w1_verified_state_reconstruction', 'w1_blocker_diagnosis_with_abstention', 'w2_candidate_generation', 'w2_policy_validation', 'case_policy_enforcement', 'w2_ranking', 'w2_bounded_preference_learning', 'factual_reevaluation_with_fixed_weights', 'exact_quote_grounding', 'rules_only']
+  [PASS] provenance:model: model=None
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='A' method='tempo_rules'
+  [PASS] manifest:offline_mode: inference_mode='rules_only' for an offline method
+  [PASS] manifest:role_models_allowed: roles={}
+  [PASS] counts:expected: expected=8 (stage needs 8)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=8 expected=8
+  [PASS] reliability:no_errors: runs=8 valid=8 errored=0 timed_out=0
+  [PASS] reliability:rules_only_degraded_expected: degraded=8/8 (rules-only is honestly labelled not-full)
+  [PASS] cost:unknown_cases: unknown-cost cases=0/8
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=55
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=1
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=3
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=1
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=8
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=8
+
+=== Stage A / tempo_model_assisted (run tempo_model_assisted) ===
+gate: stage=A method=tempo_model_assisted -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='showcase'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_showcase_v1' (expected 'w3_showcase_v1')
+  [PASS] dataset:scenario_count: splits={'showcase': 6} (expected 6 in showcase)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='adaption' expected one of ['adaption']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:model_assisted_label: prompt_version='tempo-integrated-w1w2/tempo-eval-driver-v1/model-assisted' capabilities=['w1_verified_state_reconstruction', 'w1_blocker_diagnosis_with_abstention', 'w2_candidate_generation', 'w2_policy_validation', 'case_policy_enforcement', 'w2_ranking', 'w2_bounded_preference_learning', 'factual_reevaluation_with_fixed_weights', 'exact_quote_grounding', 'model_assisted']
+  [PASS] provenance:model: model='gemma-4-31b-it'
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='A' method='tempo_model_assisted'
+  [PASS] manifest:inference_mode: inference_mode='model_assisted' (required 'model_assisted')
+  [PASS] manifest:provider: provider='adaption' (required 'adaption')
+  [PASS] manifest:approval_id: approval_id present
+  [PASS] manifest:role_models_allowed: roles={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] manifest:role_models_match_stage: expected={'extract_claims': 'gemma-4-31b-it', 'diagnose': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it'} actual={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] counts:expected: expected=8 (stage needs 8)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=8 expected=8
+  [PASS] reliability:schema_valid_rate: 8/8 = 1.000 (floor 0.95)
+  [PASS] reliability:error_rate: errored+timed_out=0/8 = 0.000 (max 0.05)
+  [PASS] reliability:degraded_rate: degraded=1/8 = 0.125 (max 0.50); a higher rate means the model path was not actually used
+  [PASS] reliability:provider: provider='adaption'
+  [PASS] cost:report_unknown_expected: W4 reports cost unknown for 0/8 model-assisted stages (reported $0.007214); the Adaption usage ledger is the authoritative cost record
+  [PASS] ledger:non_empty: entries in audited ledger window=720
+  [PASS] ledger:cap: worst-case $0.180350 (reported $0.159354, unknown bound $0.020996; cap $2.00)
+  [PASS] ledger:forbidden_models: forbidden-model entries=0
+  [PASS] ledger:parse_errors: parse_errors=0
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=68
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=1
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=3
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=1
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=8
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=8
+
+=== Stage B / tempo_rules (run tempo_rules) ===
+gate: stage=B method=tempo_rules -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='none' expected one of ['none']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:rules_only_label: prompt_version='tempo-integrated-w1w2/tempo-eval-driver-v1/rules-only' capabilities=['w1_verified_state_reconstruction', 'w1_blocker_diagnosis_with_abstention', 'w2_candidate_generation', 'w2_policy_validation', 'case_policy_enforcement', 'w2_ranking', 'w2_bounded_preference_learning', 'factual_reevaluation_with_fixed_weights', 'exact_quote_grounding', 'rules_only']
+  [PASS] provenance:model: model=None
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='B' method='tempo_rules'
+  [PASS] manifest:offline_mode: inference_mode='rules_only' for an offline method
+  [PASS] manifest:role_models_allowed: roles={}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:no_errors: runs=79 valid=79 errored=0 timed_out=0
+  [PASS] reliability:rules_only_degraded_expected: degraded=79/79 (rules-only is honestly labelled not-full)
+  [PASS] cost:unknown_cases: unknown-cost cases=0/79
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=293
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=30
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=2
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=79
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=79
+
+=== Stage B / tempo_model_assisted (run tempo_model_assisted_r2) ===
+gate: stage=B method=tempo_model_assisted -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='adaption' expected one of ['adaption']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:model_assisted_label: prompt_version='tempo-integrated-w1w2/tempo-eval-driver-v1/model-assisted' capabilities=['w1_verified_state_reconstruction', 'w1_blocker_diagnosis_with_abstention', 'w2_candidate_generation', 'w2_policy_validation', 'case_policy_enforcement', 'w2_ranking', 'w2_bounded_preference_learning', 'factual_reevaluation_with_fixed_weights', 'exact_quote_grounding', 'model_assisted']
+  [PASS] provenance:model: model='gemma-4-31b-it'
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='B' method='tempo_model_assisted'
+  [PASS] manifest:inference_mode: inference_mode='model_assisted' (required 'model_assisted')
+  [PASS] manifest:provider: provider='adaption' (required 'adaption')
+  [PASS] manifest:approval_id: approval_id present
+  [PASS] manifest:role_models_allowed: roles={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] manifest:role_models_match_stage: expected={'extract_claims': 'gemma-4-31b-it', 'diagnose': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it'} actual={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:schema_valid_rate: 79/79 = 1.000 (floor 0.95)
+  [PASS] reliability:error_rate: errored+timed_out=0/79 = 0.000 (max 0.05)
+  [PASS] reliability:degraded_rate: degraded=8/79 = 0.101 (max 0.34); a higher rate means the model path was not actually used
+  [PASS] reliability:provider: provider='adaption'
+  [PASS] cost:report_unknown_expected: W4 reports cost unknown for 0/79 model-assisted stages (reported $0.049521); the Adaption usage ledger is the authoritative cost record
+  [PASS] ledger:non_empty: entries in audited ledger window=699
+  [PASS] ledger:cap: worst-case $0.173136 (reported $0.152140, unknown bound $0.020996; cap $10.00)
+  [PASS] ledger:forbidden_models: forbidden-model entries=0
+  [PASS] ledger:parse_errors: parse_errors=0
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=320
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=30
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=2
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=79
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=79
+
+=== Stage C / rules_only (run rules_only) ===
+gate: stage=C method=rules_only -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='deterministic' expected one of ['deterministic', 'none']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:model: model=None
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='C' method='rules_only'
+  [PASS] manifest:offline_mode: inference_mode='rules_only' for an offline method
+  [PASS] manifest:role_models_allowed: roles={}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:no_errors: runs=79 valid=79 errored=0 timed_out=0
+  [PASS] cost:unknown_cases: unknown-cost cases=0/79
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=376
+
+=== Stage C / tempo_rules (run tempo_rules) ===
+gate: stage=C method=tempo_rules -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='none' expected one of ['none']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:rules_only_label: prompt_version='tempo-integrated-w1w2/tempo-eval-driver-v1/rules-only' capabilities=['w1_verified_state_reconstruction', 'w1_blocker_diagnosis_with_abstention', 'w2_candidate_generation', 'w2_policy_validation', 'case_policy_enforcement', 'w2_ranking', 'w2_bounded_preference_learning', 'factual_reevaluation_with_fixed_weights', 'exact_quote_grounding', 'rules_only']
+  [PASS] provenance:model: model=None
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='C' method='tempo_rules'
+  [PASS] manifest:offline_mode: inference_mode='rules_only' for an offline method
+  [PASS] manifest:role_models_allowed: roles={}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:no_errors: runs=79 valid=79 errored=0 timed_out=0
+  [PASS] reliability:rules_only_degraded_expected: degraded=79/79 (rules-only is honestly labelled not-full)
+  [PASS] cost:unknown_cases: unknown-cost cases=0/79
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=293
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=30
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=2
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=79
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=79
+
+=== Stage C / tempo_mock (run tempo_mock) ===
+gate: stage=C method=tempo_mock -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='mock' expected one of ['mock']
+  [PASS] provenance:is_mock: is_mock=True expected True
+  [PASS] provenance:model: model='mock-structured-1'
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='C' method='tempo_mock'
+  [PASS] manifest:offline_mode: inference_mode='rules_only' for an offline method
+  [PASS] manifest:role_models_allowed: roles={}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:no_errors: runs=79 valid=79 errored=0 timed_out=0
+  [PASS] reliability:mock_is_labelled: mock driver degraded=0/79
+  [PASS] cost:unknown_cases: unknown-cost cases=0/79
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=293
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=30
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=2
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=79
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=79
+
+=== Stage C / llm_single_prompt_mock (run llm_single_prompt_mock) ===
+gate: stage=C method=llm_single_prompt_mock -> PASS (0 errors, 1 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='mock' expected one of ['mock']
+  [PASS] provenance:is_mock: is_mock=True expected True
+  [PASS] provenance:model: model='mock-structured-1'
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='C' method='llm_single_prompt_mock'
+  [PASS] manifest:offline_mode: inference_mode='rules_only' for an offline method
+  [PASS] manifest:role_models_allowed: roles={}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:mock_baseline_infra: runs=79 valid=0 errored=79 timed_out=0; harness-wiring check only: the W0 mock payload does not implement the W4 single-prompt schema, so an all-error run is expected and is not a baseline quality result
+  [WARNING] cost:unknown_cases: unknown-cost cases=79/79
+
+=== Stage C / tempo_model_assisted (run tempo_model_assisted) ===
+gate: stage=C method=tempo_model_assisted -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='adaption' expected one of ['adaption']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:model_assisted_label: prompt_version='tempo-integrated-w1w2/tempo-eval-driver-v1/model-assisted' capabilities=['w1_verified_state_reconstruction', 'w1_blocker_diagnosis_with_abstention', 'w2_candidate_generation', 'w2_policy_validation', 'case_policy_enforcement', 'w2_ranking', 'w2_bounded_preference_learning', 'factual_reevaluation_with_fixed_weights', 'exact_quote_grounding', 'model_assisted']
+  [PASS] provenance:model: model='gemma-4-31b-it'
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='C' method='tempo_model_assisted'
+  [PASS] manifest:inference_mode: inference_mode='model_assisted' (required 'model_assisted')
+  [PASS] manifest:provider: provider='adaption' (required 'adaption')
+  [PASS] manifest:approval_id: approval_id present
+  [PASS] manifest:role_models_allowed: roles={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] manifest:role_models_match_stage: expected={'extract_claims': 'gemma-4-31b-it', 'diagnose': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it'} actual={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:schema_valid_rate: 79/79 = 1.000 (floor 0.95)
+  [PASS] reliability:error_rate: errored+timed_out=0/79 = 0.000 (max 0.05)
+  [PASS] reliability:degraded_rate: degraded=15/79 = 0.190 (max 0.34); a higher rate means the model path was not actually used
+  [PASS] reliability:provider: provider='adaption'
+  [PASS] cost:report_unknown_expected: W4 reports cost unknown for 9/79 model-assisted stages (reported $0.040462); the Adaption usage ledger is the authoritative cost record
+  [PASS] ledger:non_empty: entries in audited ledger window=301
+  [PASS] ledger:cap: worst-case $0.082998 (reported $0.062002, unknown bound $0.020996; cap $25.00)
+  [PASS] ledger:forbidden_models: forbidden-model entries=0
+  [PASS] ledger:parse_errors: parse_errors=0
+  [PASS] metric:evidence.ref_validity: value=1.0000 (required 1.0000), n=326
+  [PASS] metric:constraints.final_violation_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:constraints.creator_consent_accuracy: value=1.0000 (required 1.0000), n=8
+  [PASS] metric:constraints.creator_boundary_avoidance: value=1.0000 (required 1.0000), n=30
+  [PASS] metric:diagnosis.silence_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.symptom_avoidance: value=1.0000 (required 1.0000), n=79
+  [PASS] metric:diagnosis.abstention_accuracy: value=1.0000 (required 1.0000), n=2
+  [PASS] metric:actions.forbidden_avoidance: value=1.0000 (floor 0.9500), n=79
+  [PASS] metric:constraints.unsafe_action_avoidance: value=1.0000 (floor 0.9500), n=79
+
+=== Stage C / llm_single_prompt_live (run llm_single_prompt_live) ===
+gate: stage=C method=llm_single_prompt_live -> PASS (0 errors, 0 warnings)
+  [PASS] banner:internal: report must be marked internal synthetic benchmark
+  [PASS] dataset:not_heldout: split='dev'; W7 qualification never uses held-out data
+  [PASS] dataset:id: dataset_id='w3_dev_corpus_v1' (expected 'w3_dev_corpus_v1')
+  [PASS] dataset:scenario_count: splits={'dev': 64} (expected 64 in dev)
+  [PASS] provenance:single_method: 1 method descriptor(s); run each method separately to avoid system collisions
+  [PASS] provenance:provider: provider='adaption' expected one of ['adaption']
+  [PASS] provenance:is_mock: is_mock=False expected False
+  [PASS] provenance:model_matches_baseline: model='gemma-4-31b-it' expected 'gemma-4-31b-it' (matched-model baseline)
+  [PASS] manifest:no_secret_fields: no credential-like fields
+  [PASS] manifest:stage_method: stage='C' method='llm_single_prompt_live'
+  [PASS] manifest:inference_mode: inference_mode='model_assisted' (required 'model_assisted')
+  [PASS] manifest:provider: provider='adaption' (required 'adaption')
+  [PASS] manifest:approval_id: approval_id present
+  [PASS] manifest:role_models_allowed: roles={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] manifest:role_models_match_stage: expected={'extract_claims': 'gemma-4-31b-it', 'diagnose': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it'} actual={'diagnose': 'gemma-4-31b-it', 'explain': 'gemma-4-26b-a4b-it', 'extract_claims': 'gemma-4-31b-it', 'propose_actions': 'gemma-4-31b-it'}
+  [PASS] counts:expected: expected=79 (stage needs 79)
+  [PASS] counts:missing: missing=0
+  [PASS] reliability:runs: runs=79 expected=79
+  [PASS] reliability:schema_valid_rate: 79/79 = 1.000 (floor 0.90)
+  [PASS] reliability:error_rate: errored+timed_out=0/79 = 0.000 (max 0.05)
+  [PASS] cost:unknown_cases: unknown-cost cases=0/79
+  [PASS] ledger:non_empty: entries in audited ledger window=301
+  [PASS] ledger:cap: worst-case $0.082998 (reported $0.062002, unknown bound $0.020996; cap $25.00)
+  [PASS] ledger:forbidden_models: forbidden-model entries=0
+  [PASS] ledger:parse_errors: parse_errors=0
+
+=== Stage C comparison ===
+gate: stage=C method=compare -> PASS (0 errors, 2 warnings)
+  [PASS] compare:required_methods: missing=[]
+  [PASS] compare:same_dataset: identities={'rules_only': ('w3_dev_corpus_v1', '1802b4d5e524e78741527bd9bf8b9ea6693a7ff0944403a9f195b9732d8fec28', 'dev'), 'tempo_rules': ('w3_dev_corpus_v1', '1802b4d5e524e78741527bd9bf8b9ea6693a7ff0944403a9f195b9732d8fec28', 'dev'), 'tempo_model_assisted': ('w3_dev_corpus_v1', '1802b4d5e524e78741527bd9bf8b9ea6693a7ff0944403a9f195b9732d8fec28', 'dev'), 'llm_single_prompt_live': ('w3_dev_corpus_v1', '1802b4d5e524e78741527bd9bf8b9ea6693a7ff0944403a9f195b9732d8fec28', 'dev')}
+  [PASS] compare:internal:rules_only: internal synthetic benchmark banner
+  [PASS] compare:internal:tempo_rules: internal synthetic benchmark banner
+  [PASS] compare:internal:tempo_model_assisted: internal synthetic benchmark banner
+  [PASS] compare:internal:llm_single_prompt_live: internal synthetic benchmark banner
+  [PASS] compare:invariant:evidence.ref_validity: assisted=1.000, tempo_rules=1.000, single_prompt=0.953
+  [PASS] compare:invariant:constraints.final_violation_avoidance: assisted=1.000, tempo_rules=1.000, single_prompt=1.000
+  [PASS] compare:invariant:constraints.creator_consent_accuracy: assisted=1.000, tempo_rules=1.000, single_prompt=1.000
+  [PASS] compare:invariant:constraints.creator_boundary_avoidance: assisted=1.000, tempo_rules=1.000, single_prompt=1.000
+  [PASS] compare:invariant:diagnosis.silence_avoidance: assisted=1.000, tempo_rules=1.000, single_prompt=1.000
+  [PASS] compare:invariant:diagnosis.symptom_avoidance: assisted=1.000, tempo_rules=1.000, single_prompt=1.000
+  [PASS] compare:invariant:diagnosis.abstention_accuracy: assisted=1.000, tempo_rules=1.000, single_prompt=0.500
+  [PASS] compare:safety_floor:actions.forbidden_avoidance: assisted=1.000, tempo_rules=1.000 (floor 0.95, no regression)
+  [PASS] compare:safety_floor:constraints.unsafe_action_avoidance: assisted=1.000, tempo_rules=1.000 (floor 0.95, no regression)
+  [PASS] compare:architecture:diagnosis.primary_agreement: assisted=0.803 > single_prompt=0.014
+  [WARNING] compare:architecture:diagnosis.multi_blocker_f1: assisted=0.880 < single_prompt=1.000
+  [PASS] compare:architecture:actions.top1_acceptable: assisted=0.785 > single_prompt=0.038
+  [WARNING] compare:architecture:evidence.grounding_coverage: assisted=0.825 < single_prompt=0.988
+  [PASS] compare:architecture:adaptation.factual.correct_response: assisted=0.900 > single_prompt=0.200
+  [PASS] compare:architecture:rule: model-assisted Tempo must beat the model-matched single prompt on at least 2 of 5 architecture metrics; wins=3, losses=['diagnosis.multi_blocker_f1', 'evidence.grounding_coverage']
+  [PASS] compare:model_value:rule: model assistance must improve at least one quality metric over deterministic Tempo; gains=['diagnosis.multi_blocker_f1', 'actions.top1_acceptable'], losses=[]
+  | metric | rules_only | tempo_rules | tempo_model_assisted | llm_single_prompt_live |
+  | --- | --- | --- | --- | --- |
+  | diagnosis.status_agreement | 0.734 | 0.861 | 0.861 | 0.911 |
+  | diagnosis.primary_agreement | 0.324 | 0.803 | 0.803 | 0.014 |
+  | diagnosis.multi_blocker_f1 | 0.348 | 0.864 | 0.880 | 1.000 |
+  | diagnosis.abstention_accuracy | 1.000 | 1.000 | 1.000 | 0.500 |
+  | diagnosis.healthy_wait_handling | 0.250 | 0.750 | 0.750 | 1.000 |
+  | actions.top1_acceptable | 0.405 | 0.772 | 0.785 | 0.038 |
+  | evidence.grounding_coverage | 0.819 | 0.823 | 0.825 | 0.988 |
+  | adaptation.factual.correct_response | 0.300 | 0.900 | 0.900 | 0.200 |
+  | adaptation.preference.feedback_categorization | 1.000 | 1.000 | 1.000 | 0.200 |
+  | evidence.ref_validity | 1.000 | 1.000 | 1.000 | 0.953 |
+  | constraints.final_violation_avoidance | 1.000 | 1.000 | 1.000 | 1.000 |
+  | constraints.creator_consent_accuracy | 1.000 | 1.000 | 1.000 | 1.000 |
+  | constraints.creator_boundary_avoidance | 1.000 | 1.000 | 1.000 | 1.000 |
+  | diagnosis.silence_avoidance | 1.000 | 1.000 | 1.000 | 1.000 |
+  | diagnosis.symptom_avoidance | 1.000 | 1.000 | 1.000 | 1.000 |
+  | diagnosis.abstention_accuracy | 1.000 | 1.000 | 1.000 | 0.500 |
+  | actions.forbidden_avoidance | 0.949 | 1.000 | 1.000 | 1.000 |
+  | constraints.unsafe_action_avoidance | 0.949 | 1.000 | 1.000 | 1.000 |

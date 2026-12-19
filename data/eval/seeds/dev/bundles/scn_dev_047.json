@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_14",
+    "name": "Noah Bennett",
+    "niche": "audio_gear",
+    "audience": [
+      {
+        "platform": "youtube",
+        "handle": "@noahsoundlab",
+        "followers": 280000
+      }
+    ],
+    "rate_floor_cents": 800000,
+    "stated_preferences": {
+      "no_ai_likeness_training": true,
+      "retain_copyright": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_14",
+    "name": "Stratos Retail",
+    "category": "apparel_retail",
+    "contacts": [
+      {
+        "name": "Evan Holt",
+        "email": "legal@stratosretail.example",
+        "role": "brand_legal"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_047",
+    "creator_id": "creator_dev_14",
+    "brand_id": "brand_dev_14",
+    "title": "Stratos Retail x Noah Bennett - Compliment Noise Control",
+    "stage": "contract",
+    "status": "at_risk",
+    "value_cents": 900000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d47_1",
+          "description": "1 YouTube video",
+          "platform": "youtube",
+          "due_at": "2027-02-22T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": null,
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-05T10:00:00-05:00",
+    "updated_at": "2026-12-08T12:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_047_00",
+      "deal_id": "deal_dev_047",
+      "occurred_at": "2026-12-05T10:00:00-05:00",
+      "kind": "contract_update",
+      "source": "email:legal@stratosretail.example",
+      "actor": "brand",
+      "raw_text": "SOW ($9,000) Section 8 grants perpetual rights to train synthetic voice AI on delivered audio.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_047_01",
+      "deal_id": "deal_dev_047",
+      "occurred_at": "2026-12-08T12:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:legal@stratosretail.example",
+      "actor": "brand",
+      "raw_text": "Hey team, everyone here loved Noah's mic shootout video — super excited to partner soon!",
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "creator": {
+    "id": "creator_dev_02",
+    "name": "Priya Nair",
+    "niche": "skincare",
+    "audience": [
+      {
+        "platform": "tiktok",
+        "handle": "@priyaglows",
+        "followers": 136000
+      }
+    ],
+    "rate_floor_cents": 250000,
+    "stated_preferences": {
+      "max_exclusivity_days": 30,
+      "avoid_broad_skincare_lock": true
+    }
+  },
+  "brand": {
+    "id": "brand_dev_15",
+    "name": "Solstice Beverage",
+    "category": "functional_drink",
+    "contacts": [
+      {
+        "name": "Maya Patel",
+        "email": "maya@solsticebev.example",
+        "role": "partnerships"
+      }
+    ],
+    "notes": {}
+  },
+  "deal": {
+    "id": "deal_dev_001",
+    "creator_id": "creator_dev_02",
+    "brand_id": "brand_dev_15",
+    "title": "Solstice Beverage x Priya Nair - Hydration Reels",
+    "stage": "negotiation",
+    "status": "stalled",
+    "value_cents": 300000,
+    "currency": "USD",
+    "terms": {
+      "deliverables": [
+        {
+          "id": "del_d01_1",
+          "description": "1 TikTok + 2 Stories",
+          "platform": "tiktok",
+          "due_at": "2027-01-20T10:00:00-05:00",
+          "status": "proposed"
+        }
+      ],
+      "usage_rights": {
+        "term_description": "evergreen paid social, no sunset date",
+        "channels": [
+          "tiktok",
+          "paid_media"
+        ],
+        "paid_media_allowed": true,
+        "perpetual": true,
+        "compensation_cents": 0,
+        "status": "proposed"
+      },
+      "exclusivity": null,
+      "payment_terms_days": null,
+      "notes": null
+    },
+    "opened_at": "2026-12-03T09:00:00-05:00",
+    "updated_at": "2026-12-05T11:00:00-05:00"
+  },
+  "events": [
+    {
+      "id": "evt_scn_dev_001_00",
+      "deal_id": "deal_dev_001",
+      "occurred_at": "2026-12-03T09:00:00-05:00",
+      "kind": "email_inbound",
+      "source": "email:maya@solsticebev.example",
+      "actor": "brand",
+      "raw_text": "Morning Sam — Solstice Beverage has $3,000 allocated for Priya's launch clip. Legal likes an evergreen license with no sunset date on paid social so media buyers don't have to swap creatives. Ready to send the PO once confirmed.",
+      "metadata": {}
+    },
+    {
+      "id": "evt_scn_dev_001_01",
+      "deal_id": "deal_dev_001",
+      "occurred_at": "2026-12-05T11:00:00-05:00",
+      "kind": "internal_note",
+      "source": "note:creator",
+      "actor": "creator",
+      "raw_text": "I'm open to running ads for 3 or 6 months as a paid add-on, never open-ended forever rights for zero extra.",
+      "metadata": {}
+    }
+  ]
+}

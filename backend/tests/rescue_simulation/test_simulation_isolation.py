@@ -72,12 +72,23 @@ def test_feedback_and_preference_updates_are_never_applied(monkeypatch, snapshot
 
 
 def test_no_decision_cycle_is_built(monkeypatch, snapshot) -> None:
+    # Candidate generation and ranking are authorized stages; assembling a
+    # Decision (which could be recorded or approved) is not.
     monkeypatch.setattr(ActionEngine, "build_cycle", _forbidden)
-    monkeypatch.setattr(ActionEngine, "propose_actions", _forbidden)
-    monkeypatch.setattr(ActionEngine, "rank", _forbidden)
     result = simulate(snapshot, SimulationChanges(exclusivity_duration_days=20), NOW)
     assert result.mode is SimulationMode.ISOLATED_POLICY_REPLAY
     assert "decision" not in SimulationResult.model_fields
+
+
+def test_candidate_and_ranking_replay_runs_without_a_model(snapshot) -> None:
+    result = simulate(snapshot, SimulationChanges(exclusivity_duration_days=20), NOW)
+    assert result.ranked_replay is not None
+    assert result.ranked_replay.candidates_generated > 0
+    assert result.ranked_replay.weights_source in {"snapshot", "sandbox_default"}
+    assert "isolated_candidate_replay" in result.capabilities
+    assert "isolated_ranked_replay" in result.capabilities
+    assert result.simulation_tier == "isolated_ranked_replay"
+    assert result.guards.llm_attached is False
 
 
 def test_no_network_is_used(monkeypatch, snapshot) -> None:
@@ -85,6 +96,14 @@ def test_no_network_is_used(monkeypatch, snapshot) -> None:
     monkeypatch.setattr(socket, "create_connection", _forbidden)
     result = simulate(snapshot, SimulationChanges(brand_budget_cents=1_300_000), NOW)
     assert result.guards.paid_calls == 0
+
+
+def test_no_database_connection_is_opened(monkeypatch, snapshot) -> None:
+    import sqlite3
+
+    monkeypatch.setattr(sqlite3, "connect", _forbidden)
+    result = simulate(snapshot, SimulationChanges(brand_budget_cents=1_300_000), NOW)
+    assert result.guards.database_attached is False
 
 
 def test_no_llm_or_store_is_attached(snapshot) -> None:
@@ -134,7 +153,7 @@ def test_preview_is_bound_to_its_snapshot() -> None:
 
 def test_naive_evaluation_time_is_rejected(snapshot) -> None:
     with pytest.raises(ValueError, match="timezone-aware"):
-        simulate(snapshot, SimulationChanges(), datetime(2026, 12, 19, 18, 0))  # noqa: DTZ001
+        simulate(snapshot, SimulationChanges(), datetime(2026, 12, 19, 18, 0))
 
 
 def test_commercial_preview_is_never_labelled_as_engine_replay(snapshot) -> None:

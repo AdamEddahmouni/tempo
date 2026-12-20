@@ -8,6 +8,8 @@ import type {
 export interface SimulationForm {
   /** Dollars as typed by the manager; converted to exact cents. */
   brandBudget: string;
+  brandOffer: string;
+  usageCompensation: string;
   usageDuration: string;
   paidUsage: PaidUsageChange;
   exclusivityDuration: string;
@@ -16,6 +18,8 @@ export interface SimulationForm {
 
 export const EMPTY_FORM: SimulationForm = {
   brandBudget: '',
+  brandOffer: '',
+  usageCompensation: '',
   usageDuration: '',
   paidUsage: 'unchanged',
   exclusivityDuration: '',
@@ -60,6 +64,19 @@ export function buildChanges(form: SimulationForm): BuiltChanges {
   const budget = parseAmount(form.brandBudget, 'Brand budget');
   if (budget.error) errors.push(budget.error);
   else if (budget.value !== undefined) changes.brand_budget_cents = budget.value;
+
+  const offer = parseAmount(form.brandOffer, 'Brand offer');
+  if (offer.error) errors.push(offer.error);
+  else if (offer.value !== undefined) changes.brand_offer_cents = offer.value;
+
+  const usageCompensation = parseAmount(
+    form.usageCompensation,
+    'Additional usage compensation',
+  );
+  if (usageCompensation.error) errors.push(usageCompensation.error);
+  else if (usageCompensation.value !== undefined) {
+    changes.usage_compensation_cents = usageCompensation.value;
+  }
 
   const usage = parseWholeDays(form.usageDuration, 'Usage duration');
   if (usage.error) errors.push(usage.error);
@@ -123,6 +140,8 @@ export interface SnapshotIdentity {
   decisionId: string;
   stateHash: string | null;
   reconstructedAt?: string;
+  policyVersion?: string | null;
+  weightsVersion?: string | null;
 }
 
 /** A preview is only current for the exact snapshot it was computed from. */
@@ -132,6 +151,8 @@ export function snapshotSignature(identity: SnapshotIdentity): string {
     identity.decisionId,
     identity.stateHash ?? 'no-state-hash',
     identity.reconstructedAt ?? 'no-reconstructed-at',
+    identity.policyVersion ?? 'no-policy-version',
+    identity.weightsVersion ?? 'no-weights-version',
   ].join('|');
 }
 

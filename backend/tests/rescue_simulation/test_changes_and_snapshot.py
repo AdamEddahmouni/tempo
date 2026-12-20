@@ -129,7 +129,7 @@ def test_snapshot_requires_aware_times() -> None:
         build_snapshot(
             state=make_state(),
             diagnosis=make_diagnosis(),
-            captured_at=datetime(2026, 12, 19, 18, 0),  # noqa: DTZ001 - deliberately naive
+            captured_at=datetime(2026, 12, 19, 18, 0),
         )
 
 

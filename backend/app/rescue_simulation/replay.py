@@ -24,6 +24,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
+from pydantic import Field
+
 from app.actions.context import (
     EXCLUSIVITY_SUBJECTS,
     USAGE_SUBJECTS,
@@ -45,6 +47,7 @@ from app.domain.intelligence import (
     ConstraintCheck,
     ConstraintSeverity,
     DiagnosisResult,
+    ObjectiveWeights,
     PartyRole,
 )
 from app.rescue_simulation.changes import PaidUsageChange, SimulationChanges
@@ -119,9 +122,13 @@ def hypothetical_candidates(
 
     facts = StateFacts(state)
     paid_media = _effective_paid_media(facts, changes)
+    recorded_usage = facts.int_value(
+        USAGE_SUBJECTS, ("compensation_cents", "paid_media_compensation_cents")
+    )
     usage_compensation = (
-        facts.int_value(USAGE_SUBJECTS, ("compensation_cents", "paid_media_compensation_cents"))
-        or 0
+        changes.usage_compensation_cents
+        if changes.usage_compensation_cents is not None
+        else (recorded_usage or 0)
     )
     exclusivity_days = (
         changes.exclusivity_duration_days
@@ -130,19 +137,23 @@ def hypothetical_candidates(
     )
     carveouts = list(context.exclusivity_carveouts_granted)
     offer = context.current_offer_cents
+    usage_compensation_explicit = changes.usage_compensation_cents is not None
 
     accept_params: dict[str, object] = {
         "execution": "simulated_proposal_only",
         "executed": False,
         "perpetual": as_bool(facts.value(USAGE_SUBJECTS, ("perpetual",), False)),
         "paid_media": paid_media,
-        "usage_compensation_cents": usage_compensation,
         "exclusivity_days": exclusivity_days,
         "exclusivity_carveouts": carveouts,
         "disclosure_required": True,
     }
     if offer is not None:
         accept_params["value_cents"] = offer
+    # Acceptance models the terms on record: a hypothetical extra usage payment
+    # would be a counter-offer, not an acceptance, so it is not injected here.
+    if (recorded_usage or 0) > 0:
+        accept_params["usage_compensation_cents"] = recorded_usage
     if changes.usage_duration_days is not None:
         accept_params["term_days"] = changes.usage_duration_days
     accept = ActionCandidate(
@@ -170,8 +181,13 @@ def hypothetical_candidates(
     }
     if offer is not None:
         proposal_params["base_fee_cents"] = offer
-        proposal_params["total_value_cents"] = offer
-    if usage_compensation > 0:
+        # Only an explicitly additional usage figure is added to the total. The
+        # recorded figure may already sit inside the offer, so summing it would
+        # invent an all-in price (W16 keeps offer and rights compensation apart).
+        proposal_params["total_value_cents"] = (
+            offer + usage_compensation if usage_compensation_explicit else offer
+        )
+    if usage_compensation > 0 or usage_compensation_explicit:
         proposal_params["usage_compensation_cents"] = usage_compensation
     if changes.usage_duration_days is not None:
         proposal_params["term_days"] = changes.usage_duration_days
@@ -323,16 +339,126 @@ def replay_policies(
     return replay, preferences_unchanged
 
 
+class ReplayScore(ContractModel):
+    """One ranked candidate from the sandbox (heuristic score, not a probability)."""
+
+    candidate_id: str
+    candidate_type: str
+    label: str
+    blocked: bool
+    rank: int | None = None
+    total: float | None = None
+    top_components: list[str] = Field(default_factory=list)
+
+
+class CandidateRankingReplay(ContractModel):
+    """Candidate generation, validation and ranking recalculated in the sandbox."""
+
+    engine_name: str = SANDBOX_ENGINE_NAME
+    stage_scope: str = "candidate_generation+policy_validation+ranking"
+    candidates_generated: int
+    admissible: list[str]
+    blocked: list[str]
+    ranked: list[ReplayScore]
+    recommended_candidate_id: str | None = None
+    weights_version: str
+    weights_source: str
+    original_recommended_candidate_id: str | None = None
+    original_candidate_ids: list[str] = Field(default_factory=list)
+    candidate_set_matches_original: bool | None = None
+    recommended_matches_original: bool | None = None
+    unchanged_inputs: bool = False
+
+
+def replay_candidates_and_ranking(
+    *,
+    sandbox: Sandbox,
+    state: DealState,
+    diagnosis: DiagnosisResult,
+    context: ActionContext,
+    weights: ObjectiveWeights | None = None,
+    weights_version: str = "sandbox_default_weights",
+    weights_source: str = "sandbox_default",
+    original_candidate_ids: Sequence[str] = (),
+    original_recommended_candidate_id: str | None = None,
+    unchanged_inputs: bool = False,
+) -> CandidateRankingReplay:
+    """Re-run stages 3-5 with the real library, rule set and ranker.
+
+    Weights are passed explicitly (the snapshot's read-only preference weights,
+    or the documented default); the sandbox's preference storage is never
+    consulted or updated.
+    """
+
+    candidates = sandbox.engine.propose_actions(state, diagnosis, context=context, use_llm=False)
+    checks = sandbox.engine.validate_candidates(
+        state, candidates, context=context, diagnosis=diagnosis
+    )
+    ranking = sandbox.engine.rank(
+        state,
+        diagnosis,
+        candidates,
+        checks,
+        weights=weights,
+        context=context,
+        weights_version=weights_version,
+    )
+    blocked = _blocked(checks)
+    blocked_set = set(blocked)
+    by_id = {candidate.id: candidate for candidate in candidates}
+    ranked: list[ReplayScore] = []
+    for position, score in enumerate(ranking.ranked, start=1):
+        candidate = by_id[score.candidate_id]
+        top = sorted(score.components, key=lambda item: -item.contribution)[:3]
+        ranked.append(
+            ReplayScore(
+                candidate_id=score.candidate_id,
+                candidate_type=candidate.type.value,
+                label=candidate.description[:160],
+                blocked=False,
+                rank=position,
+                total=score.total,
+                top_components=[
+                    f"{component.name.replace('_', ' ')} {component.contribution:.2f}"
+                    for component in top
+                ],
+            )
+        )
+    current_ids = set(by_id)
+    original_ids = set(original_candidate_ids)
+    return CandidateRankingReplay(
+        candidates_generated=len(candidates),
+        admissible=sorted(current_ids - blocked_set),
+        blocked=blocked,
+        ranked=ranked,
+        recommended_candidate_id=ranking.recommended_candidate_id,
+        weights_version=weights_version,
+        weights_source=weights_source,
+        original_recommended_candidate_id=original_recommended_candidate_id,
+        original_candidate_ids=sorted(original_ids),
+        candidate_set_matches_original=(current_ids == original_ids if original_ids else None),
+        recommended_matches_original=(
+            ranking.recommended_candidate_id == original_recommended_candidate_id
+            if original_recommended_candidate_id
+            else None
+        ),
+        unchanged_inputs=unchanged_inputs,
+    )
+
+
 __all__ = [
     "CANDIDATE_LABELS",
     "HYPOTHETICAL_ACCEPT_ID",
     "HYPOTHETICAL_PROPOSAL_ID",
     "SANDBOX_ENGINE_NAME",
     "SANDBOX_MANAGER_ID",
+    "CandidateRankingReplay",
     "EngineCheck",
     "PolicyReplay",
+    "ReplayScore",
     "Sandbox",
     "build_sandbox",
     "hypothetical_candidates",
+    "replay_candidates_and_ranking",
     "replay_policies",
 ]

@@ -26,6 +26,8 @@ class SimulationField(str, Enum):
     """The complete allowlist of assumptions the simulator understands."""
 
     BRAND_BUDGET = "brand_budget_cents"
+    BRAND_OFFER = "brand_offer_cents"
+    USAGE_COMPENSATION = "usage_compensation_cents"
     USAGE_DURATION = "usage_duration_days"
     PAID_USAGE = "paid_usage"
     EXCLUSIVITY_DURATION = "exclusivity_duration_days"
@@ -46,6 +48,22 @@ class SimulationChanges(ContractModel):
         default=None,
         ge=0,
         description="Hypothetical brand budget ceiling in cents; it never raises the current offer.",
+    )
+    brand_offer_cents: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "Hypothetical brand offer in cents, independent of the budget ceiling. A budget "
+            "increase never implies an offer increase."
+        ),
+    )
+    usage_compensation_cents: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "Hypothetical additional paid-usage compensation in cents, kept separate from the "
+            "base fee. 0 means no separate usage fee."
+        ),
     )
     usage_duration_days: int | None = Field(
         default=None,
@@ -69,7 +87,12 @@ class SimulationChanges(ContractModel):
     )
 
     @field_validator(
-        "brand_budget_cents", "usage_duration_days", "exclusivity_duration_days", mode="before"
+        "brand_budget_cents",
+        "brand_offer_cents",
+        "usage_compensation_cents",
+        "usage_duration_days",
+        "exclusivity_duration_days",
+        mode="before",
     )
     @classmethod
     def _whole_number_only(cls, value: object) -> object:
@@ -100,6 +123,10 @@ class SimulationChanges(ContractModel):
         active: list[SimulationField] = []
         if self.brand_budget_cents is not None:
             active.append(SimulationField.BRAND_BUDGET)
+        if self.brand_offer_cents is not None:
+            active.append(SimulationField.BRAND_OFFER)
+        if self.usage_compensation_cents is not None:
+            active.append(SimulationField.USAGE_COMPENSATION)
         if self.usage_duration_days is not None:
             active.append(SimulationField.USAGE_DURATION)
         if self.paid_usage is not PaidUsageChange.UNCHANGED:

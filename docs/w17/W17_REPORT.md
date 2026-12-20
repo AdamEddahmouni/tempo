@@ -165,19 +165,22 @@ npm run build
 ```
 
 The W17 backend suite has no database, server or network dependency: it can run
-with the system Python plus pydantic/pytest, or inside the worktree venv.
+with the system Python plus pydantic/pytest, or inside a project virtual
+environment.
 
 ## 7. Verification
 
+Counts are for the published Phase 2 branch (Phase 1 plus Phase 2):
+
 | Check | Result |
 |---|---|
-| W17 backend tests | **71 passed, 0 failed, 0 skipped** |
-| W17 frontend tests | **12 passed** |
-| Full frontend suite | **97 passed** (8 files). One pre-existing `tests/remediation.test.tsx` case flaked once in a full run, passed in isolation and on the next full run; it does not touch W17 code. |
-| Full backend suite | **844 collected: 829 passed, 15 skipped, 0 failed** (worktree venv, pydantic 2.14.4). Skips are the opt-in sealed held-out checks. |
-| `ruff check app/rescue_simulation tests/rescue_simulation` | clean |
+| W17 backend tests | **109 passed, 0 failed, 0 skipped** |
+| W17 frontend tests | **21 passed** |
+| Full frontend suite | **217 passed** |
+| Full backend suite | **883 passed, 17 skipped, 0 failed**. Skips are the opt-in sealed held-out checks. |
+| `ruff check app tests` | clean |
 | `npm run typecheck` | clean |
-| `npm run build` | OK (441.40 kB JS / 126.64 kB gzip) |
+| `npm run build` | OK (chunk-size warning only) |
 
 No private evaluation, held-out data or paid test was run.
 

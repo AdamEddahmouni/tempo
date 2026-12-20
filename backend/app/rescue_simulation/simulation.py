@@ -33,11 +33,18 @@ from app.actions.context import (
 )
 from app.domain.base import ContractModel
 from app.domain.context import EvidenceRef
+from app.domain.intelligence import ConstraintSeverity
 from app.rescue_simulation.changes import (
     AppliedChange,
     PaidUsageChange,
     SimulationChanges,
     SimulationField,
+)
+from app.rescue_simulation.commercial import (
+    CompensationPosition,
+    PolicyParity,
+    assess_policy_parity,
+    derive_compensation,
 )
 from app.rescue_simulation.conditions import (
     ConditionDelta,
@@ -49,9 +56,11 @@ from app.rescue_simulation.conditions import (
 from app.rescue_simulation.replay import (
     HYPOTHETICAL_ACCEPT_ID,
     HYPOTHETICAL_PROPOSAL_ID,
+    CandidateRankingReplay,
     PolicyReplay,
     build_sandbox,
     hypothetical_candidates,
+    replay_candidates_and_ranking,
     replay_policies,
 )
 from app.rescue_simulation.snapshot import SimulationSnapshot, canonical_state_hash
@@ -101,6 +110,27 @@ class SimulationGuards(ContractModel):
     paid_calls: int = 0
 
 
+class RecommendationComparison(ContractModel):
+    """Actual versus hypothetical decision outcomes, with the basis stated.
+
+    The diagnosis is not recomputed: hypothetical commercial controls never
+    rewrite recorded evidence, so ``hypothetical_primary_blocker`` stays empty
+    and ``blocker_basis`` says why.
+    """
+
+    original_recommended_candidate_id: str | None = None
+    baseline_recommended_candidate_id: str | None = None
+    hypothetical_recommended_candidate_id: str | None = None
+    recommendation_changed: bool = False
+    original_primary_blocker: str | None = None
+    hypothetical_primary_blocker: str | None = None
+    blocker_basis: str = "not_recomputed: the recorded state is unchanged"
+    newly_admissible: list[str] = Field(default_factory=list)
+    newly_blocked: list[str] = Field(default_factory=list)
+    unchanged_hard_constraints: list[str] = Field(default_factory=list)
+    reasons: list[str] = Field(default_factory=list)
+
+
 class SimulationResult(ContractModel):
     """Everything a manager needs to judge one hypothetical package.
 
@@ -126,6 +156,12 @@ class SimulationResult(ContractModel):
     evidence: list[EvidenceRef] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
     engine_result: PolicyReplay | None = None
+    simulation_tier: str = "isolated_policy_replay"
+    capabilities: list[str] = Field(default_factory=list)
+    policy_parity: PolicyParity | None = None
+    compensation: CompensationPosition | None = None
+    ranked_replay: CandidateRankingReplay | None = None
+    recommendation_comparison: RecommendationComparison | None = None
     guards: SimulationGuards
     warnings: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
@@ -191,6 +227,12 @@ def _recorded_exclusivity_days(snapshot: SimulationSnapshot) -> int | None:
     return StateFacts(snapshot.state).int_value(EXCLUSIVITY_SUBJECTS, ("duration_days", "days"))
 
 
+def _recorded_usage_compensation(snapshot: SimulationSnapshot) -> int | None:
+    return StateFacts(snapshot.state).int_value(
+        USAGE_SUBJECTS, ("compensation_cents", "paid_media_compensation_cents")
+    )
+
+
 def _recorded_paid_rights(snapshot: SimulationSnapshot) -> bool:
     facts = StateFacts(snapshot.state)
     return any(
@@ -222,6 +264,29 @@ def apply_changes(
                 after=changes.brand_budget_cents,
                 unit="USD cents",
                 affects=["brand_budget"],
+            )
+        )
+    if changes.brand_offer_cents is not None:
+        updates["current_offer_cents"] = changes.brand_offer_cents
+        applied.append(
+            AppliedChange(
+                field=SimulationField.BRAND_OFFER,
+                label="Brand offer",
+                before=context.current_offer_cents,
+                after=changes.brand_offer_cents,
+                unit="USD cents",
+                affects=["brand_budget", "creator_rate_floor", "compensation"],
+            )
+        )
+    if changes.usage_compensation_cents is not None:
+        applied.append(
+            AppliedChange(
+                field=SimulationField.USAGE_COMPENSATION,
+                label="Additional usage compensation",
+                before=_recorded_usage_compensation(snapshot),
+                after=changes.usage_compensation_cents,
+                unit="USD cents",
+                affects=["paid_usage_compensation"],
             )
         )
     if changes.usage_duration_days is not None:
@@ -312,6 +377,8 @@ def _warnings(
     deltas: list[ConditionDelta],
     replay: PolicyReplay | None,
     paid_rights_recorded: bool,
+    parity: PolicyParity | None = None,
+    ranked: CandidateRankingReplay | None = None,
 ) -> list[str]:
     warnings = list(stale_reasons)
     context = snapshot.context
@@ -355,7 +422,105 @@ def _warnings(
             f"{len(context.policies)} configured policy object(s) from the snapshot context are "
             "applied by the replay."
         )
+    if parity is not None:
+        if parity.restricted:
+            warnings.append(parity.detail)
+        if parity.unverifiable_rule_keys:
+            warnings.append(
+                "Enabled but unverifiable conditions are present ("
+                + ", ".join(parity.unverifiable_rule_keys)
+                + "); the engine restricts admission for them and the preview does not assume "
+                "they pass."
+            )
+    if ranked is not None:
+        if ranked.weights_source != "snapshot":
+            warnings.append(
+                "No read-only preference snapshot was supplied; the sandbox used documented "
+                "default weights, not the deal's learned preferences."
+            )
+        if ranked.unchanged_inputs and ranked.candidate_set_matches_original is False:
+            warnings.append(
+                "Even with unchanged inputs, the sandbox candidate set differs from the "
+                "submitted decision; replay parity is partial, not exact."
+            )
     return warnings
+
+
+def _compare_recommendations(
+    snapshot: SimulationSnapshot,
+    baseline: CandidateRankingReplay,
+    hypothetical: CandidateRankingReplay,
+    policy_replay: PolicyReplay,
+    changes: SimulationChanges,
+) -> RecommendationComparison:
+    """Deterministically explain how the hypothetical replay differs from the baseline."""
+
+    newly_admissible = sorted(set(hypothetical.admissible) - set(baseline.admissible))
+    newly_blocked = sorted(set(hypothetical.blocked) - set(baseline.blocked))
+    before_hard = {
+        check.policy_id
+        for check in policy_replay.checks_before
+        if check.candidate_id == HYPOTHETICAL_ACCEPT_ID
+        and not check.passed
+        and check.severity is ConstraintSeverity.BLOCK
+    }
+    after_hard = {
+        check.policy_id
+        for check in policy_replay.checks_after
+        if check.candidate_id == HYPOTHETICAL_ACCEPT_ID
+        and not check.passed
+        and check.severity is ConstraintSeverity.BLOCK
+    }
+
+    reasons: list[str] = []
+    if changes.is_empty():
+        reasons.append(
+            "No assumptions were applied: this is an unchanged-input parity replay of the same "
+            "snapshot."
+        )
+    if changes.brand_budget_cents is not None and changes.brand_offer_cents is None:
+        reasons.append(
+            "The budget changed but the offer did not; budget headroom alone cannot resolve "
+            "compensation requirements."
+        )
+    if changes.brand_offer_cents is not None:
+        reasons.append(
+            "The hypothetical offer changed, which can move rate-floor and budget checks."
+        )
+    for policy_id in sorted(before_hard - after_hard):
+        reasons.append(f"Acceptance is no longer blocked by {policy_id}.")
+    for policy_id in sorted(after_hard - before_hard):
+        reasons.append(f"Acceptance is now blocked by {policy_id}.")
+    if baseline.recommended_candidate_id != hypothetical.recommended_candidate_id:
+        reasons.append(
+            "The top-ranked option changed from "
+            f"{baseline.recommended_candidate_id or 'none'} to "
+            f"{hypothetical.recommended_candidate_id or 'none'}."
+        )
+    if not reasons:
+        reasons.append("No replayed outcome changed under these assumptions.")
+
+    return RecommendationComparison(
+        original_recommended_candidate_id=snapshot.original_recommended_candidate_id,
+        baseline_recommended_candidate_id=baseline.recommended_candidate_id,
+        hypothetical_recommended_candidate_id=hypothetical.recommended_candidate_id,
+        recommendation_changed=(
+            baseline.recommended_candidate_id != hypothetical.recommended_candidate_id
+        ),
+        original_primary_blocker=(
+            snapshot.diagnosis.primary_code.value
+            if snapshot.diagnosis.primary_code is not None
+            else None
+        ),
+        hypothetical_primary_blocker=None,
+        blocker_basis=(
+            "not_recomputed: hypothetical commercial controls never rewrite recorded evidence"
+        ),
+        newly_admissible=newly_admissible,
+        newly_blocked=newly_blocked,
+        unchanged_hard_constraints=sorted(before_hard & after_hard),
+        reasons=reasons,
+    )
 
 
 def simulate(
@@ -364,12 +529,15 @@ def simulate(
     evaluation_time: datetime,
     *,
     enable_engine_replay: bool = True,
+    enable_ranked_replay: bool = True,
 ) -> SimulationResult:
     """Preview one hypothetical package without touching the actual deal.
 
-    Set ``enable_engine_replay=False`` only when a caller cannot run the policy
-    stage; the result is then honestly labelled ``commercial_preview`` and
-    carries no ``engine_result``.
+    Set ``enable_engine_replay=False`` only when a caller cannot run the engine;
+    the result is then honestly labelled ``commercial_preview`` and carries no
+    ``engine_result``.  ``enable_ranked_replay`` additionally re-runs candidate
+    generation and ranking (stages 3-5); diagnosis and reconstruction are never
+    re-run, because hypothetical commercial controls do not rewrite evidence.
     """
 
     typed_changes = (
@@ -385,6 +553,8 @@ def simulate(
 
     hypothetical_context, applied = apply_changes(snapshot, typed_changes)
     stale, stale_reasons = _staleness(snapshot, moment)
+    parity = assess_policy_parity(snapshot)
+    compensation = derive_compensation(snapshot, typed_changes)
 
     conditions_before = evaluate_conditions(
         snapshot.state, snapshot.context, snapshot.diagnosis, SimulationChanges()
@@ -395,8 +565,12 @@ def simulate(
     deltas = compare_conditions(conditions_before, conditions_after)
 
     replay: PolicyReplay | None = None
+    ranked_replay: CandidateRankingReplay | None = None
+    comparison: RecommendationComparison | None = None
     preferences_unchanged = True
     mode = SimulationMode.COMMERCIAL_PREVIEW
+    tier = "commercial_preview"
+    capabilities: list[str] = []
     if enable_engine_replay:
         synthetic_ids = {HYPOTHETICAL_ACCEPT_ID, HYPOTHETICAL_PROPOSAL_ID}
         if {candidate.id for candidate in snapshot.candidates} & synthetic_ids:
@@ -421,6 +595,56 @@ def simulate(
             submitted_checks=snapshot.submitted_checks,
         )
         mode = SimulationMode.ISOLATED_POLICY_REPLAY
+        tier = "isolated_policy_replay"
+        capabilities = ["isolated_policy_replay"]
+        if enable_ranked_replay:
+            weights = (
+                snapshot.preference_snapshot.weights
+                if snapshot.preference_snapshot is not None
+                else None
+            )
+            weights_version = (
+                snapshot.preference_snapshot.version
+                if snapshot.preference_snapshot is not None
+                else "sandbox_default_weights"
+            )
+            weights_source = (
+                "snapshot" if snapshot.preference_snapshot is not None else "sandbox_default"
+            )
+            original_ids = [candidate.id for candidate in snapshot.candidates]
+            baseline_ranked = replay_candidates_and_ranking(
+                sandbox=sandbox,
+                state=snapshot.state,
+                diagnosis=snapshot.diagnosis,
+                context=snapshot.context,
+                weights=weights,
+                weights_version=weights_version,
+                weights_source=weights_source,
+                original_candidate_ids=original_ids,
+                original_recommended_candidate_id=(snapshot.original_recommended_candidate_id),
+                unchanged_inputs=typed_changes.is_empty(),
+            )
+            hypothetical_ranked = replay_candidates_and_ranking(
+                sandbox=sandbox,
+                state=snapshot.state,
+                diagnosis=snapshot.diagnosis,
+                context=hypothetical_context,
+                weights=weights,
+                weights_version=weights_version,
+                weights_source=weights_source,
+                original_candidate_ids=original_ids,
+                original_recommended_candidate_id=(snapshot.original_recommended_candidate_id),
+                unchanged_inputs=typed_changes.is_empty(),
+            )
+            preferences_unchanged = preferences_unchanged and (
+                sandbox.preferences.capture_state() == sandbox.preference_state_before
+            )
+            ranked_replay = hypothetical_ranked
+            comparison = _compare_recommendations(
+                snapshot, baseline_ranked, hypothetical_ranked, replay, typed_changes
+            )
+            tier = "isolated_ranked_replay"
+            capabilities += ["isolated_candidate_replay", "isolated_ranked_replay"]
 
     state_hash_after = canonical_state_hash(snapshot.state)
     context_preserved = snapshot.context == context_before
@@ -456,8 +680,13 @@ def simulate(
     return SimulationResult(
         mode=mode,
         stage_scope=(
-            "W2 stage 4 policy validation on a frozen snapshot (accept-as-offered and scoped "
-            "usage proposals)"
+            (
+                "W2 stages 3-5: candidate generation, policy validation and ranking on a frozen "
+                "snapshot; reconstruction and diagnosis are not recomputed"
+                if ranked_replay is not None
+                else "W2 stage 4 policy validation on a frozen snapshot (accept-as-offered and "
+                "scoped usage proposals)"
+            )
             if enable_engine_replay
             else "commercial condition summary only"
         ),
@@ -476,6 +705,12 @@ def simulate(
         evidence=evidence,
         assumptions=list(_ASSUMPTIONS),
         engine_result=replay,
+        simulation_tier=tier,
+        capabilities=capabilities,
+        policy_parity=parity,
+        compensation=compensation,
+        ranked_replay=ranked_replay,
+        recommendation_comparison=comparison,
         guards=guards,
         warnings=_warnings(
             snapshot=snapshot,
@@ -484,6 +719,8 @@ def simulate(
             deltas=deltas,
             replay=replay,
             paid_rights_recorded=_recorded_paid_rights(snapshot),
+            parity=parity,
+            ranked=ranked_replay,
         ),
         limitations=list(_LIMITATIONS),
     )

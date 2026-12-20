@@ -15,7 +15,7 @@ import {
   Sparkles,
   TriangleAlert,
 } from 'lucide-react';
-import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   buildChanges,
   conditionStatusLabel,
@@ -28,8 +28,11 @@ import {
   type SimulationForm,
 } from './format';
 import type {
+  AgreementAlternativeView,
   ConditionDelta,
   RescueSimulatorProps,
+  SensitivityMoveView,
+  SimulationChanges,
   SimulationCondition,
   SimulationRequest,
   SimulationResultView,
@@ -46,6 +49,15 @@ interface Preview {
   snapshotKey: string;
   changesKey: string;
   result: SimulationResultView;
+}
+
+interface ScenarioSummary {
+  id: number;
+  fields: string[];
+  recommended: string | null;
+  affected: number;
+  unresolved: number;
+  tier: string;
 }
 
 function when(value: string | null | undefined): string {
@@ -179,12 +191,268 @@ function EngineSummary({ replay }: { replay: NonNullable<SimulationResultView['e
   );
 }
 
+function labelFor(result: SimulationResultView, id: string | null): string {
+  if (!id) return 'none';
+  const match = result.ranked_replay?.ranked.find((row) => row.candidate_id === id);
+  return match ? match.label : id;
+}
+
+function CompensationSummary({ result }: { result: SimulationResultView }) {
+  const position = result.compensation;
+  if (!position) return null;
+  const rows: [string, string][] = [
+    ['Creator base rate', money(position.creator_base_rate_cents, position.currency)],
+    [
+      'Additional usage compensation',
+      money(position.additional_usage_compensation_cents, position.currency),
+    ],
+    [
+      `Creator package minimum (${position.creator_package_minimum_basis.replaceAll('_', ' ')})`,
+      money(position.creator_package_minimum_cents, position.currency),
+    ],
+    ['Manager target', money(position.manager_target_cents, position.currency)],
+    ['Brand offer', money(position.brand_offer_cents, position.currency)],
+    ['Brand budget ceiling', money(position.brand_budget_ceiling_cents, position.currency)],
+    [
+      'Rights compensation on record',
+      money(position.brand_rights_compensation_cents, position.currency),
+    ],
+  ];
+  return (
+    <section className="sheet p-5 sm:p-6" aria-labelledby="compensation-title">
+      <p className="eyebrow">Commercial position</p>
+      <h3 id="compensation-title" className="mt-0.5">
+        Compensation, kept apart
+      </h3>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+        {rows.map(([label, value]) => (
+          <Fact key={label} label={label} value={value} />
+        ))}
+      </dl>
+      {position.notes.length > 0 && (
+        <ul className="m-0 mt-3 list-disc space-y-1 pl-5 text-meta text-muted">
+          {position.notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      )}
+      {position.missing.length > 0 && (
+        <p className="mt-3 text-meta text-warn">Missing: {position.missing.join(' ')}</p>
+      )}
+    </section>
+  );
+}
+
+function RecommendationSummary({ result }: { result: SimulationResultView }) {
+  const comparison = result.recommendation_comparison;
+  if (!comparison) return null;
+  return (
+    <section className="sheet p-5 sm:p-6" aria-labelledby="recommendation-title">
+      <p className="eyebrow">Actual versus hypothetical</p>
+      <h3 id="recommendation-title" className="mt-0.5">
+        Recommendation comparison
+      </h3>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+        <Fact
+          label="Original option"
+          value={labelFor(result, comparison.original_recommended_candidate_id)}
+        />
+        <Fact
+          label="Baseline replay"
+          value={labelFor(result, comparison.baseline_recommended_candidate_id)}
+        />
+        <Fact
+          label="Hypothetical replay"
+          value={labelFor(result, comparison.hypothetical_recommended_candidate_id)}
+        />
+      </dl>
+      <p className="mt-3 text-meta text-muted">Primary blocker: {comparison.blocker_basis}.</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <Fact
+          label="Newly admissible"
+          value={
+            comparison.newly_admissible.length > 0
+              ? comparison.newly_admissible.map((id) => labelFor(result, id)).join('; ')
+              : 'none'
+          }
+        />
+        <Fact
+          label="Newly blocked"
+          value={
+            comparison.newly_blocked.length > 0
+              ? comparison.newly_blocked.map((id) => labelFor(result, id)).join('; ')
+              : 'none'
+          }
+        />
+      </div>
+      {comparison.unchanged_hard_constraints.length > 0 && (
+        <p className="mt-3 text-meta text-muted">
+          Unchanged hard constraints: {comparison.unchanged_hard_constraints.join(', ')}
+        </p>
+      )}
+      <ul className="m-0 mt-3 list-disc space-y-1 pl-5 text-meta text-ink">
+        {comparison.reasons.map((reason) => (
+          <li key={reason}>{reason}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function AgreementSummary({
+  result,
+  onApply,
+}: {
+  result: SimulationResultView;
+  onApply: (changes: SimulationChanges) => void;
+}) {
+  const analysis = result.agreement;
+  if (!analysis) return null;
+  const tone = (outcome: string) =>
+    outcome === 'commercially_feasible'
+      ? 'pass'
+      : outcome === 'requires_human_approval'
+        ? 'warn'
+        : outcome === 'incomplete_evidence'
+          ? 'info'
+          : 'block';
+  return (
+    <section className="sheet p-5 sm:p-6" aria-labelledby="agreement-title">
+      <p className="eyebrow">Bounded search</p>
+      <h3 id="agreement-title" className="mt-0.5">
+        Minimum viable agreement
+      </h3>
+      <p className="mt-1.5 text-meta text-muted">
+        Examined {analysis.examined} of {analysis.generated} packages, bounded at{' '}
+        {analysis.bounded_by}
+        {analysis.truncated ? ' (truncated)' : ''}. Recommendation:{' '}
+        {analysis.recommendation.replaceAll('_', ' ')}.
+      </p>
+      {analysis.no_solution_reason && (
+        <p className="mt-2 text-meta text-warn">{analysis.no_solution_reason}</p>
+      )}
+      {analysis.alternatives.length > 0 && (
+        <ul className="m-0 mt-3 list-none space-y-2 p-0">
+          {analysis.alternatives.map((alternative: AgreementAlternativeView, index) => (
+            <li
+              key={`${alternative.changed_fields.join('-')}-${index}`}
+              className="rounded-lg border border-line bg-sunk/60 p-3"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <Tag tone={tone(alternative.outcome)}>
+                  {alternative.outcome.replaceAll('_', ' ')}
+                </Tag>
+                <span className="text-meta text-ink">
+                  {alternative.changed_fields.length > 0
+                    ? alternative.changed_fields.join(', ')
+                    : 'no changes'}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-small ml-auto"
+                  onClick={() => onApply(alternative.changes)}
+                >
+                  Apply to inputs
+                </button>
+              </div>
+              <p className="mt-1 text-meta text-muted">{alternative.detail}</p>
+              {alternative.blocked_policies.length > 0 && (
+                <p className="mt-1 text-micro text-muted">
+                  Still blocked by: {alternative.blocked_policies.join(', ')}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <details className="mt-3">
+        <summary className="cursor-pointer text-meta font-semibold text-ink">
+          Search basis and limits
+        </summary>
+        <ul className="m-0 mt-2 list-disc space-y-1 pl-5 text-meta text-muted">
+          {analysis.search_basis.map((basis) => (
+            <li key={basis}>{basis}</li>
+          ))}
+          {analysis.notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      </details>
+    </section>
+  );
+}
+
+function SensitivitySummary({
+  result,
+  onApply,
+}: {
+  result: SimulationResultView;
+  onApply: (changes: SimulationChanges) => void;
+}) {
+  const analysis = result.sensitivity;
+  if (!analysis) return null;
+  const material = analysis.one_at_a_time.filter((move) => move.material);
+  const row = (move: SensitivityMoveView) => (
+    <li key={move.label} className="rounded-lg border border-line bg-sunk/60 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-meta font-semibold text-ink">{move.label}</span>
+        <button
+          type="button"
+          className="btn btn-small ml-auto"
+          onClick={() => onApply(move.changes)}
+        >
+          Apply
+        </button>
+      </div>
+      <p className="mt-1 text-micro text-muted">
+        {move.resolved.length > 0 && <>Resolved: {move.resolved.join(', ')}. </>}
+        {move.worsened.length > 0 && <>Worsened: {move.worsened.join(', ')}. </>}
+        {move.newly_admissible.length > 0 && (
+          <>Newly admissible: {move.newly_admissible.length}. </>
+        )}
+        {move.newly_blocked.length > 0 && <>Newly blocked: {move.newly_blocked.length}.</>}
+      </p>
+    </li>
+  );
+  return (
+    <section className="sheet p-5 sm:p-6" aria-labelledby="sensitivity-title">
+      <p className="eyebrow">Sensitivity</p>
+      <h3 id="sensitivity-title" className="mt-0.5">
+        What actually matters
+      </h3>
+      <h4 className="mt-3 text-meta font-semibold text-ink">One at a time</h4>
+      {material.length === 0 ? (
+        <p className="mt-1 text-meta text-muted">
+          No single evidenced move changed a condition or an admissible option.
+        </p>
+      ) : (
+        <ul className="m-0 mt-2 list-none space-y-2 p-0">{material.map(row)}</ul>
+      )}
+      <h4 className="mt-4 text-meta font-semibold text-ink">Interactions</h4>
+      {analysis.interactions.length === 0 ? (
+        <p className="mt-1 text-meta text-muted">No interaction pair was examined material.</p>
+      ) : (
+        <ul className="m-0 mt-2 list-none space-y-2 p-0">
+          {analysis.interactions.slice(0, 8).map(row)}
+        </ul>
+      )}
+      <ul className="m-0 mt-3 list-disc space-y-1 pl-5 text-micro text-muted">
+        {analysis.notes.map((note) => (
+          <li key={note}>{note}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function PreviewResult({
   result,
   inputsChanged,
+  onApply,
 }: {
   result: SimulationResultView;
   inputsChanged: boolean;
+  onApply: (changes: SimulationChanges) => void;
 }) {
   const engineBacked = result.mode === 'isolated_policy_replay';
   return (
@@ -198,6 +466,14 @@ function PreviewResult({
             {engineBacked ? 'Engine-backed policy replay' : 'Commercial preview only'}
           </Tag>
           <Tag tone="info">Delivery tier {result.delivery_tier}</Tag>
+          {result.simulation_tier && (
+            <Tag tone="accent">{result.simulation_tier.replaceAll('_', ' ')}</Tag>
+          )}
+          {result.policy_parity && (
+            <Tag tone={result.policy_parity.restricted ? 'warn' : 'pass'}>
+              Policies: {result.policy_parity.status.replaceAll('_', ' ')}
+            </Tag>
+          )}
           <span className="text-micro text-muted">
             Snapshot {result.original_state_id} · evaluated {when(result.evaluated_at)}
           </span>
@@ -266,6 +542,9 @@ function PreviewResult({
         </div>
       </div>
 
+      <CompensationSummary result={result} />
+      <RecommendationSummary result={result} />
+
       <div className="sheet p-5 sm:p-6" aria-labelledby="unresolved-title">
         <h3 id="unresolved-title">Still unresolved</h3>
         {result.conditions_unresolved.length === 0 ? (
@@ -283,6 +562,8 @@ function PreviewResult({
       </div>
 
       {result.engine_result && <EngineSummary replay={result.engine_result} />}
+      <AgreementSummary result={result} onApply={onApply} />
+      <SensitivitySummary result={result} onApply={onApply} />
 
       <div className="sheet p-5 sm:p-6">
         <h3>What this preview does not do</h3>
@@ -355,6 +636,8 @@ export function RescueSimulator({
   onReset,
 }: RescueSimulatorProps) {
   const budgetId = useId();
+  const offerId = useId();
+  const usageCompensationId = useId();
   const usageId = useId();
   const paidId = useId();
   const exclusivityId = useId();
@@ -364,6 +647,9 @@ export function RescueSimulator({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
   const [preview, setPreview] = useState<Preview>();
+  const [scenarios, setScenarios] = useState<ScenarioSummary[]>([]);
+  const requestSeq = useRef(0);
+  const scenarioSeq = useRef(0);
 
   const stateHash = detail.state.state_hash ?? null;
   const snapshotKey = snapshotSignature({
@@ -371,6 +657,8 @@ export function RescueSimulator({
     decisionId: decision.id,
     stateHash,
     reconstructedAt: detail.state.reconstructed_at,
+    policyVersion: decision.policy_version ?? null,
+    weightsVersion: decision.weights_version ?? null,
   });
   const currentChangesKey = JSON.stringify(buildChanges(form).changes);
   const outdated = preview !== undefined && preview.snapshotKey !== snapshotKey;
@@ -391,10 +679,37 @@ export function RescueSimulator({
     setForm((current) => ({ ...current, [key]: value }));
 
   const reset = () => {
+    requestSeq.current += 1; // late responses for the old scenario are ignored
     setForm(EMPTY_FORM);
     setPreview(undefined);
     setError(undefined);
+    setScenarios([]);
     onReset?.();
+  };
+
+  const applyChanges = (changes: SimulationChanges) => {
+    setForm({
+      brandBudget:
+        changes.brand_budget_cents !== undefined
+          ? String(changes.brand_budget_cents / 100)
+          : '',
+      brandOffer:
+        changes.brand_offer_cents !== undefined ? String(changes.brand_offer_cents / 100) : '',
+      usageCompensation:
+        changes.usage_compensation_cents !== undefined
+          ? String(changes.usage_compensation_cents / 100)
+          : '',
+      usageDuration:
+        changes.usage_duration_days !== undefined
+          ? String(changes.usage_duration_days)
+          : '',
+      paidUsage: changes.paid_usage ?? 'unchanged',
+      exclusivityDuration:
+        changes.exclusivity_duration_days !== undefined
+          ? String(changes.exclusivity_duration_days)
+          : '',
+      carveout: changes.existing_partner_carveout ?? '',
+    });
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -414,15 +729,36 @@ export function RescueSimulator({
         captured_at: detail.state.reconstructed_at,
       },
     };
+    const sequence = requestSeq.current + 1;
+    requestSeq.current = sequence;
     setPending(true);
     setError(undefined);
     try {
       const result = await simulate(request);
+      if (sequence !== requestSeq.current) return; // a newer request superseded this one
       setPreview({ snapshotKey, changesKey: JSON.stringify(changes), result });
+      scenarioSeq.current += 1;
+      const summary: ScenarioSummary = {
+        id: scenarioSeq.current,
+        fields: Object.keys(changes),
+        recommended:
+          result.recommendation_comparison?.hypothetical_recommended_candidate_id ??
+          result.ranked_replay?.recommended_candidate_id ??
+          null,
+        affected: result.conditions_affected.length,
+        unresolved: result.conditions_unresolved.length,
+        tier: result.simulation_tier ?? result.mode,
+      };
+      setScenarios((current) => {
+        const key = JSON.stringify(changes);
+        const kept = current.filter((item) => JSON.stringify(item.fields) !== key);
+        return [...kept, summary].slice(-3);
+      });
     } catch (cause) {
+      if (sequence !== requestSeq.current) return;
       setError(cause instanceof Error ? cause.message : 'The preview could not be computed.');
     } finally {
-      setPending(false);
+      if (sequence === requestSeq.current) setPending(false);
     }
   };
 
@@ -529,6 +865,44 @@ export function RescueSimulator({
                 />
                 <p className="mt-1 text-micro text-muted">
                   A ceiling only: it does not raise the current offer.
+                </p>
+              </div>
+              <div>
+                <label className="text-meta font-semibold text-ink" htmlFor={offerId}>
+                  Brand offer (USD)
+                </label>
+                <input
+                  id={offerId}
+                  className="field mt-1"
+                  inputMode="decimal"
+                  min={0}
+                  placeholder="e.g. 12000"
+                  step="0.01"
+                  type="number"
+                  value={form.brandOffer}
+                  onChange={(event) => update('brandOffer', event.target.value)}
+                />
+                <p className="mt-1 text-micro text-muted">
+                  Independent of the budget: an offer may exceed it and then stays blocked.
+                </p>
+              </div>
+              <div>
+                <label className="text-meta font-semibold text-ink" htmlFor={usageCompensationId}>
+                  Additional usage compensation (USD)
+                </label>
+                <input
+                  id={usageCompensationId}
+                  className="field mt-1"
+                  inputMode="decimal"
+                  min={0}
+                  placeholder="e.g. 2000"
+                  step="0.01"
+                  type="number"
+                  value={form.usageCompensation}
+                  onChange={(event) => update('usageCompensation', event.target.value)}
+                />
+                <p className="mt-1 text-micro text-muted">
+                  On top of the base fee, only when you state it. 0 means no separate fee.
                 </p>
               </div>
               <div>
@@ -643,7 +1017,7 @@ export function RescueSimulator({
             </div>
           )}
           {shown ? (
-            <PreviewResult result={shown} inputsChanged={inputsChanged} />
+            <PreviewResult result={shown} inputsChanged={inputsChanged} onApply={applyChanges} />
           ) : (
             !outdated && (
               <div className="rounded-xl border border-dashed border-line bg-sunk/50 p-5 sm:p-6">
@@ -660,6 +1034,47 @@ export function RescueSimulator({
           )}
         </div>
       </div>
+
+      {scenarios.length > 0 && (
+        <section className="sheet mt-4 p-5 sm:p-6" aria-labelledby="scenario-title">
+          <p className="eyebrow">This session only</p>
+          <h3 id="scenario-title" className="mt-0.5">
+            Scenario comparison
+          </h3>
+          <p className="mt-1 text-meta text-muted">
+            The last {scenarios.length} previewed packages. Nothing is saved; reset clears them.
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="table">
+              <caption className="sr-only">
+                Hypothetical scenarios previewed in this session
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Assumptions</th>
+                  <th scope="col">Top option</th>
+                  <th scope="col">Conditions moved</th>
+                  <th scope="col">Unresolved</th>
+                  <th scope="col">Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scenarios.map((scenario, index) => (
+                  <tr key={scenario.id}>
+                    <th scope="row">{String.fromCharCode(65 + index)}</th>
+                    <td>{scenario.fields.length > 0 ? scenario.fields.join(', ') : 'none'}</td>
+                    <td>{scenario.recommended ?? 'none'}</td>
+                    <td>{scenario.affected}</td>
+                    <td>{scenario.unresolved}</td>
+                    <td>{scenario.tier.replaceAll('_', ' ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
     </section>
   );
 }

@@ -142,3 +142,24 @@ def test_synthetic_candidates_are_proposals_only(state, context) -> None:
         assert candidate.params["execution"] == "simulated_proposal_only"
         assert candidate.requires_creator_consent is True
         assert "hypothetical" in candidate.description.lower()
+
+
+def test_recommendation_genuinely_changes_with_a_carveout(rescuable_state) -> None:
+    snapshot = make_snapshot(state=rescuable_state)
+    before = simulate(snapshot, SimulationChanges(), NOW)
+    after = simulate(snapshot, SimulationChanges(existing_partner_carveout="Nike"), NOW)
+    comparison = after.recommendation_comparison
+    assert comparison.recommendation_changed
+    assert (
+        comparison.baseline_recommended_candidate_id
+        != comparison.hypothetical_recommended_candidate_id
+    )
+    assert (
+        comparison.hypothetical_recommended_candidate_id
+        == after.ranked_replay.recommended_candidate_id
+    )
+    assert comparison.newly_admissible
+    assert (
+        before.ranked_replay.recommended_candidate_id
+        != after.ranked_replay.recommended_candidate_id
+    )

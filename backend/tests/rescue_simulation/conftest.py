@@ -47,9 +47,11 @@ def claim(
     modality: ClaimModality = ClaimModality.STATED_FACT,
     confidence: float = 0.9,
     valid_from: datetime | None = None,
+    claim_id: str | None = None,
+    authority: str | None = None,
 ) -> Claim:
     return Claim(
-        id=f"clm_{subject}_{predicate}".replace(" ", "_"),
+        id=claim_id or f"clm_{subject}_{predicate}".replace(" ", "_"),
         deal_id=DEAL_ID,
         subject=subject,
         predicate=predicate,
@@ -60,6 +62,7 @@ def claim(
         confidence=confidence,
         evidence=[EvidenceRef(event_id=event_id, quote=quote)],
         valid_from=valid_from,
+        authority=authority,
     )
 
 
@@ -358,6 +361,53 @@ def conflicting_consent_state() -> DealState:
             event_id="evt_consent_2",
             quote="Actually, I do not approve the campaign.",
             party=PartyRole.CREATOR,
+        ),
+    ]
+    return make_state(claims)
+
+
+@pytest.fixture()
+def withdrawn_consent_state() -> DealState:
+    """An old approval followed by a later creator revocation."""
+
+    claims = [
+        *base_claims(),
+        claim(
+            "creator_consent",
+            "campaign",
+            True,
+            event_id="evt_consent_1",
+            quote="I approve the campaign.",
+            party=PartyRole.CREATOR,
+            valid_from=NOW - timedelta(days=3),
+        ),
+        claim(
+            "creator_consent",
+            "revoked",
+            True,
+            event_id="evt_consent_2",
+            quote="I withdraw my approval for the campaign.",
+            party=PartyRole.CREATOR,
+            valid_from=NOW - timedelta(days=1),
+        ),
+    ]
+    return make_state(claims)
+
+
+@pytest.fixture()
+def brand_consent_state() -> DealState:
+    """A brand representative claims the creator approved: not creator consent."""
+
+    claims = [
+        *base_claims(),
+        claim(
+            "creator_consent",
+            "campaign",
+            True,
+            event_id="evt_consent_1",
+            quote="The creator told us on the call that they approve.",
+            party=PartyRole.BRAND,
+            authority="brand representative relaying",
         ),
     ]
     return make_state(claims)

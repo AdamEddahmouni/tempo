@@ -32,9 +32,10 @@ from app.actions.context import (
     ActionContext,
     StateFacts,
     as_bool,
+    normalize_key,
 )
 from app.domain.base import ContractModel
-from app.domain.context import DealState, EvidenceRef
+from app.domain.context import ClaimModality, DealState, EvidenceRef
 from app.domain.intelligence import BlockerCode, DiagnosisResult
 from app.rescue_simulation.changes import (
     PaidUsageChange,
@@ -98,9 +99,12 @@ _LABELS: dict[ConditionId, str] = {
 }
 
 _AFFECTS: dict[ConditionId, tuple[SimulationField, ...]] = {
-    ConditionId.BRAND_BUDGET: (SimulationField.BRAND_BUDGET,),
-    ConditionId.CREATOR_RATE_FLOOR: (),
-    ConditionId.PAID_USAGE_COMPENSATION: (SimulationField.PAID_USAGE,),
+    ConditionId.BRAND_BUDGET: (SimulationField.BRAND_BUDGET, SimulationField.BRAND_OFFER),
+    ConditionId.CREATOR_RATE_FLOOR: (SimulationField.BRAND_OFFER,),
+    ConditionId.PAID_USAGE_COMPENSATION: (
+        SimulationField.PAID_USAGE,
+        SimulationField.USAGE_COMPENSATION,
+    ),
     ConditionId.USAGE_DURATION_LIMIT: (SimulationField.USAGE_DURATION,),
     ConditionId.EXCLUSIVITY_OVERLAP: (
         SimulationField.EXCLUSIVITY_DURATION,
@@ -194,6 +198,50 @@ def _is_terminal(facts: StateFacts, diagnosis: DiagnosisResult) -> bool:
         return True
     status = facts.value(REJECTION_SUBJECTS, ("status",))
     return isinstance(status, str) and status.strip().lower() in {"rejected", "declined", "lost"}
+
+
+def _consent_obstruction(facts: StateFacts) -> str | None:
+    """A revocation, conditional status or non-creator author overrides a flag.
+
+    The host context is authoritative for consent, but a boolean flag must not
+    outrank a recorded withdrawal or a conditional status.  This is a
+    conservative second check, not a re-implementation of consent verification.
+    """
+
+    for claim in facts.matching(CONSENT_SUBJECTS):
+        predicate = normalize_key(claim.predicate)
+        value = claim.value
+        if predicate in {"revoked", "withdrawn", "rescinded", "withdraw", "revoke"} and as_bool(
+            value, False
+        ):
+            return "the record contains a revocation or withdrawal"
+        if predicate in {"status", "state"} and isinstance(value, str):
+            lowered = value.strip().lower()
+            if lowered in {
+                "revoked",
+                "withdrawn",
+                "rescinded",
+                "conditional",
+                "pending",
+                "rejected",
+                "ambiguous",
+                "absent",
+                "none",
+            }:
+                return f"the consent status is '{lowered}'"
+        if claim.modality is ClaimModality.REJECTED:
+            return "a consent claim was rejected"
+    for claim in facts.matching(("creator_approval",), ("status", "pending", "approved")):
+        predicate = normalize_key(claim.predicate)
+        if predicate == "status" and isinstance(claim.value, str):
+            lowered = claim.value.strip().lower()
+            if lowered in {"pending", "conditional", "rejected", "revoked", "withdrawn"}:
+                return f"creator approval is '{lowered}'"
+        if predicate == "pending" and as_bool(claim.value, False):
+            return "creator approval is pending"
+        if predicate == "approved" and as_bool(claim.value, True) is False:
+            return "creator approval was refused"
+    return None
 
 
 def _outcome(
@@ -363,12 +411,27 @@ def evaluate_conditions(
                 )
             )
     elif changes.paid_usage is PaidUsageChange.INCLUDED or recorded_rights:
-        if recorded_comp is not None and recorded_comp > 0:
+        effective_comp = (
+            changes.usage_compensation_cents
+            if changes.usage_compensation_cents is not None
+            else recorded_comp
+        )
+        assumed = (
+            changes.usage_compensation_cents is not None
+            and changes.usage_compensation_cents != recorded_comp
+        )
+        assumed_note = (
+            " This figure is assumed: the acceptance replay still uses the recorded terms."
+            if assumed
+            else ""
+        )
+        if effective_comp is not None and effective_comp > 0:
             outcomes.append(
                 _outcome(
                     ConditionId.PAID_USAGE_COMPENSATION,
                     ConditionStatus.SATISFIED,
-                    f"Paid usage is paired with {_money(recorded_comp)} of recorded compensation.",
+                    f"Paid usage is paired with {_money(effective_comp)} of compensation."
+                    f"{assumed_note}",
                     changes=changes,
                     evidence=_evidence(facts, (*USAGE_SUBJECTS, *WHITELISTING_SUBJECTS)),
                 )
@@ -550,7 +613,19 @@ def evaluate_conditions(
         )
 
     # -- consent, disclosure, terminal status -------------------------------
-    if context.creator_consent_verified:
+    obstruction = _consent_obstruction(facts)
+    if obstruction is not None:
+        outcomes.append(
+            _outcome(
+                ConditionId.CREATOR_CONSENT,
+                ConditionStatus.BLOCKED,
+                f"Creator consent is not established: {obstruction}. A boolean flag cannot "
+                "override a recorded withdrawal or a conditional status.",
+                changes=changes,
+                evidence=_evidence(facts, CONSENT_SUBJECTS),
+            )
+        )
+    elif context.creator_consent_verified:
         outcomes.append(
             _outcome(
                 ConditionId.CREATOR_CONSENT,

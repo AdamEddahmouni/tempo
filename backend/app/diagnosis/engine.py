@@ -217,7 +217,10 @@ class DiagnosisEngine:
             if h.code == SILENCE:
                 h.role = SYMPTOM
             elif h.code == MISSING:
-                h.role = CONTRIBUTING if roots else ROOT
+                if h.confidence >= PRIMARY_FLOOR and self._has_direct(view, h):
+                    h.role = ROOT
+                else:
+                    h.role = CONTRIBUTING if roots else ROOT
             elif (
                 h.code == SCHED
                 and PAYMENT in codes

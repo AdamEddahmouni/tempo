@@ -359,6 +359,10 @@ class IntegratedDealEngine:
                 "exclusivity_carveout_unnamed": derived.exclusivity_carveout_unnamed,
             },
         )
+        if effective.unverifiable_rule_keys:
+            overrides["unverifiable_policies"] = effective.unverifiable_rule_keys
+        if effective.state_policy_constraints:
+            overrides["state_policy_constraints"] = effective.state_policy_constraints
         followups, recent_outbound = self._outbound_activity(state.deal_id, now)
         if followups and not derived.followup_timestamps:
             overrides["followup_timestamps"] = followups

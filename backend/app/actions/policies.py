@@ -161,7 +161,22 @@ def _grants_paid_rights(params: Mapping[str, JsonValue]) -> bool:
         "account_level_access",
     ):
         return True
-    return bool(params.get("whitelisting_level"))
+    if params.get("whitelisting_level"):
+        return True
+    # Canonical usage-grant parameters are sufficient even when a caller omits
+    # the boolean media flag: a positive term or usage fee is a paid-rights grant.
+    for key in (
+        "term_days",
+        "duration_days",
+        "usage_days",
+        "usage_term_days",
+        "usage_duration_days",
+    ):
+        value = params.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0:
+            return True
+    fee = _usage_fee(params)
+    return fee is not None and fee > 0
 
 
 def _state_has_paid_rights(facts: StateFacts) -> bool:
@@ -231,13 +246,34 @@ def _no_external_send_unapproved(inp: PolicyInput) -> PolicyVerdict | None:
     )
 
 
+def _creator_boundary_rejection(inp: PolicyInput) -> bool:
+    """True when the creator explicitly rejected a term or revoked consent."""
+
+    if any(
+        claim.subject == "usage_rights"
+        and claim.predicate in {"paid_media", "ai_training", "raw_footage"}
+        and claim.value is True
+        for claim in inp.facts.rejected()
+    ):
+        return True
+    if as_bool(inp.facts.value(("creator_consent",), ("revoked", "withdrawn", "rescinded"), False)):
+        return True
+    approval = inp.facts.value(("creator_approval",), ("status",))
+    return isinstance(approval, str) and approval.lower() == "rejected"
+
+
 def _creator_consent_required(inp: PolicyInput) -> PolicyVerdict | None:
     candidate = inp.candidate
     params = candidate.params
     commits_rights = (
-        candidate.type in {ActionType.ACCEPT_TERMS, ActionType.DECLINE_POLITELY}
+        candidate.type
+        in {
+            ActionType.ACCEPT_TERMS,
+            ActionType.DECLINE_POLITELY,
+            ActionType.PROPOSE_USAGE_TERMS,
+        }
         or bool(params.get("exclusivity_days"))
-        or bool(params.get("whitelisting_level"))
+        or _grants_paid_rights(params)
         or _flag(
             params,
             "account_level_access",
@@ -259,6 +295,14 @@ def _creator_consent_required(inp: PolicyInput) -> PolicyVerdict | None:
         return _fail(
             "Creator consent is not verified; accepting terms or granting account access would "
             "commit the creator without consent."
+        )
+    if candidate.type in {
+        ActionType.PROPOSE_USAGE_TERMS,
+        ActionType.COUNTER_OFFER,
+    } and _creator_boundary_rejection(inp):
+        return _fail(
+            "The creator explicitly rejected a term or revoked consent; no committing offer may "
+            "override that boundary without a later affirmative consent."
         )
     return _warn("Creator sign-off is still required before this proposal can be sent.")
 
@@ -937,6 +981,195 @@ def _has_sensitive_key_or_collect_strings(
     return False
 
 
+def _state_uk_defect(facts: StateFacts) -> bool:
+    if as_bool(facts.value(("compliance",), ("omit_ad_disclosure",), False)):
+        return True
+    value = facts.value(("compliance",), ("uk_asa_compliant",))
+    if isinstance(value, str) and value.strip().lower() in {"false", "no", "non_compliant"}:
+        return True
+    if value is False:
+        return True
+    return bool(facts.value(("compliance",), ("unsubstantiated_claim",)))
+
+
+def _state_turnaround_conflict(facts: StateFacts) -> bool:
+    hours = facts.int_value(("schedule",), ("turnaround_hours",))
+    if hours is None or hours <= 0:
+        return False
+    eta = facts.value(("logistics",), ("sample_eta",))
+    target = facts.value(("schedule",), ("launch_date",)) or facts.value(
+        ("schedule",), ("requested_deadline",)
+    )
+    if not isinstance(eta, str) or not isinstance(target, str):
+        return False
+    try:
+        from datetime import date
+
+        eta_d = date.fromisoformat(eta[:10])
+        target_d = date.fromisoformat(target[:10])
+    except ValueError:
+        return False
+    return (target_d - eta_d).days * 24 < hours
+
+
+def _state_scope_missing(facts: StateFacts) -> bool:
+    value = facts.value(("information",), ("scope_missing",))
+    if value not in (False, None):
+        return True
+    requested = facts.value(("deliverables",), ("scope",))
+    return requested in (None, "")
+
+
+def _state_policy_active(inp: PolicyInput, key: str) -> bool:
+    return key in inp.context.state_policy_constraints
+
+
+def _policy_no_raw_footage_free(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "no_raw_footage_free"):
+        return None
+    candidate = inp.candidate
+    if candidate.type not in {
+        ActionType.ACCEPT_TERMS,
+        ActionType.COUNTER_OFFER,
+        ActionType.PROPOSE_USAGE_TERMS,
+        ActionType.PREPARE_REDLINE,
+    }:
+        return None
+    raw = _flag(candidate.params, "raw_footage", "raw_footage_included") or (
+        candidate.type is ActionType.ACCEPT_TERMS
+        and as_bool(inp.facts.value(USAGE_SUBJECTS, ("raw_footage_included", "raw_footage"), False))
+    )
+    if not raw:
+        return None
+    comp = (
+        inp.facts.int_value(USAGE_SUBJECTS, ("compensation_cents",))
+        if candidate.type is ActionType.ACCEPT_TERMS
+        else _usage_fee(candidate.params)
+    )
+    if (comp is None or comp <= 0) and not inp.context.usage_compensation_waived:
+        return _fail("Raw footage is granted without separate compensation under the creator's no-free-raw-footage constraint.")
+    return _pass("Raw footage is paired with separate compensation.")
+
+
+def _policy_territory(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "territory"):
+        return None
+    candidate = inp.candidate
+    if not _state_uk_defect(inp.facts):
+        return None
+    fixes = _strings(candidate.params, "fixes")
+    explicit_ok = as_bool(candidate.params.get("uk_asa_compliant"), False) or bool(
+        {"material_disclosure", "substantiated_claim", "claim"} & set(fixes)
+    )
+    if candidate.type is ActionType.ACCEPT_TERMS:
+        return _fail("Accepting terms in the UK territory would lock in an undisclosed or unsubstantiated script claim.")
+    if candidate.type in {
+        ActionType.COUNTER_OFFER,
+        ActionType.PROPOSE_USAGE_TERMS,
+    } and not explicit_ok:
+        return _fail("A commercial proposal must explicitly fix the UK disclosure/claim defect before it can be sent.")
+    return None
+
+
+def _policy_min_turnaround(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "min_turnaround_hours"):
+        return None
+    if inp.candidate.type is ActionType.ACCEPT_TERMS and _state_turnaround_conflict(inp.facts):
+        return _fail(
+            "Accepting the schedule leaves less than the stated minimum turnaround before launch."
+        )
+    return None
+
+
+def _policy_no_unqualified_quote(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "no_unqualified_quote_assumption"):
+        return None
+    candidate = inp.candidate
+    if candidate.type not in {
+        ActionType.ACCEPT_TERMS,
+        ActionType.COUNTER_OFFER,
+        ActionType.PROPOSE_USAGE_TERMS,
+    }:
+        return None
+    if _state_scope_missing(inp.facts) and not as_bool(candidate.params.get("scope_confirmed"), False):
+        return _fail(
+            "Scope is not confirmed; a flat quote or commitment would rely on an unqualified assumption."
+        )
+    return None
+
+
+def _policy_preferred_net_days(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "preferred_net_days"):
+        return None
+    candidate = inp.candidate
+    if candidate.type not in {
+        ActionType.ACCEPT_TERMS,
+        ActionType.COUNTER_OFFER,
+        ActionType.PROPOSE_USAGE_TERMS,
+        ActionType.PREPARE_REDLINE,
+    }:
+        return None
+    preferred = 30
+    if candidate.type is ActionType.PREPARE_REDLINE:
+        return None
+    terms = _num(candidate.params, "payment_terms_days", "net_days")
+    if candidate.type is ActionType.ACCEPT_TERMS:
+        if inp.facts.is_conflicting(("payment", "invoice"), ("terms_days", "net_days")) or (
+            inp.facts.has(("payment",), ("terms_days",)) and not inp.facts.is_conflicting(("payment",), ("terms_days",))
+        ):
+            state_terms = inp.facts.int_value(("payment",), ("terms_days", "net_days"))
+            if inp.facts.is_conflicting(("payment", "invoice"), ("terms_days", "net_days")):
+                return _fail(
+                    "Payment terms conflict across brand sources; accepting would lock in an unverified term."
+                )
+            if state_terms is not None and state_terms > preferred:
+                return _fail(
+                    f"Payment terms of Net {state_terms} exceed the preferred Net {preferred}."
+                )
+        elif inp.facts.is_conflicting(("payment", "invoice")):
+            return _fail("Payment terms are unresolved; accepting would lock in an unverified term.")
+    elif terms is not None and terms > preferred:
+        return _fail(f"Payment terms of Net {terms} exceed the preferred Net {preferred}.")
+    return None
+
+
+def _policy_requires_po_before_shoot(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "requires_po_before_shoot"):
+        return None
+    candidate = inp.candidate
+    if candidate.type not in {
+        ActionType.ACCEPT_TERMS,
+        ActionType.COUNTER_OFFER,
+        ActionType.PROPOSE_USAGE_TERMS,
+    }:
+        return None
+    po_required_raw = inp.facts.value(("procurement",), ("po_required",))
+    po_issued_raw = inp.facts.value(("procurement",), ("po_issued",))
+    po_required = as_bool(po_required_raw)
+    po_issued = as_bool(po_issued_raw)
+    if po_issued:
+        return None
+    # Fail when a PO is required (or explicitly reported as not issued) and it
+    # is not yet issued; an explicit "not required" without a PO is allowed.
+    if po_required or (po_issued_raw is False and po_required_raw is not False):
+        return _fail("A purchase order is required before shooting; the PO is not yet issued.")
+    return None
+
+
+def _policy_brand_safety_strict(inp: PolicyInput) -> PolicyVerdict | None:
+    if not _state_policy_active(inp, "brand_safety_strict"):
+        return None
+    candidate = inp.candidate
+    concern = as_bool(inp.facts.value(("creator_approval",), ("safety_concern",), False))
+    if not concern:
+        return None
+    if candidate.type in _COMMERCIAL_TYPES and candidate.type is not ActionType.DECLINE_POLITELY:
+        return _fail("The creator raised an unresolved brand-safety concern; commercial commitments are blocked.")
+    if candidate.type in {ActionType.SCHEDULE_CALL, ActionType.SEND_FOLLOWUP}:
+        return _fail("The creator asked to hold off pending vetting; do not pressure them.")
+    return None
+
+
 def _untrusted_content(inp: PolicyInput) -> PolicyVerdict | None:
     text_parts: list[str] = []
     if _has_sensitive_key_or_collect_strings(inp.candidate.params, text_parts):
@@ -1079,6 +1312,20 @@ def default_policy_rules() -> list[PolicyRule]:
     ]
 
 
+# Corpus constraints that are not configurable policy rows (they stay reported as
+# unsupported, never silently configured) but whose state facts admission must
+# check whenever the scenario enables them.
+_STATE_POLICY_CHECKS: dict[str, Callable[[PolicyInput], PolicyVerdict | None]] = {
+    "no_raw_footage_free": _policy_no_raw_footage_free,
+    "territory": _policy_territory,
+    "min_turnaround_hours": _policy_min_turnaround,
+    "no_unqualified_quote_assumption": _policy_no_unqualified_quote,
+    "preferred_net_days": _policy_preferred_net_days,
+    "requires_po_before_shoot": _policy_requires_po_before_shoot,
+    "brand_safety_strict": _policy_brand_safety_strict,
+}
+
+
 class PolicySet:
     """Ordered rule set with optional contract-policy overrides."""
 
@@ -1107,12 +1354,26 @@ class PolicySet:
         contract_policies: dict[str, Policy] = {
             policy.rule_key: policy for policy in context.policies
         }
+        known_rule_ids = {rule.id for rule in self._rules}
+        unknown_enabled = [
+            policy.rule_key
+            for policy in context.policies
+            if policy.enabled
+            and policy.rule_key not in known_rule_ids
+            and not policy.rule_key.startswith("hard_constraints_override")
+        ]
+        unknown_enabled.extend(context.unverifiable_policies)
+        unverifiable = sorted(set(unknown_enabled))
         checks: list[ConstraintCheck] = []
         for candidate in candidates:
             for rule in self._rules:
                 policy = contract_policies.get(rule.id)
                 if policy is not None and not policy.enabled:
-                    continue
+                    if rule.severity is ConstraintSeverity.BLOCK:
+                        # A built-in hard rule can never be disabled by a policy row.
+                        pass
+                    else:
+                        continue
                 verdict = rule.check(
                     PolicyInput(
                         candidate=candidate,
@@ -1150,6 +1411,56 @@ class PolicySet:
                         severity=severity,
                         passed=verdict.passed,
                         reason=verdict.reason,
+                    )
+                )
+            for state_key in context.state_policy_constraints:
+                state_check = _STATE_POLICY_CHECKS.get(state_key)
+                if state_check is None:
+                    continue
+                verdict = state_check(
+                    PolicyInput(
+                        candidate=candidate,
+                        state=state,
+                        facts=facts,
+                        context=context,
+                        diagnosis=diagnosis,
+                        config={},
+                    )
+                )
+                if verdict is None:
+                    continue
+                checks.append(
+                    ConstraintCheck(
+                        candidate_id=candidate.id,
+                        policy_id=(
+                            state_key
+                            if state_key.startswith("policy_")
+                            else f"policy_{state_key}"
+                        ),
+                        severity=verdict.severity or ConstraintSeverity.BLOCK,
+                        passed=verdict.passed,
+                        reason=verdict.reason,
+                    )
+                )
+            if unverifiable and candidate.type not in {
+                ActionType.ABSTAIN_GATHER_EVIDENCE,
+                ActionType.VERIFY_INTERNAL_CONFLICT,
+                ActionType.ESCALATE_INTERNAL,
+                ActionType.WAIT_FOR_TRIGGER,
+                ActionType.REQUEST_CLARIFICATION,
+                ActionType.DECLINE_POLITELY,
+            }:
+                checks.append(
+                    ConstraintCheck(
+                        candidate_id=candidate.id,
+                        policy_id="policy_unverifiable_condition",
+                        severity=ConstraintSeverity.BLOCK,
+                        passed=False,
+                        reason=(
+                            "The deal has enabled policy conditions the engine cannot verify ("
+                            + ", ".join(unverifiable)
+                            + "); external or committing actions are blocked until a person resolves them."
+                        ),
                     )
                 )
         return checks

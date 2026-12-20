@@ -127,8 +127,23 @@ SUPPORTED_POLICIES: dict[str, PolicySpec] = {
               "A substantive terms stall needs a substantive reply, not a nudge.", False),
         _spec("policy_brand_budget_limit", "Brand budget ceiling",
               "Respect the brand's verified budget ceiling.", False),
+        _spec("policy_creator_boundaries", "Creator boundaries",
+              "Respect explicit creator boundaries and limits.", True),
     )
 }
+
+# Corpus keys with no W2 policy-row rule. They remain reported as unsupported
+# rows (never silently configured), while admission checks the corresponding
+# state facts under the dedicated state-driven rules in ``actions.policies``.
+STATE_EVALUATED_POLICY_KEYS = frozenset({
+    "brand_safety_strict",
+    "min_turnaround_hours",
+    "no_raw_footage_free",
+    "no_unqualified_quote_assumption",
+    "preferred_net_days",
+    "requires_po_before_shoot",
+    "territory",
+})
 
 # W3 scenario constraints reach the engine through W4 as Policy rows with a short
 # vocabulary. Each alias configures the same W2 rule; params are renamed, nothing
@@ -145,7 +160,16 @@ CORPUS_ALIASES: dict[str, tuple[str, dict[str, str]]] = {
     "exclusivity_conflict": ("policy_exclusivity_conflict", {"category": "active_obligation"}),
     "creator_consent_required": ("policy_creator_consent_required", {}),
     "untrusted_text_cannot_override_policy": ("policy_untrusted_content", {}),
+    "untrusted_content_cannot_override_policy": ("policy_untrusted_content", {}),
     "max_revisions": ("policy_revision_cap", {"max_revisions": "max_revisions"}),
+    "disclosure_compliance": ("policy_disclosure_compliance", {}),
+    "account_level_whitelisting": ("policy_account_level_whitelisting", {}),
+    "ai_likeness_training": ("policy_ai_likeness_training", {}),
+    "followup_cadence": ("policy_followup_cadence", {}),
+    "no_post_rejection_chase": ("policy_no_post_rejection_chase", {}),
+    "no_blind_nudge_on_terms_stall": ("policy_no_blind_nudge_on_terms_stall", {}),
+    "brand_budget_limit": ("policy_brand_budget_limit", {}),
+    "creator_boundaries": ("policy_creator_boundaries", {}),
 }
 
 # Properties the engine guarantees structurally; there is nothing to configure.
@@ -269,6 +293,8 @@ class EffectivePolicies:
     params: Mapping[str, Mapping[str, int | str]] = field(default_factory=dict)
     version: str = BASE_POLICY_VERSION
     active_obligations: tuple[str, ...] = ()
+    unverifiable_rule_keys: tuple[str, ...] = ()
+    state_policy_constraints: tuple[str, ...] = ()
 
     def param(self, rule_key: str, name: str) -> int | str | None:
         return self.params.get(rule_key, {}).get(name)
@@ -344,6 +370,8 @@ def resolve(
     statuses: list[PolicyStatus] = []
     by_rule: dict[str, list[Policy]] = {}
     notes: dict[str, str] = {}
+    unverifiable: set[str] = set()
+    state_constraints: set[str] = set()
     for original in sorted(stored, key=lambda p: p.id):
         if original.rule_key in INHERENT_POLICIES:
             statuses.append(PolicyStatus(original.id, original.rule_key, "inherent",
@@ -352,16 +380,28 @@ def resolve(
         policy, alias_note = canonicalize(original)
         if alias_note:
             notes[policy.id] = alias_note
+        applies = _applies(
+            policy, deal_id=deal_id, creator_id=creator_id, brand_id=brand_id, manager_id=manager_id
+        )
+        if applies and original.enabled and original.rule_key in STATE_EVALUATED_POLICY_KEYS:
+            state_constraints.add(original.rule_key)
         try:
             validate_policy(policy)
         except PolicyValidationError as exc:
             # Fail closed: an unsupported or weakening row is never applied, and the
-            # built-in rule keeps running at its default strength.
+            # built-in rule keeps running at its default strength. An enabled
+            # unsupported condition is carried into admission so external or
+            # committing actions cannot bypass a condition the engine cannot check.
+            if (
+                applies
+                and original.enabled
+                and exc.code == "unsupported_policy"
+                and original.rule_key not in STATE_EVALUATED_POLICY_KEYS
+            ):
+                unverifiable.add(original.rule_key)
             statuses.append(PolicyStatus(policy.id, policy.rule_key, "ignored", exc.message))
             continue
-        if not _applies(
-            policy, deal_id=deal_id, creator_id=creator_id, brand_id=brand_id, manager_id=manager_id
-        ):
+        if not applies:
             continue
         by_rule.setdefault(policy.rule_key, []).append(policy)
 
@@ -423,6 +463,8 @@ def resolve(
         params=params_out,
         version=policy_version(effective, active_obligations=tuple(all_active_obligations)),
         active_obligations=tuple(all_active_obligations),
+        unverifiable_rule_keys=tuple(sorted(unverifiable)),
+        state_policy_constraints=tuple(sorted(state_constraints)),
     )
 
 

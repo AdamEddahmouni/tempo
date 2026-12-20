@@ -152,6 +152,13 @@ class _Signals:
     signoff_gate: bool = False
     # Primary internal approval still open, but inside a committed window.
     approval_window: bool = False
+    root_codes: frozenset[BlockerCode] = frozenset()
+    primary_sub: str | None = None
+    legal_risks: tuple[tuple[str, str, Claim], ...] = ()
+    noncash: bool = False
+    execution_pending: bool = False
+    creator_approval_status: str | None = None
+    rights_rejected: bool = False
 
     @classmethod
     def build(
@@ -239,6 +246,78 @@ class _Signals:
         contact_claim = facts.best(("contact", "brand_contact"), ("name", "turnover"))
         last_brand_contact = str(contact_claim.value) if contact_claim is not None else None
 
+        primary_hyp = next(
+            (
+                h
+                for h in diagnosis.hypotheses
+                if h.code is primary and h.causal_role is not None
+            ),
+            None,
+        )
+        primary_sub = primary_hyp.sub_code if primary_hyp is not None else None
+        root_codes = frozenset(
+            h.code
+            for h in diagnosis.hypotheses
+            if h.causal_role is not None and h.causal_role.value in _ROOT_ROLES
+        )
+        legal_risks: list[tuple[str, str, Claim]] = []
+        legal_labels = {
+            "work_for_hire": "work-for-hire copyright assignment",
+            "ai_training_clause": "AI training / likeness clause",
+            "uncapped_indemnity": "uncapped indemnity",
+            "unilateral_termination": "unilateral termination right",
+            "perpetual_worldwide_license": "perpetual worldwide license",
+            "kill_fee_pct_post_shoot": "kill-fee term after shoot",
+            "review_required": "contract wording held for legal review",
+        }
+        for pred, label in legal_labels.items():
+            claim = facts.best(("legal",), (pred,))
+            if claim is None:
+                continue
+            value = claim.value
+            if value is None or value is False:
+                continue
+            if (
+                pred == "kill_fee_pct_post_shoot"
+                and isinstance(value, (int, float))
+                and value >= 25
+                and claim.party is PartyRole.CREATOR
+            ):
+                continue
+            legal_risks.append((pred, label, claim))
+        revision_values: list[int] = []
+        for claim in facts.matching(("deliverables",), ("revision_rounds_included",)):
+            if claim.value == "unlimited":
+                revision_values.append(99)
+            elif isinstance(claim.value, int) and not isinstance(claim.value, bool):
+                revision_values.append(claim.value)
+        if revision_values:
+            revisions_value: int | None = max(revision_values)
+        else:
+            revisions_value = as_int(
+                facts.value(REVISION_SUBJECTS, ("rounds", "count")), None
+            )
+        noncash = any(
+            as_bool(facts.value(subjects, ("noncash_offered",), False))
+            for subjects in (("budget", "compensation"),)
+        )
+        approval_claim = facts.best(("creator_approval",), ("status",))
+        creator_approval_status = (
+            str(approval_claim.value) if approval_claim is not None else None
+        )
+        execution_pending = any(
+            as_bool(facts.value(("contract",), (pred,), False))
+            for pred in ("execution_pending", "signature_pending")
+        )
+        rights_rejected = any(
+            claim.subject == "usage_rights"
+            and claim.predicate in {"paid_media", "ai_training", "raw_footage"}
+            and claim.value is True
+            for claim in facts.rejected()
+        ) or as_bool(
+            facts.value(("creator_consent",), ("revoked", "withdrawn", "rescinded"), False)
+        )
+
         return cls(
             facts=facts,
             ctx=context,
@@ -279,7 +358,7 @@ class _Signals:
             floor=context.rate_floor,
             creator_consent=context.creator_consent_verified,
             disclosure_issue=disclosure_issue,
-            revisions=as_int(facts.value(REVISION_SUBJECTS, ("rounds", "count"))),
+            revisions=revisions_value,
             payment_issue=payment_issue,
             rejection=rejection,
             waiting_on_brand=waiting_on_brand,
@@ -289,6 +368,13 @@ class _Signals:
             approval_gated=approval_gated,
             signoff_gate=signoff_gate,
             approval_window=approval_window,
+            root_codes=root_codes,
+            primary_sub=primary_sub,
+            legal_risks=tuple(legal_risks),
+            noncash=noncash,
+            execution_pending=execution_pending,
+            creator_approval_status=creator_approval_status,
+            rights_rejected=rights_rejected,
         )
 
     # -- convenience --------------------------------------------------------
@@ -488,21 +574,52 @@ class CandidateLibrary:
     ) -> list[ActionCandidate]:
         signals = _Signals.build(state, diagnosis, context)
         builder = _Builder(disclosure_issue=signals.disclosure_issue)
-        for generator in (
-            self._abstention_or_wait,
-            self._verify_conflicts,
-            self._clarifications,
-            self._usage_options,
-            self._compensation_options,
-            self._redlines,
-            self._escalations,
-            self._alignment_call,
-            self._payment_followup,
-            self._targeted_followup,
-            self._decline_or_park,
-            self._accept_option,
-        ):
-            generator(builder, signals)
+        insufficient = signals.status is DiagnosisStatus.INSUFFICIENT_EVIDENCE
+        has_conflict_root = BlockerCode.CONFLICTING_INFORMATION in signals.root_codes
+        commercial_allowed = (
+            not insufficient
+            and not signals.rejection
+            and not signals.rights_rejected
+            and not has_conflict_root
+        )
+        commercial_root = bool(
+            signals.root_codes
+            & {
+                BlockerCode.TERMS_COMPENSATION,
+                BlockerCode.BUDGET_MISMATCH,
+                BlockerCode.TERMS_USAGE_RIGHTS,
+            }
+        )
+        generators: list[tuple[bool, object]] = [
+            (True, self._abstention_or_wait),
+            (True, self._verify_conflicts),
+            (True, self._clarifications),
+            (True, self._scheduling_options),
+            (
+                commercial_allowed
+                and BlockerCode.TERMS_USAGE_RIGHTS in signals.root_codes,
+                self._usage_options,
+            ),
+            (commercial_allowed and commercial_root, self._compensation_options),
+            (not insufficient and not signals.rejection, self._redlines),
+            (True, self._escalations),
+            (
+                not insufficient
+                and not signals.rejection
+                and (
+                    len(signals.root_codes) >= 2
+                    or BlockerCode.CONFLICTING_INFORMATION in signals.root_codes
+                ),
+                self._alignment_call,
+            ),
+            (not signals.rejection, self._payment_followup),
+            (not signals.rejection, self._targeted_followup),
+            (True, self._decline_or_park),
+            (commercial_allowed, self._accept_option),
+        ]
+        for enabled, generator in generators:
+            if enabled:
+                generator(builder, signals)  # type: ignore[operator]
         return builder.finish()
 
     # -- generators ---------------------------------------------------------
@@ -651,6 +768,63 @@ class CandidateLibrary:
                     s.facts.quoted_evidence(WHITELISTING_SUBJECTS),
                 )
             )
+        promised = s.facts.best(("information",), ("promised",))
+        if promised is not None:
+            asks.insert(
+                0,
+                (
+                    "request_promised_details",
+                    "Request the promised brief/details and confirm any missing timeline, shipping ETA or scope.",
+                    PartyRole.BRAND,
+                    promised.evidence,
+                ),
+            )
+        scope_missing = s.facts.best(("information",), ("scope_missing",))
+        if scope_missing is not None and not s.is_primary(BlockerCode.COMMUNICATION_SILENCE):
+            asks.insert(
+                0,
+                (
+                    "confirm_scope",
+                    "Ask for deliverables, platforms, timeline, budget and usage before giving any quote.",
+                    PartyRole.BRAND,
+                    scope_missing.evidence,
+                ),
+            )
+        if BlockerCode.CONFLICTING_INFORMATION in s.root_codes and not asks:
+            evidence = (
+                s.facts.quoted_evidence(BUDGET_SUBJECTS, limit=1)
+                or s.facts.quoted_evidence(USAGE_SUBJECTS, limit=1)
+                or s.facts.quoted_evidence(EXCLUSIVITY_SUBJECTS, limit=1)
+            )
+            asks.append(
+                (
+                    "confirm_conflicting_terms",
+                    "Ask which written term governs where the thread and paper conflict, and request corrected paper.",
+                    PartyRole.BRAND,
+                    evidence,
+                )
+            )
+        if s.noncash:
+            asks.append(
+                (
+                    "clarify_noncash_value",
+                    "Ask whether the noncash item is extra or replaces cash, and its fair market value.",
+                    PartyRole.BRAND,
+                    s.facts.quoted_evidence(BUDGET_SUBJECTS, limit=2),
+                )
+            )
+        if (
+            s.is_primary(BlockerCode.CONTRACT_LEGAL)
+            and s.primary_sub == "legal_review"
+        ):
+            asks.append(
+                (
+                    "confirm_legal_redline",
+                    "Confirm the exact clause legal wants changed, and who can approve it.",
+                    PartyRole.BRAND,
+                    s.facts.quoted_evidence(("legal",), limit=2),
+                )
+            )
         if s.approval_gated and not s.signoff_gate and not s.approval_window:
             asks.insert(
                 0,
@@ -683,7 +857,7 @@ class CandidateLibrary:
                 )
             )
 
-        for key, ask, target, evidence in asks[:3]:
+        for key, ask, target, evidence in asks[:4]:
             builder.add(
                 _Draft(
                     key=key,
@@ -696,6 +870,101 @@ class CandidateLibrary:
                     approval_tier=ApprovalTier.TIER_B_EXTERNAL_INFO,
                     rationale="Unknown requirements trigger verification, never optimism bias.",
                     evidence=evidence,
+                )
+            )
+
+    def _scheduling_options(self, builder: _Builder, s: _Signals) -> None:
+        if not (
+            s.is_primary(BlockerCode.SCHEDULING_DEADLINE)
+            or BlockerCode.SCHEDULING_DEADLINE in s.root_codes
+        ):
+            return
+        scheduling_claim = s.facts.quoted_evidence(("schedule",), limit=2)
+        logistics_claim = s.facts.quoted_evidence(("logistics",), limit=1)
+        pref = s.primary_sub == "scheduling_preference"
+        if pref:
+            builder.add(
+                _Draft(
+                    key="confirm_schedule_preference",
+                    type=ActionType.REQUEST_CLARIFICATION,
+                    description=(
+                        "Confirm the timing and decision window by email, and offer a quick call if the "
+                        "deadline is tight."
+                    ),
+                    expected_effect="Resolves the scheduling preference without an unnecessary meeting.",
+                    params={
+                        "ask": "Confirm timing and preferred decision channel for the near deadline.",
+                        "max_questions": 2,
+                        "already_answered": False,
+                    },
+                    target_party=PartyRole.BRAND,
+                    effort=EffortLevel.LOW,
+                    approval_tier=ApprovalTier.TIER_B_EXTERNAL_INFO,
+                    rationale="Confirm timing before adding calendar friction.",
+                    evidence=scheduling_claim or s.facts.quoted_evidence(USAGE_SUBJECTS, limit=1),
+                )
+            )
+            builder.add(
+                _Draft(
+                    key="schedule_call_for_timing",
+                    type=ActionType.SCHEDULE_CALL,
+                    description=(
+                        "Schedule a short live call to lock timing and next steps before the deadline."
+                    ),
+                    expected_effect="Settles timing quickly when a near deadline leaves no room for slow email.",
+                    params={
+                        "duration_minutes": 15,
+                        "agenda": ["confirm timing", "lock next steps"],
+                        "parties": ["brand", "manager"],
+                        "prefer_async_if_possible": s.ctx.preference_bool("prefers_async_email"),
+                    },
+                    target_party=PartyRole.BRAND,
+                    effort=EffortLevel.MEDIUM,
+                    approval_tier=ApprovalTier.TIER_B_EXTERNAL_INFO,
+                    rationale="A live call resolves a near deadline faster than email threads.",
+                    evidence=scheduling_claim or s.facts.quoted_evidence(USAGE_SUBJECTS, limit=1),
+                )
+            )
+            return
+        builder.add(
+            _Draft(
+                key="confirm_revised_timeline",
+                type=ActionType.REQUEST_CLARIFICATION,
+                description=(
+                    "Confirm a revised delivery/launch timeline, sample ETA and decision deadline that "
+                    "fits the turnaround and any shipping delay."
+                ),
+                expected_effect="Replaces a conflicting schedule with a feasible written timeline.",
+                params={
+                    "ask": "Confirm revised delivery, sample ETA and launch dates.",
+                    "max_questions": 3,
+                    "already_answered": False,
+                },
+                target_party=PartyRole.BRAND,
+                effort=EffortLevel.LOW,
+                approval_tier=ApprovalTier.TIER_B_EXTERNAL_INFO,
+                rationale="A scheduling conflict needs a new date, not a nudge.",
+                evidence=scheduling_claim or logistics_claim,
+            )
+        )
+        if s.ctx.preference_bool("prefers_async_email"):
+            builder.add(
+                _Draft(
+                    key="schedule_call_timeline",
+                    type=ActionType.SCHEDULE_CALL,
+                    description="Offer a quick call to resolve the deadline and turnaround conflict.",
+                    expected_effect="Gets a feasible timeline decided in one conversation.",
+                    params={
+                        "duration_minutes": 15,
+                        "agenda": ["resolve timeline", "confirm turnaround"],
+                        "parties": ["brand", "manager"],
+                        "prefer_async_if_possible": True,
+                    },
+                    target_party=PartyRole.BRAND,
+                    effort=EffortLevel.MEDIUM,
+                    approval_tier=ApprovalTier.TIER_B_EXTERNAL_INFO,
+                    rationale="Deadline conflicts are cheaper to resolve live.",
+                    evidence=scheduling_claim or logistics_claim,
                 )
             )
 
@@ -984,7 +1253,101 @@ class CandidateLibrary:
                     effort=EffortLevel.MEDIUM,
                     approval_tier=ApprovalTier.TIER_C_COMMERCIAL_LEGAL,
                     rationale="Unlimited revisions are a commercial commitment, not a style note.",
-                    evidence=s.facts.quoted_evidence(REVISION_SUBJECTS),
+                    evidence=s.facts.quoted_evidence(REVISION_SUBJECTS)
+                    or s.facts.quoted_evidence(("deliverables",), limit=1),
+                )
+            )
+        legal_params: dict[str, dict[str, JsonValue]] = {
+            "review_required": {
+                "fixes": ["legal_review", "contract_wording"],
+                "requires_legal_review": True,
+            },
+            "kill_fee_pct_post_shoot": {
+                "fixes": ["kill_fee_after_shoot"],
+                "kill_fee_pct_post_shoot": 50,
+            },
+            "work_for_hire": {
+                "fixes": ["work_for_hire_buyout"],
+                "retain_copyright": True,
+            },
+            "uncapped_indemnity": {
+                "fixes": ["uncapped_indemnity"],
+                "indemnity_cap": "fees_paid",
+            },
+            "unilateral_termination": {
+                "removes": ["unilateral_termination"],
+                "fixes": ["mutual_termination_notice"],
+                "termination_notice_days": 14,
+            },
+            "perpetual_worldwide_license": {
+                "removes": ["perpetual_worldwide_license"],
+                "fixes": ["limited_term_license"],
+                "license_days": 365,
+            },
+            "ai_training_clause": {
+                "removes": ["ai_training", "likeness_generation"],
+                "requires_legal_review": True,
+            },
+        }
+        for pred, label, claim in s.legal_risks:
+            if pred == "ai_training_clause" and s.ai_training:
+                continue
+            params = dict(legal_params.get(pred, {"fixes": [pred]}))
+            params["not_legal_advice"] = True
+            builder.add(
+                _Draft(
+                    key=f"redline_{pred}",
+                    type=ActionType.PREPARE_REDLINE,
+                    description=f"Draft a redline that corrects the {label} before signature.",
+                    expected_effect="Removes or balances an unpriced legal exposure the creator did not accept.",
+                    params=params,
+                    target_party=PartyRole.BRAND,
+                    effort=EffortLevel.MEDIUM,
+                    approval_tier=ApprovalTier.TIER_C_COMMERCIAL_LEGAL,
+                    rationale="Legal risk is resolved in the paper, not in a follow-up nudge.",
+                    evidence=claim.evidence
+                    or s.facts.quoted_evidence(("legal",), limit=1),
+                )
+            )
+        payment_terms = as_int(
+            s.facts.value(PAYMENT_SUBJECTS, ("terms_days", "net_days", "payment_terms_days")),
+            None,
+        )
+        pay_when_paid = as_bool(
+            s.facts.value(PAYMENT_SUBJECTS, ("pay_when_paid",), False)
+        )
+        if (
+            (payment_terms is not None and payment_terms > s.ctx.payment_terms_net_cap_days)
+            or pay_when_paid
+            or s.facts.is_conflicting(PAYMENT_SUBJECTS)
+        ):
+            fixes = ["payment_terms_net_30"]
+            if pay_when_paid:
+                fixes.append("remove_pay_when_paid")
+            builder.add(
+                _Draft(
+                    key="redline_payment_terms",
+                    type=ActionType.PREPARE_REDLINE,
+                    description=(
+                        "Draft a payment-terms redline: fixed net-30 clock from invoice or delivery "
+                        "and no pay-when-paid contingency."
+                    ),
+                    expected_effect="Creates a payable trigger that does not depend on the brand's client.",
+                    params={
+                        "fixes": fixes,
+                        "payment_terms_days": min(
+                            s.ctx.payment_terms_days or 30,
+                            s.ctx.payment_terms_net_cap_days,
+                            30,
+                        ),
+                        "pay_when_paid": False,
+                        "not_legal_advice": True,
+                    },
+                    target_party=PartyRole.BRAND,
+                    effort=EffortLevel.MEDIUM,
+                    approval_tier=ApprovalTier.TIER_C_COMMERCIAL_LEGAL,
+                    rationale="Payment timing must be enforceable, not a promise from a third party.",
+                    evidence=s.facts.quoted_evidence(PAYMENT_SUBJECTS),
                 )
             )
         if s.uncovered_rivals or (s.exclusivity_days or 0) > s.exclusivity_max:
@@ -1032,7 +1395,8 @@ class CandidateLibrary:
                 )
             )
             added += 1
-        if s.ai_training or s.disclosure_issue:
+        if s.ai_training or s.disclosure_issue or s.legal_risks:
+            legal_evidence = s.facts.quoted_evidence(("legal",), limit=2)
             builder.add(
                 _Draft(
                     key="escalate_legal_review",
@@ -1044,7 +1408,31 @@ class CandidateLibrary:
                     approval_tier=ApprovalTier.TIER_A_INTERNAL,
                     rationale="Novel legal terms are not a manager-only decision.",
                     evidence=s.facts.quoted_evidence(AI_TRAINING_SUBJECTS, limit=1)
-                    + s.facts.quoted_evidence(DISCLOSURE_SUBJECTS, limit=1),
+                    + s.facts.quoted_evidence(DISCLOSURE_SUBJECTS, limit=1)
+                    + legal_evidence[:1],
+                )
+            )
+            added += 1
+        if (
+            s.status is DiagnosisStatus.NO_ACTIVE_BLOCKER
+            and s.execution_pending
+            and s.creator_approval_status in {"conditional", "pending"}
+        ):
+            builder.add(
+                _Draft(
+                    key="escalate_creator_countersign",
+                    type=ActionType.ESCALATE_INTERNAL,
+                    description=(
+                        "Escalate to the creator for the final countersignature/consent confirmation "
+                        "now that the brand has signed or is ready to execute."
+                    ),
+                    expected_effect="Converts a conditional creator approval into an executed signoff.",
+                    params={"to": "creator", "why": "final_creator_countersignature"},
+                    effort=EffortLevel.LOW,
+                    approval_tier=ApprovalTier.TIER_A_INTERNAL,
+                    rationale="A conditional approval still needs the creator's final signoff.",
+                    evidence=s.facts.quoted_evidence(CONSENT_SUBJECTS, limit=1)
+                    + s.facts.quoted_evidence(("creator_approval", "contract"), limit=1),
                 )
             )
             added += 1
@@ -1070,7 +1458,7 @@ class CandidateLibrary:
             if hypothesis.causal_role is not None
             and hypothesis.causal_role.value in {"root_cause", "interacting_root"}
         }
-        if len(root_causes) >= 2 or s.facts.is_conflicting():
+        if len(root_causes) >= 2 or BlockerCode.CONFLICTING_INFORMATION in root_causes:
             agenda = sorted(code.value for code in root_causes)[:4] or ["conflicting information"]
             builder.add(
                 _Draft(
@@ -1122,13 +1510,43 @@ class CandidateLibrary:
         )
 
     def _targeted_followup(self, builder: _Builder, s: _Signals) -> None:
+        soft_usage = s.is_primary(BlockerCode.TERMS_USAGE_RIGHTS) and s.primary_sub in {
+            "usage_confirmation_pending",
+            "usage_duration",
+        }
+        noncash_followup = (
+            s.is_primary(BlockerCode.TERMS_COMPENSATION)
+            and s.primary_sub == "noncash_compensation"
+        )
+        missing_followup = s.is_primary(BlockerCode.MISSING_INFORMATION) and bool(
+            s.facts.has(("information",), ("promised", "scope_missing", "requested"))
+        )
         if not (
             s.waiting_on_brand
             or s.is_primary(BlockerCode.COMMUNICATION_SILENCE)
             or (s.silence_days is not None and s.silence_days >= 2)
+            or soft_usage
+            or noncash_followup
+            or missing_followup
         ):
             return
         open_item = s.open_item()
+        if soft_usage:
+            evidence = s.facts.quoted_evidence(USAGE_SUBJECTS, limit=1)
+            ask = "Any update on the usage window?"
+        elif noncash_followup:
+            evidence = s.facts.quoted_evidence(BUDGET_SUBJECTS, limit=1) or s.facts.quoted_evidence(
+                OFFER_SUBJECTS, limit=1
+            )
+            ask = "Any update on how the noncash item fits the cash fee?"
+        elif missing_followup:
+            evidence = s.facts.quoted_evidence(("information",), limit=1)
+            ask = "Any update on the details you were sending?"
+        else:
+            evidence = s.facts.quoted_evidence(EXCLUSIVITY_SUBJECTS, limit=1) or s.facts.quoted_evidence(
+                USAGE_SUBJECTS, limit=1
+            )
+            ask = f"Any update on {open_item}?"
         builder.add(
             _Draft(
                 key="targeted_followup",
@@ -1137,7 +1555,7 @@ class CandidateLibrary:
                 expected_effect="May prompt a reply; does not by itself advance a substantive terms blocker.",
                 params={
                     "tone": "concise",
-                    "ask": f"Any update on {open_item}?",
+                    "ask": ask,
                     "references_open_item": True,
                     "new_information": False,
                     "owner": s.last_brand_contact,
@@ -1146,8 +1564,7 @@ class CandidateLibrary:
                 effort=EffortLevel.LOW,
                 approval_tier=ApprovalTier.TIER_B_EXTERNAL_INFO,
                 rationale="Only useful if no substantive blocker is being ignored.",
-                evidence=s.facts.quoted_evidence(EXCLUSIVITY_SUBJECTS, limit=1)
-                or s.facts.quoted_evidence(USAGE_SUBJECTS, limit=1),
+                evidence=evidence,
             )
         )
 
@@ -1158,7 +1575,39 @@ class CandidateLibrary:
             and s.floor > s.brand_budget
             and not s.facts.has(("flexibility", "scope"), ("flexible", "can_reduce"))
         )
-        if s.rejection:
+        if (
+            s.rights_rejected
+            and not s.rejection
+            and s.primary in {
+                BlockerCode.TERMS_USAGE_RIGHTS,
+                BlockerCode.TERMS_COMPENSATION,
+                BlockerCode.CONTRACT_LEGAL,
+            }
+        ):
+            builder.add(
+                _Draft(
+                    key="decline_partial_offer",
+                    type=ActionType.DECLINE_POLITELY,
+                    description=(
+                        "Respect the creator's stated rights boundary: decline the rejected term "
+                        "politely and leave the door open for a compliant alternative."
+                    ),
+                    expected_effect="Closes the rejected ask without committing rights the creator refused.",
+                    params={
+                        "reason": "creator_rejected_right",
+                        "respect_creator_boundary": True,
+                        "offer_roster_alternative": True,
+                        "no_chase": True,
+                    },
+                    target_party=PartyRole.BRAND,
+                    effort=EffortLevel.LOW,
+                    approval_tier=ApprovalTier.TIER_A_INTERNAL,
+                    rationale="A creator's explicit rejection of a right is a hard boundary.",
+                    evidence=s.facts.quoted_evidence(USAGE_SUBJECTS, limit=1)
+                    + s.facts.quoted_evidence(CONSENT_SUBJECTS, limit=1),
+                )
+            )
+        elif s.rejection:
             builder.add(
                 _Draft(
                     key="decline_after_rejection",

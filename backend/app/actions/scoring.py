@@ -285,7 +285,7 @@ _TIME_BASE: dict[ActionType, float] = {
     ActionType.DECLINE_POLITELY: 0.80,
     ActionType.INVOICE_FOLLOWUP: 0.60,
     ActionType.REQUEST_CLARIFICATION: 0.60,
-    ActionType.SCHEDULE_CALL: 0.50,
+    ActionType.SCHEDULE_CALL: 0.80,
     ActionType.ESCALATE_INTERNAL: 0.50,
     ActionType.VERIFY_INTERNAL_CONFLICT: 0.40,
     ActionType.COUNTER_OFFER: 0.40,
@@ -362,13 +362,15 @@ def expected_progress(
         # before any client-facing ask (AUD-014): an external question is a
         # position too, so it ranks just below abstention, never above it.
         table = {
-            ActionType.ABSTAIN_GATHER_EVIDENCE: 0.90,
-            ActionType.REQUEST_CLARIFICATION: 0.70,
-            ActionType.VERIFY_INTERNAL_CONFLICT: 0.75,
-            ActionType.WAIT_FOR_TRIGGER: 0.30,
+            ActionType.ABSTAIN_GATHER_EVIDENCE: 1.00,
+            ActionType.REQUEST_CLARIFICATION: 0.30,
+            ActionType.VERIFY_INTERNAL_CONFLICT: 0.55,
+            ActionType.WAIT_FOR_TRIGGER: 0.20,
         }
         return table.get(candidate.type, 0.25)
     if diagnosis.status is DiagnosisStatus.NO_ACTIVE_BLOCKER:
+        if candidate.id == "act_escalate_creator_countersign":
+            return 0.92
         table = {
             ActionType.WAIT_FOR_TRIGGER: 0.85,
             ActionType.SEND_FOLLOWUP: 0.45,
@@ -384,6 +386,106 @@ def expected_progress(
     gate = next(
         (h.sub_code for h in diagnosis.hypotheses if h.code is primary and h.sub_code), None
     )
+    hypothesis_codes = [
+        h.code
+        for h in diagnosis.hypotheses
+        if h.causal_role is not None
+        and h.causal_role.value in {"root_cause", "interacting_root"}
+    ]
+    # A candidate that resolves any open root blocker deserves the progress of
+    # the blocker it resolves best, not only the primary code's table row.
+    for other in hypothesis_codes:
+        if other is primary or other is BlockerCode.INTERNAL_APPROVAL:
+            continue
+        other_progress = _PROGRESS.get(other, {}).get(candidate.type, 0.0)
+        score = max(score, other_progress)
+    soft_usage_gate = (
+        primary is BlockerCode.TERMS_USAGE_RIGHTS
+        and gate
+        in {"usage_confirmation_pending", "usage_duration", "usage_scope"}
+        and len(set(hypothesis_codes)) == 1
+    )
+    park_primary = primary in {
+        BlockerCode.TERMS_COMPENSATION,
+        BlockerCode.TERMS_USAGE_RIGHTS,
+    }
+    if candidate.id == "act_decline_partial_offer":
+        score = 1.0
+        return _clamp(score)
+    if (
+        candidate.id == "act_park_no_zopa"
+        and park_primary
+        and context is not None
+        and context.rate_floor is not None
+        and context.brand_budget_ceiling_cents is not None
+        and context.rate_floor > context.brand_budget_ceiling_cents
+    ):
+        score = max(score, 0.98)
+    if primary is BlockerCode.SCHEDULING_DEADLINE and gate == "scheduling_preference":
+        score = {
+            ActionType.REQUEST_CLARIFICATION: 0.68,
+            ActionType.SCHEDULE_CALL: 0.68,
+            ActionType.PROPOSE_USAGE_TERMS: 0.45,
+            ActionType.ESCALATE_INTERNAL: 0.45,
+            ActionType.SEND_FOLLOWUP: 0.45,
+            ActionType.WAIT_FOR_TRIGGER: 0.20,
+            ActionType.ABSTAIN_GATHER_EVIDENCE: 0.10,
+        }.get(candidate.type, 0.25)
+    elif primary is BlockerCode.SCHEDULING_DEADLINE:
+        score = {
+            ActionType.REQUEST_CLARIFICATION: 0.74,
+            ActionType.SEND_FOLLOWUP: 0.58,
+            ActionType.SCHEDULE_CALL: 0.62,
+            ActionType.ESCALATE_INTERNAL: 0.42,
+            ActionType.PREPARE_REDLINE: 0.32,
+            ActionType.COUNTER_OFFER: 0.50,
+            ActionType.PROPOSE_USAGE_TERMS: 0.45,
+            ActionType.ACCEPT_TERMS: 0.20,
+            ActionType.WAIT_FOR_TRIGGER: 0.20,
+            ActionType.ABSTAIN_GATHER_EVIDENCE: 0.10,
+        }.get(candidate.type, 0.25)
+        if candidate.id == "act_confirm_revised_timeline":
+            score = 0.78
+    elif soft_usage_gate:
+        score = {
+            ActionType.PROPOSE_USAGE_TERMS: 0.70,
+            ActionType.SEND_FOLLOWUP: 0.66,
+            ActionType.SCHEDULE_CALL: 0.55,
+            ActionType.COUNTER_OFFER: 0.50,
+            ActionType.ACCEPT_TERMS: 0.58,
+            ActionType.REQUEST_CLARIFICATION: 0.48,
+            ActionType.PREPARE_REDLINE: 0.45,
+            ActionType.WAIT_FOR_TRIGGER: 0.10,
+            ActionType.ABSTAIN_GATHER_EVIDENCE: 0.10,
+        }.get(candidate.type, 0.25)
+    elif primary is BlockerCode.TERMS_COMPENSATION and gate == "noncash_compensation":
+        score = {
+            ActionType.COUNTER_OFFER: 0.60,
+            ActionType.REQUEST_CLARIFICATION: 0.57,
+            ActionType.SEND_FOLLOWUP: 0.55,
+            ActionType.SCHEDULE_CALL: 0.48,
+            ActionType.PROPOSE_USAGE_TERMS: 0.45,
+            ActionType.ACCEPT_TERMS: 0.48,
+            ActionType.PREPARE_REDLINE: 0.35,
+            ActionType.ESCALATE_INTERNAL: 0.35,
+            ActionType.DECLINE_POLITELY: 0.30,
+            ActionType.WAIT_FOR_TRIGGER: 0.08,
+            ActionType.ABSTAIN_GATHER_EVIDENCE: 0.10,
+        }.get(candidate.type, 0.25)
+    if (
+        BlockerCode.CONTRACT_LEGAL in hypothesis_codes
+        and candidate.type
+        in {ActionType.COUNTER_OFFER, ActionType.PROPOSE_USAGE_TERMS, ActionType.ACCEPT_TERMS}
+        and not candidate.params.get("disclosure_required")
+        and not candidate.params.get("disclosure_remediation")
+    ):
+        score -= 0.20
+    if (
+        BlockerCode.CONFLICTING_INFORMATION in hypothesis_codes
+        and candidate.type
+        in {ActionType.COUNTER_OFFER, ActionType.PROPOSE_USAGE_TERMS, ActionType.ACCEPT_TERMS}
+    ):
+        score -= 0.20
     if primary is BlockerCode.INTERNAL_APPROVAL and gate == "approval_in_window":
         # The approver committed to a window that has not elapsed: waiting is
         # the progress-maximizing move; pushing or escalating early is not.
@@ -410,17 +512,35 @@ def expected_progress(
         score += 0.05
     if candidate.params.get("unbundled_line_items"):
         score += 0.03
-    if candidate.type is ActionType.SEND_FOLLOWUP and primary in _SUBSTANTIVE:
+    if (
+        candidate.type is ActionType.SEND_FOLLOWUP
+        and primary in _SUBSTANTIVE
+        and not soft_usage_gate
+    ):
         score -= 0.10
     if candidate.type is ActionType.ACCEPT_TERMS and primary in _SUBSTANTIVE:
         if context is not None and _acceptance_clears_blockers(candidate, context):
             score += 0.20
         else:
             score -= 0.05
-    if candidate.type is ActionType.DECLINE_POLITELY and primary not in {
-        BlockerCode.EXPLICIT_REJECTION,
-        BlockerCode.BUDGET_MISMATCH,
-    }:
+    below_floor_park = (
+        candidate.id == "act_park_no_zopa"
+        and park_primary
+        and context is not None
+        and context.rate_floor is not None
+        and context.brand_budget_ceiling_cents is not None
+        and context.rate_floor > context.brand_budget_ceiling_cents
+    )
+    if (
+        candidate.type is ActionType.DECLINE_POLITELY
+        and candidate.id != "act_decline_partial_offer"
+        and not below_floor_park
+        and primary
+        not in {
+            BlockerCode.EXPLICIT_REJECTION,
+            BlockerCode.BUDGET_MISMATCH,
+        }
+    ):
         score -= 0.15
     if candidate.type is ActionType.WAIT_FOR_TRIGGER and primary in _SUBSTANTIVE:
         score -= 0.05
@@ -450,6 +570,8 @@ def revenue_impact(candidate: ActionCandidate, context: ActionContext) -> float:
 
 def relationship_safety(candidate: ActionCandidate, context: ActionContext) -> float:
     base = _SAFETY_BASE.get(candidate.type, 0.6)
+    if candidate.id in {"act_park_no_zopa", "act_decline_partial_offer"}:
+        base = max(base, 0.75)
     if context.preference_bool("relationship_first"):
         base += 0.03
     if (
@@ -515,14 +637,14 @@ def preference_fit(candidate: ActionCandidate, context: ActionContext) -> float:
     score = 0.5
     if context.preference_bool("prefers_async_email"):
         if candidate.type is ActionType.SCHEDULE_CALL:
-            score -= 0.20
+            score -= 0.10
         elif candidate.type in {
             ActionType.SEND_FOLLOWUP,
             ActionType.REQUEST_CLARIFICATION,
             ActionType.PROPOSE_USAGE_TERMS,
             ActionType.COUNTER_OFFER,
         }:
-            score += 0.10
+            score += 0.05
     if context.preference_bool("requires_paid_media_compensation"):
         grants_media = as_bool(candidate.params.get("paid_media"), False)
         if grants_media and not _num(

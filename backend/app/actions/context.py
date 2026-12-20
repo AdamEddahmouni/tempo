@@ -89,9 +89,12 @@ def as_bool(value: JsonValue, default: bool = False) -> bool:
         return value != 0
     if isinstance(value, str):
         lowered = value.strip().lower()
-        if lowered in {"true", "yes", "y", "1", "allowed", "agreed"}:
+        if lowered in {
+            "true", "yes", "y", "1", "allowed", "agreed", "approved", "granted",
+            "confirmed", "revoked", "withdrawn", "rescinded", "required", "needed",
+        }:
             return True
-        if lowered in {"false", "no", "n", "0", "denied", "rejected"}:
+        if lowered in {"false", "no", "n", "0", "denied", "rejected", "declined", "none"}:
             return False
     return default
 
@@ -339,34 +342,82 @@ def _creator_authored(claim: Claim) -> bool:
     (W11-R2 generalized fix; W11-R03 kept legacy ``party=None`` fixtures valid).
     """
 
+    subrole = parse_authority(claim.authority)[1]
+    if subrole in _COUNTERPARTY_SUBROLES:
+        return False
     if claim.party is PartyRole.CREATOR:
         return True
-    if claim.party is not None:
-        return False
-    return parse_authority(claim.authority)[1] not in _COUNTERPARTY_SUBROLES
+    return claim.party is None
 
 
 def _verified_creator_consent(facts: StateFacts) -> bool:
     """Creator consent counts only when verified, creator-authored, unambiguous, and current."""
 
-    consent_claims = facts.matching(CONSENT_SUBJECTS, ("campaign", "granted", "approved"))
-    if not consent_claims:
+    all_consent_claims = facts.matching(CONSENT_SUBJECTS)
+    if not all_consent_claims or facts.is_conflicting(CONSENT_SUBJECTS):
         return False
-    if facts.is_conflicting(CONSENT_SUBJECTS):
+    valid_affirmations = [
+        claim
+        for claim in all_consent_claims
+        if normalize_key(claim.predicate) in {"campaign", "granted", "approved", "consent"}
+        and as_bool(claim.value, False) is True
+        and claim.status is ClaimStatus.VERIFIED
+        and claim.modality in {ClaimModality.STATED_FACT, ClaimModality.AGREED}
+        and _creator_authored(claim)
+    ]
+    if not valid_affirmations:
         return False
-    for claim in consent_claims:
+    timed = [claim.valid_from for claim in valid_affirmations if claim.valid_from is not None]
+    latest_consent_at = max(timed) if timed else None
+
+    def _negative(claim: Claim) -> bool:
+        pred = normalize_key(claim.predicate)
+        value = claim.value
+        if pred in {"revoked", "withdrawn", "rescinded", "withdraw", "revoke"} and as_bool(
+            value, False
+        ):
+            return True
+        if normalize_key(pred) in {"status", "state"} and isinstance(value, str):
+            return value.strip().lower() in {
+                "revoked", "withdrawn", "rescinded", "rejected", "none", "absent",
+                "pending", "conditional", "ambiguous",
+            }
+        this_pred = pred
+        if this_pred in {"campaign", "granted", "approved", "consent"}:
+            return as_bool(value, True) is False
+        return False
+
+    for claim in all_consent_claims:
+        if claim in valid_affirmations:
+            continue
         if claim.status is ClaimStatus.CONFLICTING or claim.modality in _NOT_HELD:
             return False
-        if as_bool(claim.value, True) is False:
+        # A revocation is current unless a strictly later creator affirmation exists.
+        if _negative(claim) and (
+            latest_consent_at is None
+            or claim.valid_from is None
+            or claim.valid_from >= latest_consent_at
+        ):
             return False
-    for claim in facts.matching(("creator_approval",), ("status", "pending", "approved")):
-        if claim.modality in _NOT_HELD:
+    approval_statuses = facts.matching(("creator_approval",), ("status", "pending", "approved"))
+    if approval_statuses:
+        latest_approval = max(
+            approval_statuses,
+            key=lambda c: (c.valid_from is not None, c.valid_from or datetime.min.replace(tzinfo=timezone.utc)),
+        )
+        if latest_approval.modality in _NOT_HELD:
             return False
-        if isinstance(claim.value, str) and claim.value.strip().lower() == "pending":
+        if isinstance(latest_approval.value, str) and latest_approval.value.strip().lower() in {
+            "pending", "conditional", "rejected", "revoked", "withdrawn", "ambiguous",
+        }:
             return False
-        if normalize_key(claim.predicate) == "pending" and as_bool(claim.value, False):
+        if normalize_key(latest_approval.predicate) == "pending" and as_bool(
+            latest_approval.value, False
+        ):
             return False
-        if normalize_key(claim.predicate) == "approved" and as_bool(claim.value, True) is False:
+        if normalize_key(latest_approval.predicate) == "approved" and as_bool(
+            latest_approval.value, True
+        ) is False:
             return False
     if any(
         claim.party is PartyRole.CREATOR
@@ -374,22 +425,9 @@ def _verified_creator_consent(facts: StateFacts) -> bool:
     ):
         return False
 
-    valid_affirmations = [
-        claim
-        for claim in consent_claims
-        if as_bool(claim.value, False) is True
-        and claim.status is ClaimStatus.VERIFIED
-        and claim.modality in {ClaimModality.STATED_FACT, ClaimModality.AGREED}
-        and _creator_authored(claim)
-    ]
-    if not valid_affirmations:
-        return False
-
     # Stale or partial consent: if the brand introduced material commercial/legal
     # terms after consent was recorded, or the creator still actively rejects a
     # material term at/after consent, prior consent does not cover the new terms.
-    timed = [claim.valid_from for claim in valid_affirmations if claim.valid_from is not None]
-    latest_consent_at = max(timed) if timed else None
     for claim in facts.matching(_MATERIAL_TERMS_SUBJECTS):
         if (
             claim.modality is ClaimModality.REJECTED
@@ -498,6 +536,8 @@ class ActionContext:
     recent_outbound_at: datetime | None = None
     next_trigger_at: datetime | None = None
     policies: tuple[Policy, ...] = ()
+    unverifiable_policies: tuple[str, ...] = ()
+    state_policy_constraints: tuple[str, ...] = ()
     currency: str = "USD"
     # Thresholds a persisted policy can set (W8 policy resolution); defaults keep
     # the built-in policies_v1 behaviour.
@@ -705,6 +745,10 @@ class ActionContext:
             "recent_outbound_at": as_datetime(facts.value(OUTBOUND_SUBJECTS, ("last_at", "at"))),
             "next_trigger_at": future_triggers[0] if future_triggers else None,
             "policies": tuple(policies),
+            "unverifiable_policies": tuple(overrides.pop("unverifiable_policies", ()) or ()),
+            "state_policy_constraints": tuple(
+                overrides.pop("state_policy_constraints", ()) or ()
+            ),
         }
         derived.update(overrides)
         return cls(**derived)  # type: ignore[arg-type]

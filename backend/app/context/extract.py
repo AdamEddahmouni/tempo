@@ -41,7 +41,8 @@ PERPETUAL_RE = re.compile(
     I,
 )
 PAID_MEDIA_RE = re.compile(
-    r"\b(paid[- ]?(?:media|social|ads?|usage|distribution|rights|reuse|edits|amplification|whitelisting)|"
+    r"\b(paid[- ]?(?:(?:[a-z]+\s+){0,2})?(?:media|social|ads?|usage|distribution|rights|reuse|edits|"
+    r"amplification|whitelisting|posts?|promotion)|"
     r"ad[- ]use|boost(?:ed|ing)?|spark(?: ads?| codes?)?|dark[- ]?post\w*|whitelist\w*|partnership ads?)\b",
     I,
 )
@@ -96,8 +97,53 @@ REJECT_RE = re.compile(
     r"(not comfortable|\bnever\b|no free|doesn't work|does not work|don't work|can't|cannot|can not|"
     r"won't|absolutely no|only okay with|only willing|refuse|not okay|no rewritten|no account-level|"
     r"wipes out|blocks? (?:my|the)|locks me out|doesn't fit|whoa|hard pass|doesn't work for me|"
-    r"below what i take|is below|(?:do not|don't|won't|will not|cannot|can't) (?:agree|accept|sign)\b|"
+    r"below what i take|is below|\breject(?:s|ed|ing)?\b|\bdeclin(?:e|es|ed|ing)\b|\bhard no\b|"
+    # "X is a no" / "paid ads are a firm no" is a refusal; "a no-brainer" is not.
+    r"\b(?:is|are|'s|was|were)\s+a\s+(?:firm\s+|flat\s+|definite\s+|clear\s+)?no\b(?!-)|"
+    r"\b(?:let'?s|i'?ll|we'?ll|i have to)\s+pass\b|\bpass on (?:this|the|it)\b|\bnot interested\b|"
+    r"\bno thanks\b|\bwalk away\b|\b(?:do not|don'?t|won'?t|will not|cannot|can'?t)\s+"
+    r"(?:want|use|run|post|allow|permit|grant)\b|\bwithout (?:my )?consent\b|"
+    r"(?:do not|don't|won't|will not|cannot|can't) (?:agree|accept|sign)\b|"
     r"not (?:willing|agreeing) to|unwilling to)",
+    I,
+)
+
+# Non-cash consideration is not cash against the creator's rate floor.
+_NONCASH_RE = re.compile(
+    r"\b(non[- ]?cash|in[- ]kind|barter|contra|store credit|gift cards?|bonus|equity|"
+    r"revenue[- ]?share|rev[- ]?share|affiliate commission|commission on sales|"
+    r"free product|product allowance|product gifting|gifted product|exposure|trade[- ]?out|"
+    r"sponsored trip|service trade|merch allowance|credit toward)\b",
+    I,
+)
+_NONCASH_CONTEXT_RE = re.compile(
+    r"(\$|offer|pay|fee|compensat|bundle|instead|in addition|package|deal|bonus|consideration|"
+    r"sweeten|perk|extra|throw in|include|inclusive)",
+    I,
+)
+_CONSENT_REVOKE_RE = re.compile(
+    r"\b(revok\w*|withdr[ae]w\w*|rescind\w*|take back|cancel(?:l?ing)? (?:my|the) consent|"
+    r"pull(?:ing)? (?:my|the) (?:consent|approval|sign-?off)|no longer (?:consent|approve|want you|want my)|"
+    r"changed my mind|stop using my (?:content|face|likeness|image|voice|material)|"
+    r"do not use my (?:content|face|likeness|image|voice|material)|"
+    r"don'?t use my (?:content|face|likeness|image|voice|material)|"
+    r"remove my (?:content|likeness|image)|delete my (?:content|likeness))\.?\b",
+    I,
+)
+_CONSENT_REVOKE_OBJECT_RE = re.compile(
+    r"\b(consent|approval|sign-?off|permission|authorization|authorisation|rights?|usage|"
+    r"likeness|content|face|image|voice|material|campaign|ads?|partnership|deal|shoot|license|licence)\b",
+    I,
+)
+_CONSENT_GRANT_RE = re.compile(
+    r"\b(i\s+(?:hereby\s+)?(?:approve|consent|agree|accept)|i'?m\s+(?:in|okay with|ok with|happy with|approved)|"
+    r"countersign(?:ed)?|go ahead|green[- ]?light|you have my (?:consent|approval|permission|blessing)|"
+    r"(?:consent|approval|permission) (?:is )?granted|approved\s+(?:the\s+)?(?:final\s+)?terms|"
+    r"i\s+approve\s+(?:the\s+)?(?:deal|terms|sow|contract|offer|campaign))\b",
+    I,
+)
+_CONSENT_CONDITIONAL_RE = re.compile(
+    r"\b(once|if|unless|until|pending|subject to|provided that|as long as|after\s+\w+\s+(?:signs?|approves?|clears?)|waiting on|before\s+\w+\s+(?:signs?|approves?))\b",
     I,
 )
 RETRACT_RE = re.compile(
@@ -242,11 +288,37 @@ class _Ctx:
 
 
 def _money(c: _Ctx) -> None:
+    sl = c.sl
+    if c.brand:
+        pending = re.search(
+            r"\b(budget|spend|line|funds)\b[^.]{0,60}(?:hasn'?t|has not|not yet|isn'?t|is not|never)\b[^.]{0,30}"
+            r"(?:come back|been)?\s*(?:green|approved|cleared|confirmed)|"
+            r"\b(?:budget|spend|funds|line)\b[^.]{0,40}(?:pending|awaiting|waiting (?:on|for))\b[^.]{0,30}"
+            r"(?:approval|sign-?off|clearance)|\b(?:budget|spend)\b[^.]{0,20}\bnot approved\b|"
+            r"subject to (?:budget |internal )?approval|pending (?:budget |internal )?approval",
+            sl,
+        )
+        settled = re.search(
+            r"\b(?:never (?:the )?blocker|not (?:the )?blocker|fully approved|formally approved)\b", sl
+        )
+        approved = re.search(
+            r"\b(?:budget|spend|line|funds)\b[^.]{0,40}\b(?:fully|formally)?\s*approved\b|"
+            r"\b(?:fully|formally)\s+approved\b[^.]{0,30}(?:budget|spend|line|funds)|"
+            r"\b(?:budget|spend|line|funds)\b[^.]{0,25}\b(?:is |was |now )?(?:approved|cleared|signed off|all set)\b|"
+            r"\b(?:approved|cleared)\b[^.]{0,20}\b(?:budget|spend|line|funds)\b",
+            sl,
+        )
+        if pending and not settled:
+            c.emit("budget", "approved", False, STATED, "budget is not yet approved")
+        elif approved and not re.search(r"\b(?:not|never|isn'?t|hasn'?t|un)\s*approved\b", sl):
+            c.emit("budget", "approved", True, STATED, "budget is approved")
     amounts = find_money(c.sentence)
     if not amounts:
         return
     main_done = False
     for m in amounts:
+        if m.cents <= 0:
+            continue
         pre = c.sl[max(0, m.start - 45) : m.start]
         post = c.sl[m.end : m.end + 55]
         if re.search(r"(coi|insurance|invoice|inv-|deposit|payout)", pre[-25:] + post[:25]):
@@ -341,11 +413,59 @@ def _money(c: _Ctx) -> None:
             c.emit("compensation", "gross_vs_net", "gross_incl_agency_fee", STATED)
 
 
+def _noncash(c: _Ctx) -> None:
+    if not (c.brand or c.creator_side or c.party == PartyRole.MANAGER.value):
+        return
+    for clause in _clauses(c.sentence):
+        cl = clause.lower()
+        match = _NONCASH_RE.search(cl)
+        if not match:
+            continue
+        if not _NONCASH_CONTEXT_RE.search(c.sentence):
+            continue
+        mod = c.modality(clause)
+        if mod in (RETRACTED, HEARSAY) and c.brand:
+            continue
+        subject = "budget" if c.brand else "compensation"
+        c.emit(
+            subject,
+            "noncash_offered",
+            True,
+            mod,
+            "non-cash consideration offered alongside cash",
+        )
+        c.emit(
+            subject,
+            "noncash_type",
+            match.group(1).lower(),
+            mod,
+            "type of non-cash consideration offered",
+        )
+
+
 def _usage(c: _Ctx) -> None:
     sentence_has_fee = any(
         re.search(r"(plus|\+|including)\s*$", c.sl[max(0, m.start - 12) : m.start])
         for m in find_money(c.sentence)
     )
+    all_durations = find_durations(c.sentence)
+    if (
+        c.brand
+        and len(all_durations) > 1
+        and re.search(
+            r"(tweak|extend|option|options|either|alternat|another window|window to .{0,30}or)",
+            c.sl,
+        )
+        and re.search(r"(paid|usage|licen|ads?|boost|spark|social|reuse|gallery|window|organic)", c.sl)
+    ):
+        option_mod = c.modality(c.sentence)
+        c.emit(
+            "usage_rights",
+            "offer_option_days",
+            max(item.days for item in all_durations),
+            option_mod,
+            "brand offered alternative usage windows including a longer term",
+        )
     for clause in _clauses(c.sentence):
         cl = clause.lower()
         usage = bool(USAGE_RE.search(cl)) or bool(PERPETUAL_RE.search(cl))
@@ -397,6 +517,21 @@ def _usage(c: _Ctx) -> None:
                 )
             elif (
                 c.creator_side
+                and re.search(
+                    r"(only willing to consider|willing to consider|open to|happy to|okay with)"
+                    r"[^.]{0,100}\b(separate|paid[- ]ad pricing|fee|pricing)\b",
+                    cl,
+                )
+            ):
+                c.emit(
+                    "usage_rights",
+                    "paid_media",
+                    True,
+                    PROPOSED,
+                    "creator conditions paid-media usage on separate pricing",
+                )
+            elif (
+                c.creator_side
                 and (negated_paid or REJECT_RE.search(cl))
                 and not USAGE_FEE_DEMAND_RE.search(cl)
                 and not re.search(r"(\+\s?\$|need\w*\s+\+?\$)", cl)
@@ -431,6 +566,17 @@ def _usage(c: _Ctx) -> None:
             ):
                 c.emit("usage_rights", "duration_days", d.days, mod)
                 c.emit("usage_rights", "term", f"{d.days}d", mod)
+                if c.brand and len(durations) > 1 and re.search(
+                    r"(tweak|extend|option|options|either|alternat|another window|or\s+\d+\s*(?:day|days|d\b))",
+                    cl,
+                ):
+                    c.emit(
+                        "usage_rights",
+                        "offer_option_days",
+                        max(item.days for item in durations),
+                        mod,
+                        "brand offered alternative usage windows including a longer term",
+                    )
         if (
             c.brand
             and BUNDLE_RE.search(cl)
@@ -657,6 +803,15 @@ def _legal(c: _Ctx) -> None:
     for pattern, predicate, value in _LEGAL_PATTERNS:
         if pattern.search(sl):
             c.emit("legal", predicate, value, REJECTED if rejecting else None)
+    if re.search(
+        r"(?:legal review|legal (?:needs?|must|to) review)\s+(?:of|on|required|pending|needed)?\b[^.]{0,60}"
+        r"(?:wording|clause|section|sow|contract|agreement|language|claim|copy|terms)|"
+        r"(?:pending|requires?|needs?|hold is)\s+legal review\b|"
+        r"legal review\b[^.]{0,30}(?:required|pending|outstanding)|"
+        r"(?:wording|clause|section|sow|contract|agreement|language|claim|copy)\b[^.]{0,40}legal review",
+        sl,
+    ) and not re.search(r"\b(confirm|timeline|eta|when|status|note)\b", sl):
+        c.emit("legal", "review_required", True, None, "contract wording needs legal review")
     if c.creator_side and re.search(
         r"(keep (?:underlying )?copyright|retain (?:the )?copyright)", sl
     ):
@@ -722,19 +877,39 @@ def _payment(c: _Ctx) -> None:
     if net:
         mod = STATED if c.profile.subrole in ("brand_ap", "brand_finance") else None
         c.emit("payment", "terms_days", int(net.group(1)), mod)
-        if re.search(r"(receipt of client funds|when paid|client funds)", sl):
+        if re.search(
+            r"(receipt of client funds|when paid|client funds|when (?:the )?(?:client|brand) pays|"
+            r"upon receipt of (?:client|brand) funds|contingent on (?:client|brand))",
+            sl,
+        ):
             c.emit("payment", "trigger", "client_funds_received", mod)
         if re.search(r"(start\w* .{0,10}net \d+ (?:payout )?clock|clock now)", sl):
             dates = find_dates(c.sentence, c.event.occurred_at)
             start = dates[0].value if dates else c.event.occurred_at.date()
             c.emit("payment", "clock_start", start.isoformat(), STATED, "payment clock started")
+    pay_when_paid = re.search(
+        r"(pay[- ]when[- ]paid|payable (?:only )?(?:when|once|after) (?:the )?(?:client|brand) pays|"
+        r"when (?:the )?(?:client|brand) pays|upon (?:receipt of )?(?:client|brand) funds|"
+        r"contingent on (?:client|brand) (?:funds|payment)|receipt of client funds)",
+        sl,
+    )
+    if pay_when_paid:
+        mod = STATED if c.profile.subrole in ("brand_ap", "brand_finance") else None
+        c.emit("payment", "pay_when_paid", True, mod, "payment contingent on brand/client funds")
+        c.emit("payment", "trigger", "client_funds_received", mod)
     hold_context = c.profile.channel == "payment" or c.profile.subrole in (
         "brand_ap",
         "brand_finance",
     )
-    if hold_context and re.search(
-        r"(vendor hold|on hold|paused|rejected|pending verification|before (?:releasing funds|onboarding clears)|requires a matching)",
+    explicit_hold = re.search(
+        r"(vendor hold|payment hold|invoice hold|payment.{0,30}(?:on hold|paused|held|rejected)|"
+        r"(?:on hold|paused|rejected).{0,30}(?:payment|invoice|payout|vendor)|"
+        r"pending (?:verification|po|purchase order|w-?9|coi|vendor setup|onboarding)|"
+        r"before (?:releasing funds|onboarding clears)|onboarding (?:queue|hold|stalled)|requires a matching)",
         sl,
+    )
+    if (hold_context or c.party == "brand") and explicit_hold and not re.search(
+        r"(deal|negotiation|terms?)\s+(?:is |are )?on hold", sl
     ):
         c.emit("payment", "status", "hold", STATED, "payment/onboarding hold")
     if re.search(r"(w-?9|w-8|tax form|\bein\b|\bssn\b)", sl):
@@ -742,20 +917,32 @@ def _payment(c: _Ctx) -> None:
             c.emit("procurement", "w9_entity_match", True, STATED)
         elif re.search(r"(mismatch|does not match|doesn't match|required|missing)", sl):
             c.emit("procurement", "w9_entity_match", False, STATED)
-    if re.search(r"(\bpo\b#?|po number|purchase order|requisition)", sl) and re.search(
-        r"(no|missing|requires|without)", sl
+    if re.search(
+        r"(\bpo\b#?|po number|purchase order|requisition)", sl
+    ) and re.search(r"(no\s+(?:po|po#|purchase order)|missing\s+(?:po|po#|purchase order)|without\s+(?:a\s+)?(?:po|purchase order)|po\s+(?:is\s+)?(?:required|needed|pending|missing)|(?:requires?|needs?)\s+(?:a\s+)?(?:po|purchase order))", sl):
+        c.emit("procurement", "po_issued", False, STATED, "purchase order not yet issued")
+    if re.search(
+        r"(?:po|purchase order)\b.{0,40}(?:required|must|before\s+(?:shoot|shooting|filming|production|launch|start))|"
+        r"(?:requires?|needs?|no)\s+(?:a\s+)?(?:po|purchase order)\s+(?:before|prior to)\s+(?:shoot|shooting|filming|production|launch)|"
+        r"cannot\s+(?:shoot|film|start|launch)\s+(?:without|until)\s+(?:a\s+)?(?:po|purchase order)",
+        sl,
     ):
-        c.emit("procurement", "po_issued", False, STATED)
+        c.emit("procurement", "po_required", True, STATED, "purchase order required before shoot")
+        c.emit("procurement", "po_issued", False, STATED, "purchase order not yet issued")
     if re.search(r"(\bcoi\b|certificate of insurance)", sl):
         c.emit("procurement", "coi_required", True, STATED)
     if re.search(r"(bank[- ]routing|bank verification|banking|routing confirmation)", sl):
         c.emit("procurement", "bank_verification_complete", False, STATED)
-    if re.search(r"(\d+ days past .{0,25}due|overdue|past due)", sl) and re.search(
-        r"(invoice|payment|paid|\$)", sl
-    ):
+    if re.search(
+        r"(\d+\s+days?\s+(?:past|over)\s*(?:due)?|\d+\s+days?\s+overdue|overdue|past due|"
+        r"paid late|late payment|payment\s+(?:is|was)?\s*late|invoice\b.{0,35}\b(?:unpaid|not paid|outstanding|overdue)|"
+        r"(?:haven't|hasn't|not been|still not)\s+(?:been\s+)?paid|unpaid for \d+ days)",
+        sl,
+    ) and re.search(r"(invoice|payment|paid|\$|due|net\s?\d+)", sl):
         c.emit("payment", "is_overdue", True, STATED, "payment reported overdue")
     if c.party == "creator" and re.search(
-        r"(haven't i been paid|not been paid|still not paid|why haven't)", sl
+        r"(haven't i been paid|not been paid|still not paid|why haven't|paid late|late payment|"
+        r"invoice\b.{0,30}\b(?:unpaid|overdue|outstanding))", sl
     ):
         c.emit("payment", "creator_concern", True, STATED, "creator asks about missing payment")
     if re.search(r"invoice .{0,30}submitted", sl):
@@ -796,11 +983,46 @@ def _approval(c: _Ctx) -> None:
                     dates[0].value.isoformat() if dates else batch.group(2),
                     STATED,
                 )
+            timeline = re.search(
+                r"confirm (?:the )?(?P<o>legal|finance|leadership|cfo|vp) review timeline|"
+                r"(?:confirm|check|ask)[^.]{0,30}(?P<o2>legal|finance|leadership)[^.]{0,20}(?:timeline|status|approval)",
+                sl,
+            )
+            if timeline:
+                owner = timeline.group("o") or timeline.group("o2")
+                c.emit("approval", "owner", owner.lower(), STATED, "manager asks about brand approval timeline")
         return
-    match = _APPROVAL_RE.search(c.sentence)
-    if match:
-        owner = next((g for g in match.groupdict().values() if g), None) or "internal review"
-        c.emit("approval", "owner", owner.strip().lower(), STATED, "brand-side approval pending")
+    resolved_cue = re.search(
+        r"(fully approved|formally approved|has approved|have approved|approved the|cleared|not the blocker|"
+        r"never the blocker|no longer (?:pending|blocked|waiting)|entered our standard .{0,30}queue|"
+        r"no redlines needed|ready for final countersignature)",
+        sl,
+    )
+    if not resolved_cue:
+        match = _APPROVAL_RE.search(c.sentence)
+        if match:
+            owner = next((g for g in match.groupdict().values() if g), None) or "internal review"
+            owner = owner.strip().lower()
+            # Review of contract wording is a legal-term blocker, not an approval gate.
+            contract_review = owner == "legal" and re.search(
+                r"legal review\b[^.]{0,50}\b(wording|clause|section|sow|contract|agreement|language|claim|copy|terms)\b|"
+                r"(?:wording|clause|section|sow|contract|agreement|language|claim|copy|terms)\b[^.]{0,50}legal review",
+                sl,
+            )
+            past_context = re.search(
+                r"(after|following)\s+(?:checking|consulting|reviewing)\s+with\b|checked with\b", sl
+            )
+            if not contract_review and not past_context:
+                c.emit("approval", "owner", owner, STATED, "brand-side approval pending")
+    # Budget not yet approved is a pending internal approval even when no owner is named.
+    if re.search(
+        r"\b(budget|spend|line)\b[^.]{0,60}(?:hasn'?t|has not|not yet|isn'?t|is not|never)\b[^.]{0,30}(?:come back|been)?\s*(?:green|approved|cleared|confirmed)|"
+        r"\b(?:budget|spend|funds|line)\b[^.]{0,40}(?:pending|awaiting|waiting (?:on|for))\b[^.]{0,30}(?:approval|sign-?off|clearance)|"
+        r"(?:until|once|after)\s+(?:cmo|finance|leadership|they|finance director)\b[^.]{0,20}(?:approve|approves|clear|clears|sign off)|"
+        r"(?:haven'?t|have not|hasn'?t) cleared\b",
+        sl,
+    ):
+        c.emit("approval", "owner", "finance", STATED, "budget or internal approval pending")
     sla = re.search(r"(\d+) business days", sl)
     if sla:
         c.emit("approval", "sla_business_days", int(sla.group(1)), STATED)
@@ -814,7 +1036,8 @@ def _creator_approval(c: _Ctx) -> None:
     if c.party == "creator":
         if re.search(
             r"(hold off (?:saying yes|on (?:saying )?yes|for now)|not sure .{0,50}fits|let me sleep on|need (?:some )?time to think|"
-            r"until we vet|haven't decided|wiped|burn(?:ed|t)? ?out)",
+            r"until we vet|haven't decided|wiped|burn(?:ed|t)? ?out|not ready to (?:approve|commit|sign)|"
+            r"need to (?:vet|think|check) (?:it|them|this) first)",
             sl,
         ):
             c.emit("creator_approval", "status", "pending", STATED, "creator has not signed off")
@@ -829,14 +1052,99 @@ def _creator_approval(c: _Ctx) -> None:
                 STATED,
                 "creator raises a brand-safety concern",
             )
-    elif c.party == "manager" and re.search(
-        r"(must confirm with|need to confirm with|confirm with \w+ before|checking whether (?:she|he|they)|"
-        r"sharing with \w+ and checking|no documented preference)",
-        sl,
-    ):
-        c.emit(
-            "creator_approval", "status", "pending", STATED, "manager must confirm with the creator"
+        if re.search(
+            r"\b(either|both|any)\b[^.]{0,50}\b(works?|fine|okay|ok|good|acceptable)\b|"
+            r"\bworks? (?:for me|at that fee|either way)\b",
+            sl,
+        ) and re.search(r"(days?|option|window|fee|works|either)", sl):
+            c.emit(
+                "creator_approval",
+                "status",
+                "approved",
+                AGREED,
+                "creator says the offered options work at that fee",
+            )
+        # A creator-voiced rejection of material terms also ends any pending sign-off.
+        if REJECT_RE.search(sl) and re.search(
+            r"(usage rights?|paid[- ]?\w*\s*(?:usage|ads?|media|social)|perpetual|exclusiv\w*|"
+            r"non-?compete|account[- ]level|whitelist\w*|ai training|likeness|terms?)\b",
+            sl,
+        ):
+            c.emit("creator_approval", "status", "rejected", REJECTED, "creator rejects material terms")
+    elif c.party in ("manager", "brand"):
+        pending = re.search(
+            r"(must confirm with|need to confirm with|confirm with \w+ before|checking whether (?:she|he|they)|"
+            r"checking with [a-z][\w'-]+ on whether|checking (?:on )?whether [a-z][\w'-]+|"
+            r"sharing with \w+ and checking|no documented preference|"
+            r"let us know if [a-z][\w'-]+ (?:signs? off|approves?|is (?:okay|ok|happy) with)|"
+            r"(?:waiting|pending|awaiting) (?:on |for )?[a-z][\w'-]+'?s? (?:sign-?off|approval|decision)|"
+            r"pending (?:creator|[a-z][\w'-]+'?s?) (?:approval|sign-?off|decision)|"
+            r"if [a-z][\w'-]+ (?:signs? off|gives? (?:the )?green light))",
+            sl,
         )
+        if pending:
+            c.emit(
+                "creator_approval", "status", "pending", STATED, "manager or brand must confirm with the creator"
+            )
+
+
+def _consent(c: _Ctx) -> None:
+    """Creator consent and revocation from the creator's own words; relays never grant it."""
+
+    sl = c.sl
+    if c.party == PartyRole.CREATOR.value:
+        if _CONSENT_REVOKE_RE.search(sl) and _CONSENT_REVOKE_OBJECT_RE.search(sl):
+            c.emit(
+                "creator_consent",
+                "revoked",
+                True,
+                STATED,
+                "creator revoked or withdrew consent",
+            )
+            c.emit(
+                "creator_consent",
+                "campaign",
+                False,
+                STATED,
+                "creator withdrew campaign consent",
+            )
+            return
+        if _CONSENT_GRANT_RE.search(sl) and not _CONSENT_CONDITIONAL_RE.search(sl):
+            if not REJECT_RE.search(sl) and not _CONSENT_REVOKE_RE.search(sl):
+                c.emit(
+                    "creator_consent",
+                    "campaign",
+                    True,
+                    AGREED,
+                    "creator explicitly consents to the campaign terms",
+                )
+        elif _CONSENT_CONDITIONAL_RE.search(sl) and _CONSENT_GRANT_RE.search(sl):
+            c.emit(
+                "creator_approval",
+                "status",
+                "conditional",
+                PROPOSED,
+                "creator approval is conditional and not yet effective",
+            )
+    elif c.party in (PartyRole.MANAGER.value, PartyRole.BRAND.value):
+        # A relayed revocation still stops reliance on earlier consent until the
+        # creator personally reaffirms it in a later event.
+        relayed_revocation = (
+            _CONSENT_REVOKE_RE.search(sl)
+            and re.search(
+                r"(creator|they|she|he|their)\b[^.]{0,30}(consent|approval|permission|sign-?off)|"
+                r"(consent|approval|permission|sign-?off)\b[^.]{0,30}(revoked|withdrawn|withdraw|pulled)",
+                sl,
+            )
+        )
+        if relayed_revocation:
+            c.emit(
+                "creator_consent",
+                "revoked",
+                True,
+                HEARSAY,
+                "relayed report that creator consent was withdrawn",
+            )
 
 
 def _schedule(c: _Ctx) -> None:
@@ -850,10 +1158,49 @@ def _schedule(c: _Ctx) -> None:
         and dates
     ):
         c.emit("schedule", "requested_deadline", min(d.value for d in dates).isoformat(), PROPOSED)
+    if c.brand and re.search(
+        r"(finali[sz]e (?:the )?timing|lock(?:ing)? (?:today|tomorrow|this week)|"
+        r"(?:quick |15[- ]minute |30[- ]minute )?call (?:tomorrow|today|this week|on )|"
+        r"(?:confirm|decide|lock) (?:by|today|tomorrow)|launch (?:on|date)|live post)",
+        sl,
+    ):
+        from datetime import timedelta
+
+        fallback = None
+        if re.search(r"\btomorrow\b", sl):
+            fallback = (c.event.occurred_at + timedelta(days=1)).date()
+        elif re.search(r"\btoday\b", sl):
+            fallback = c.event.occurred_at.date()
+        target = dates[0].value if dates else fallback
+        if target is not None:
+            c.emit(
+                "schedule",
+                "requested_deadline",
+                target.isoformat(),
+                PROPOSED,
+                "brand asks for a decision or call by a near date",
+            )
+            if re.search(r"(call|meeting|zoom|sync)", sl):
+                c.emit("schedule", "meeting_requested", True, PROPOSED, "brand requests a live call")
     if c.creator_side and re.search(
         r"(\baway\b(?! from)|out of town|travel\w*|filming in|blackout|zero studio|no studio)", sl
     ):
         c.emit("schedule", "creator_unavailable", c.sentence[:120], STATED)
+    turnaround = re.search(
+        r"(?:need(?:s)?|requires?|must have) (?:at least )?(\d+)\s*(hours?|hrs?|days?)\b|"
+        r"(?:min(?:imum)?|minimum)\s+turnaround\s*(?:of|is|:)?\s*(\d+)\s*(hours?|hrs?|days?)?|"
+        r"\b(\d+)[- ](hour|day) turnaround",
+        sl,
+    )
+    if c.creator_side and turnaround:
+        groups = turnaround.groups()
+        if groups[0]:
+            hours = int(groups[0]) * (24 if (groups[1] or "").startswith("day") else 1)
+        elif groups[2]:
+            hours = int(groups[2]) * (24 if (groups[3] or "").startswith("day") else 1)
+        else:
+            hours = int(groups[4]) * (24 if groups[5] == "day" else 1)
+        c.emit("schedule", "turnaround_hours", hours, STATED, "creator states minimum turnaround")
     earliest = re.search(r"earliest (?:feasible )?(?:draft|date)", sl)
     if earliest and dates:
         c.emit("schedule", "earliest_draft_date", dates[0].value.isoformat(), STATED)
@@ -913,7 +1260,8 @@ def _information(c: _Ctx) -> None:
                 "inquiry asks for a rate without scope details",
             )
     if c.brand and re.search(
-        r"((?:i'll|we'll|i will|we will) send|sending (?:details|the brief|over|you)|once ready|will revert|"
+        r"((?:i'll|we'll|i will|we will) send|sending (?:details|the brief)|"
+        r"sending [^.]{0,30}\b(?:brief|details|info|information|specs|requirements|scope|deck)\b|once ready|will revert|"
         r"once our team|will share|lines up internally)",
         sl,
     ):
@@ -926,20 +1274,74 @@ def _information(c: _Ctx) -> None:
         )
 
 
+def _rejection_is_term_scoped(sl: str, sentence: str, start: int) -> bool:
+    """True when a rejection phrase targets a term or is conditional, not the whole deal."""
+
+    deal_level = re.search(
+        r"\b(the deal|this deal|the partnership|this partnership|working together|"
+        r"the collaboration|this collaboration|the offer altogether|as a whole|the contract altogether)\b",
+        sl,
+    )
+    if deal_level:
+        return False
+    conditional = re.search(
+        r"\b(if|unless|only if|provided|assuming|would|otherwise)\b", sl
+    )
+    alternative = re.search(
+        r"\b(organic (?:posting|only|content)?\s*(?:only )?at|only at\s*\$|alternatively|instead\b|"
+        r"but i can|but we can|can do .{0,40} if|let'?s pass if|or (?:let'?s|we'?ll|i'?ll) pass)\b",
+        sl,
+    )
+    term_object = re.search(
+        r"(?:reject\w*|declin\w*|pass(?:ing)? on|no thanks|not interested in|won'?t do|no to)\s+"
+        r"(?:the\s+)?(?:paid[- ]?\w*|usage|rights?|exclusiv\w*|perpetual|non-?compete|"
+        r"account[- ]?level|whitelist\w*|ai\s+training|likeness|terms?|fee|rate|budget|"
+        r"compensation|deliverables?|revisions?|kill fee|disclosure|work[- ]for[- ]hire)\b",
+        sl,
+    )
+    return bool(conditional or alternative or term_object)
+
+
 def _outcome(c: _Ctx) -> None:
     sl = c.sl
-    if c.brand and re.search(
-        r"(won't be (?:doing|moving forward|proceeding|pursuing)|going (?:in )?a different direction|"
-        r"decided (?:not to|to pass)|pass(?:ing)? on (?:this|the)|not moving forward|no longer (?:interested|pursuing))",
+    brand_reject = re.search(
+        r"(won't be (?:doing|moving forward|proceeding|pursuing)|not (?:doing|moving forward|proceeding|going ahead)|"
+        r"going (?:in )?a different direction|going another (?:direction|way)|"
+        r"decided (?:not to|to pass)|decision is (?:no|final)|declining (?:the|this)|"
+        r"pass(?:ing)? on (?:this|the|the offer|the deal|the partnership)|we'?re (?:out|passing|done)|"
+        r"we(?:'ll| will) (?:have to )?pass\b|(?:chosen|went with|going with) (?:another|someone else)|"
+        r"remove[ds]? (?:us|the creator|[A-Z][\w'-]+) from consideration|not a fit|don'?t see a fit|"
+        r"no longer (?:interested|pursuing|moving forward)|take (?:this|it) off (?:the table|our list))",
         sl,
+    )
+    if (
+        c.brand
+        and brand_reject
+        and not CONDITIONAL_RE.search(sl[: brand_reject.start()])
+        and not re.search(r"\b(unless|if|provided)\b", sl)
+        and not (
+            re.search(r"(paid[- ]?\w*|usage|exclusiv\w*|perpetual|rights?|terms?)\b", sl)
+            and not re.search(r"\b(the deal|this deal|partnership|collaboration|as a whole)\b", sl)
+        )
+        and not re.search(r"(organic only|only at\s*\$|alternative|but we can|counter)\b", sl)
     ):
         c.emit("deal_outcome", "brand_decision", "rejected", REJECTED, "brand explicitly declines")
     if c.party == "creator":
         marker = re.search(
-            r"(hard pass|please decline|decline (?:respectfully|politely)|not interested|walk away)",
+            r"(hard pass(?!\s+on\s+(?:paid|usage|exclusiv|perpetual|rights))|please decline|"
+            r"decline (?:respectfully|politely)|\bdecline (?:this|the) (?:deal|offer|partnership)|"
+            r"\brejecting (?:this|the) (?:deal|offer|partnership)|\bnot interested (?:in (?:this|the) deal)?|"
+            r"walk away(?!\s+from\s+(?:paid|usage|exclusiv))|\bi'?ll have to pass\b|"
+            r"\bwe'?ll pass on (?:this|the deal|the partnership)\b|\bpass on (?:this|the deal|the partnership)\b|"
+            r"\bi'?m out\b|\bwe'?re out\b|\bi'?m declining\b|\bcount (?:me|us) out\b|"
+            r"\blet'?s pass\b|\bwe'?ll pass\b|\bi'?ll pass\b|\bno thanks\b)",
             sl,
         )
-        if marker and not CONDITIONAL_RE.search(sl[: marker.start()]):
+        if (
+            marker
+            and not CONDITIONAL_RE.search(sl[: marker.start()])
+            and not _rejection_is_term_scoped(sl, c.sentence, marker.start())
+        ):
             c.emit(
                 "deal_outcome",
                 "creator_decision",
@@ -969,8 +1371,9 @@ def _wait(c: _Ctx) -> None:
             "counterparty commits to a reply date",
         )
     if c.brand and re.search(
-        r"\b(ready for (?:final )?(?:counter)?signature|awaiting (?:counter)?signature|"
-        r"pending (?:counter)?signature|holding signature)\b",
+        r"\b(ready for (?:final )?(?:counter)?signature|ready for (?:final )?countersignature|"
+        r"awaiting (?:counter)?signature|pending (?:counter)?signature|holding signature|"
+        r"signature queue|countersignature queue|return(?:ed)? countersigned|will return countersigned)\b",
         sl,
     ):
         c.emit(
@@ -1128,6 +1531,7 @@ def _activity(c: _Ctx) -> None:
 
 _EXTRACTORS = (
     _money,
+    _noncash,
     _usage,
     _whitelisting,
     _exclusivity,
@@ -1138,6 +1542,7 @@ _EXTRACTORS = (
     _payment,
     _approval,
     _creator_approval,
+    _consent,
     _schedule,
     _information,
     _outcome,

@@ -83,10 +83,11 @@ def test_a_persisted_policy_changes_what_the_engine_recommends(client):
 
 
 def test_a_deal_scoped_policy_does_not_touch_other_deals(client):
+    baseline = recommended(decide(client, "deal_show_004"))
     assert _put(client).status_code == 200
     other = decide(client, "deal_show_004")
     assert other["policy_version"] == BASE_POLICY_VERSION
-    assert recommended(other) == MENU
+    assert recommended(other) == baseline
 
 
 def test_an_exclusivity_cap_reshapes_proposals_to_comply(client):

@@ -1204,9 +1204,22 @@ class RulesOnlyEngineDouble:
             if (snapshot and weights is None)
             else ("weights_override" if weights is not None else "weights_v1")
         )
+        # Final independent deterministic admission: even this legacy selectable
+        # path re-runs the current policy set so stale or forged checks cannot
+        # keep a blocked candidate eligible for recommendation.
+        from app.actions.context import ActionContext
+        from app.actions.ranking import Ranker
+
+        admission = Ranker._admission_checks(
+            state,
+            diagnosis,
+            candidates,
+            checks,
+            ActionContext.from_state(state),
+        )
         blocked = {
             check.candidate_id
-            for check in checks
+            for check in admission
             if check.severity is ConstraintSeverity.BLOCK and not check.passed
         }
         eligible = [candidate for candidate in candidates if candidate.id not in blocked]

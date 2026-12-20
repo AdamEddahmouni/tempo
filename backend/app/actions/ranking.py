@@ -69,6 +69,25 @@ def pareto_candidate_ids(scores: Sequence[ActionScore]) -> list[str]:
 class Ranker:
     """Scores and orders admissible candidates."""
 
+    @staticmethod
+    def _admission_checks(
+        state: DealState,
+        diagnosis: DiagnosisResult,
+        candidates: Sequence[ActionCandidate],
+        checks: Iterable[ConstraintCheck],
+        context: ActionContext,
+    ) -> list[ConstraintCheck]:
+        """Final independent deterministic admission: re-run every hard rule fresh.
+
+        Callers may pass subset/stale/forged checks, ranking overrides, model
+        suggestions or preference re-evaluations. None of those can remove a
+        candidate that fails a current policy check from the blocked set.
+        """
+
+        supplied = list(checks)
+        fresh = PolicySet().validate(state, candidates, context, diagnosis)
+        return supplied + fresh
+
     def score_candidates(
         self,
         state: DealState,
@@ -77,11 +96,19 @@ class Ranker:
         checks: Iterable[ConstraintCheck],
         context: ActionContext,
         weights: ObjectiveWeights,
+        *,
+        _precomputed_checks: Sequence[ConstraintCheck] | None = None,
     ) -> list[ScoringDetail]:
-        blocked = PolicySet.blocked_candidate_ids(checks)
+        candidate_list = list(candidates)
+        merged = (
+            list(_precomputed_checks)
+            if _precomputed_checks is not None
+            else self._admission_checks(state, diagnosis, candidate_list, checks, context)
+        )
+        blocked = PolicySet.blocked_candidate_ids(merged)
         details = [
             score_candidate(candidate, state, diagnosis, context, weights)
-            for candidate in candidates
+            for candidate in candidate_list
             if candidate.id not in blocked
         ]
         return sorted(details, key=lambda detail: (-detail.score.total, detail.score.candidate_id))
@@ -97,9 +124,19 @@ class Ranker:
         weights_version: str = "weights_v1",
     ) -> RankingDetail:
         effective_weights = weights or DEFAULT_WEIGHTS
-        blocked = PolicySet.blocked_candidate_ids(checks)
+        candidate_list = list(candidates)
+        merged_checks = self._admission_checks(
+            state, diagnosis, candidate_list, checks, context
+        )
+        blocked = PolicySet.blocked_candidate_ids(merged_checks)
         details = self.score_candidates(
-            state, diagnosis, candidates, checks, context, effective_weights
+            state,
+            diagnosis,
+            candidate_list,
+            merged_checks,
+            context,
+            effective_weights,
+            _precomputed_checks=merged_checks,
         )
         scores = [detail.score for detail in details]
         ranking = RankingResult(

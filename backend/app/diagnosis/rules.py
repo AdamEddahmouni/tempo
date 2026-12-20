@@ -145,6 +145,52 @@ def rule_usage(ctx: RuleContext) -> None:
             sub_code="usage_duration",
             pref_violation=True,
         )
+    option_days = _brand_live(v, "usage_rights", "offer_option_days")
+    if (
+        option_days is not None
+        and isinstance(option_days.value, int)
+        and isinstance(max_days, int)
+        and option_days.value > max_days
+    ):
+        ctx.add(
+            USAGE,
+            MEDIUM,
+            [option_days, v.pref_claim("max_usage_days")],
+            f"one brand-offered usage window ({option_days.value} days) exceeds the creator's {max_days}-day maximum",
+            "usage_option_over_pref",
+            sub_code="usage_duration",
+            pref_violation=True,
+        )
+    # A brand usage proposal with no recorded acceptance leaves scope/commercial
+    # terms unconfirmed even when the creator did not use a formal objection word.
+    proposed_usage = [c for c in brand_usage if v.modality(c) == "proposed"]
+    agreed_usage = [
+        c
+        for c in v.find("usage_rights", party="brand") + v.find("usage_rights", side="talent")
+        if v.modality(c) == "agreed"
+    ]
+    creator_pending = any(
+        c.value in ("pending", "conditional")
+        for c in v.find("creator_approval", "status")
+    )
+    if proposed_usage and not agreed_usage and not creator_pending:
+        support = proposed_usage[-2:]
+        if not any(v.direct(c) for c in support):
+            # Written offer messages may mark the derived usage values inferred;
+            # the brand's verified offer claim in that same message is direct evidence.
+            offer_claim = v.latest(
+                "budget", party="brand", modality=("proposed", "agreed", "stated_fact")
+            )
+            if offer_claim is not None:
+                support = [*support, offer_claim]
+        ctx.add(
+            USAGE,
+            MEDIUM,
+            support,
+            "brand usage-rights proposal is still open and not confirmed by the creator",
+            "usage_open_proposal",
+            sub_code="usage_confirmation_pending",
+        )
     unpaid = _brand_live(v, "usage_rights", "compensation_cents")
     if unpaid is not None and unpaid.value == 0:
         pushback = v.find(
@@ -287,12 +333,12 @@ def rule_exclusivity(ctx: RuleContext) -> None:
     brand_excl = _brand_live(v, "exclusivity", "duration_days") or _brand_live(
         v, "exclusivity", "category"
     )
-    if open_rivals:
+    if open_rivals and brand_excl is not None:
         names = ", ".join(str(r.value) for r in open_rivals)
         partial = binding is not None and binding.value is True
         ctx.add(
             EXCL,
-            STRONG if brand_excl else MEDIUM,
+            STRONG,
             [*open_rivals, brand_excl],
             f"requested exclusivity collides with an existing partner ({names})"
             + ("; the granted carve-out does not cover it" if partial else ""),
@@ -329,6 +375,15 @@ def rule_exclusivity(ctx: RuleContext) -> None:
             "exclusivity_rejected",
             sub_code="exclusivity_scope",
         )
+    if brand_excl is None and rejected:
+        ctx.add(
+            EXCL,
+            MEDIUM,
+            rejected,
+            "creator side rejected the requested exclusivity",
+            "exclusivity_rejected",
+            sub_code="exclusivity_scope",
+        )
 
 
 # ---------------------------------------------------------------- money
@@ -342,6 +397,29 @@ def rule_money(ctx: RuleContext) -> None:
     rejected_amounts = v.find("budget", "cents", side="talent", modality="rejected")
     floor = v.rate_floor()
     agreed_offer = offer is not None and v.modality(offer) == "agreed"
+
+    budget_unapproved = v.latest("budget", "approved", party="brand")
+    if budget_unapproved is not None and budget_unapproved.value is False:
+        ctx.add(
+            BUDGET,
+            STRONG,
+            [budget_unapproved],
+            "the brand's budget is not yet approved",
+            "budget_unapproved",
+            sub_code="budget_pending_approval",
+        )
+    noncash = v.latest("budget", "noncash_offered") or v.latest("compensation", "noncash_offered")
+    if noncash is not None and noncash.value not in (False, None):
+        ntype = v.latest("budget", "noncash_type") or v.latest("compensation", "noncash_type")
+        label = ntype.value if ntype is not None and ntype.value else "non-cash consideration"
+        ctx.add(
+            COMP,
+            MEDIUM,
+            [noncash, ntype],
+            f"brand offers non-cash consideration ({label}) alongside or instead of cash",
+            "noncash_compensation",
+            sub_code="noncash_compensation",
+        )
 
     if ceiling is not None and isinstance(ceiling.value, int):
         if isinstance(floor, int) and ceiling.value < floor:
@@ -428,7 +506,7 @@ def rule_money(ctx: RuleContext) -> None:
         ),
     ):
         c = _brand_live(v, subject, pred)
-        if c is None or c.value in (False, None, 0, 1, 2):
+        if c is None or c.value is False or c.value is None or c.value in (0, 1, 2):
             continue
         in_paper = v.channel(c) == "contract"
         if in_paper:
@@ -440,9 +518,12 @@ def rule_money(ctx: RuleContext) -> None:
                 f"paper_{pred}",
                 sub_code="scope_in_contract",
             )
+        unlimited = c.value == "unlimited" or (
+            isinstance(c.value, int) and c.value > 2
+        )
         ctx.add(
             COMP,
-            MEDIUM if scope_objection else WEAK,
+            MEDIUM if (scope_objection or unlimited) else WEAK,
             [c, *scope_objection],
             why,
             f"scope_{pred}",
@@ -466,7 +547,15 @@ def rule_legal(ctx: RuleContext) -> None:
     v = ctx.view
     for pred, label in _LEGAL_RISK.items():
         c = _brand_live(v, "legal", pred)
-        if c is None or c.value in (False, None):
+        if c is None or c.value is False or c.value is None:
+            continue
+        if (
+            pred == "kill_fee_pct_post_shoot"
+            and isinstance(c.value, (int, float))
+            and c.value >= 25
+            and v.party(c) == "creator"
+        ):
+            # A creator protective ask is not a brand-paper legal risk.
             continue
         pref_hit = pred == "ai_training_clause" and v.pref("no_ai_likeness_training") is True
         ctx.add(
@@ -516,6 +605,16 @@ def rule_legal(ctx: RuleContext) -> None:
             "compliance_asa",
             sub_code="compliance",
         )
+    review = _brand_live(v, "legal", "review_required") or v.latest("legal", "review_required")
+    if review is not None and review.value is True:
+        ctx.add(
+            LEGAL,
+            STRONG,
+            [review],
+            "contract wording is held for legal review",
+            "legal_review",
+            sub_code="legal_review",
+        )
 
 
 # ---------------------------------------------------------------- payment
@@ -555,6 +654,26 @@ def rule_payment(ctx: RuleContext) -> None:
                 f"procurement_{c.predicate}",
                 sub_code="procurement",
             )
+    pay_when_paid = v.latest("payment", "pay_when_paid")
+    if pay_when_paid is not None and pay_when_paid.value is True and not v.find("payment", "clock_start"):
+        ctx.add(
+            PAYMENT,
+            STRONG,
+            [pay_when_paid],
+            "payment is contingent on the brand receiving client funds",
+            "pay_when_paid",
+            sub_code="pay_when_paid",
+        )
+    po_required = v.latest("procurement", "po_required")
+    if po_required is not None and po_required.value is True:
+        ctx.add(
+            PAYMENT,
+            STRONG,
+            [po_required],
+            "a purchase order is required before shooting or payment",
+            "po_required",
+            sub_code="po_required",
+        )
     for pred, why, w in (
         ("creator_concern", "creator raised a payment concern", WEAK),
         ("clock_start", "the payment clock start is disputed", MEDIUM),
@@ -597,6 +716,46 @@ def rule_schedule(ctx: RuleContext) -> None:
             "logistics_delay",
             sub_code="logistics",
         )
+    turnaround = v.latest("schedule", "turnaround_hours")
+    eta = v.latest("logistics", "sample_eta")
+    target = v.latest("schedule", "launch_date") or v.latest("schedule", "requested_deadline")
+    eta_d = v.iso_date(eta.value) if eta else None
+    target_d = v.iso_date(target.value) if target else None
+    if (
+        turnaround is not None
+        and isinstance(turnaround.value, int)
+        and eta_d is not None
+        and target_d is not None
+    ):
+        available_h = (target_d - eta_d).days * 24
+        if available_h < turnaround.value:
+            ctx.add(
+                SCHED,
+                STRONG,
+                [turnaround, eta, target],
+                f"sample ETA leaves {available_h}h before the launch, short of the creator's {turnaround.value}h turnaround",
+                "turnaround_conflict",
+                sub_code="turnaround_conflict",
+            )
+    meeting = v.latest("schedule", "meeting_requested")
+    if deadline is not None and meeting is not None:
+        pref_async = v.pref("prefers_async_email")
+        support = [deadline, meeting]
+        if not any(v.direct(c) for c in support):
+            offer_claim = v.latest(
+                "budget", party="brand", modality=("proposed", "agreed", "stated_fact")
+            )
+            if offer_claim is not None:
+                support.append(offer_claim)
+        ctx.add(
+            SCHED,
+            MEDIUM,
+            support,
+            "brand asks to settle timing by a live call or email on a near deadline",
+            "meeting_deadline",
+            sub_code="scheduling_preference",
+            pref_violation=pref_async is True,
+        )
 
 
 # ---------------------------------------------------------------- approval / info
@@ -632,13 +791,69 @@ def _consent_on_record(v: StateView) -> bool:
     return False
 
 
+# Commercial subjects on which a live creator-side rejection is an open condition.
+_CREATOR_CONDITION_SUBJECTS = (
+    "budget",
+    "compensation",
+    "usage_rights",
+    "exclusivity",
+    "payment",
+    "legal",
+    "whitelisting",
+    "deliverables",
+    "schedule",
+)
+
+_SETTLED_FIELD_LABELS = {
+    "budget.cents": "price",
+    "budget.hard_ceiling_cents": "budget ceiling",
+    "usage_rights.compensation_cents": "usage fee",
+    "usage_rights.perpetual": "perpetual usage",
+    "usage_rights.paid_media": "paid-media usage",
+    "exclusivity.duration_days": "exclusivity",
+}
+
+
+def _open_creator_conditions(v: StateView) -> list[Claim]:
+    """Creator-side conditions the record still shows as open.
+
+    A settled requirement covers only the field it settled. Any live creator-side
+    rejection on a commercial term, or a brand usage/exclusivity proposal the
+    creator side has not confirmed, means the record cannot support a claim that
+    every creator condition is met.
+    """
+
+    open_claims = [
+        c
+        for subject in _CREATOR_CONDITION_SUBJECTS
+        for c in v.find(subject, side="talent", modality="rejected")
+    ]
+    for subject in ("usage_rights", "exclusivity"):
+        proposed = v.find(subject, party="brand", modality="proposed")
+        agreed = v.find(subject, party="brand", modality="agreed") + v.find(
+            subject, side="talent", modality="agreed"
+        )
+        if proposed and not agreed:
+            open_claims.extend(proposed)
+    return open_claims
+
+
 def rule_approval(ctx: RuleContext) -> None:
     v = ctx.view
     owners = v.find("approval", "owner")
     committed = v.future_commitments()
+    execution_pending = [
+        c
+        for c in v.find("contract", "execution_pending", party="brand")
+        if c.value is True
+    ]
     for c in owners:
         if _brand_agreed_since(v, c):
             continue  # the approver has since signed off on terms: no longer pending
+        if execution_pending and any(
+            (ep.valid_from or v.as_of) > (c.valid_from or v.as_of) for ep in execution_pending
+        ):
+            continue  # brand has since moved the clean paper into a countersignature queue
         if committed:
             # The decision is still open, but inside a window the approver
             # committed to: a diagnosed gate whose right response is to wait.
@@ -653,7 +868,7 @@ def rule_approval(ctx: RuleContext) -> None:
             continue
         ctx.add(
             APPROVAL,
-            STRONG if v.party(c) == "brand" else MEDIUM,
+            STRONG if v.party(c) in ("brand", "manager") else MEDIUM,
             [c],
             f"waiting on internal brand approval ({c.value}) with no committed reply date",
             "approval_pending",
@@ -674,27 +889,58 @@ def rule_approval(ctx: RuleContext) -> None:
             "execution_pending",
             sub_code="execution_pending",
         )
-    for c in v.find("creator_approval", "status"):
-        if c.value == "pending":
-            ctx.add(
-                APPROVAL,
-                STRONG,
-                [c],
-                "the creator has not yet signed off; their decision is pending",
-                "creator_signoff_pending",
-                sub_code="creator_signoff",
+    approval_status = v.latest("creator_approval", "status")
+    if (
+        approval_status is not None
+        and approval_status.value == "conditional"
+        and (v.administrative_signing_wait() or v.brand_agreed_since(approval_status))
+    ):
+        approval_status = None
+    if approval_status is not None and approval_status.value in ("pending", "conditional"):
+        support = [approval_status]
+        if not v.direct(approval_status):
+            offer_claim = v.latest(
+                "budget", party="brand", modality=("proposed", "agreed", "stated_fact")
             )
+            if offer_claim is not None:
+                support.append(offer_claim)
+        ctx.add(
+            APPROVAL,
+            STRONG,
+            support,
+            (
+                "the creator has not yet signed off; their decision is pending"
+                if approval_status.value == "pending"
+                else "creator approval is conditional and not yet effective"
+            ),
+            "creator_signoff_pending",
+            sub_code="creator_signoff",
+        )
     settled = [
         k for k in v.state.conflicts if (k.resolution or "").startswith("requirement satisfied")
     ]
-    if settled and not _consent_on_record(v) and not v.conflicts(""):
+    if (
+        settled
+        and not _consent_on_record(v)
+        and not v.conflicts("")
+        and not _open_creator_conditions(v)
+    ):
         anchors = [v.by_id[k.claim_ids[-1]] for k in settled if k.claim_ids[-1] in v.by_id]
+        labels: list[str] = []
+        for k in settled:
+            label = _SETTLED_FIELD_LABELS.get(k.field, k.field.replace(".", " ").replace("_", " "))
+            if label not in labels:
+                labels.append(label)
+        # State only what was checked: the settled fields, and that no other
+        # creator-side objection is open on the record. Never "every condition".
         ctx.add(
             APPROVAL,
             STRONG,
             anchors,
-            "the brand's revised terms meet every condition the creator side stated; the "
-            "remaining gate is the creator's sign-off on the final terms",
+            "the brand's revised terms meet the creator side's recorded condition on "
+            + ", ".join(labels)
+            + "; no other creator-side objection is open on the record; the remaining gate "
+            "is the creator's sign-off on the final terms",
             "terms_met_signoff_pending",
             sub_code="creator_signoff",
         )
@@ -742,16 +988,21 @@ def rule_approval(ctx: RuleContext) -> None:
 def rule_information(ctx: RuleContext) -> None:
     v = ctx.view
     open_questions = [u for u in v.state.unknowns if u.startswith("unanswered question")]
-    for c in v.find("information", "requested", side="talent"):
-        if any(c.evidence and c.evidence[0].event_id in u for u in open_questions):
-            ctx.add(
-                MISSING,
-                MEDIUM,
-                [c],
-                "a question from the creator side is still unanswered",
-                "unanswered_question",
-                sub_code="open_question",
-            )
+    approval_pending = bool(v.find("approval", "owner")) or any(
+        c.value in ("pending", "conditional")
+        for c in v.find("creator_approval", "status")
+    )
+    if not approval_pending:
+        for c in v.find("information", "requested", side="talent"):
+            if any(c.evidence and c.evidence[0].event_id in u for u in open_questions):
+                ctx.add(
+                    MISSING,
+                    MEDIUM,
+                    [c],
+                    "a question from the creator side is still unanswered",
+                    "unanswered_question",
+                    sub_code="open_question",
+                )
     for c in v.find("information", "scope_missing"):
         ctx.add(
             MISSING,

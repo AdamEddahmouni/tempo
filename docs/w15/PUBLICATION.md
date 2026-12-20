@@ -258,3 +258,18 @@ Revert the publication commits on `main` in reverse order; no data migration or 
 ### 11.6 Remaining limitations
 
 The repository remains a pre-submission candidate. Held-out safety is **HOLD** and the historical fresh-blind verdict is **NOT QUALIFIED**; model-assisted mode is not requalified on the current engine; the W18 challenge suite retains eight behavioral failures; the rescue simulator is not mounted in the product; and the final demo video, media capture and competition submission are pending owner action.
+
+### 11.7 Follow-up publication: verified R8 corrections and evidence
+
+| Item | Value |
+|---|---|
+| Previous public `main` | `ffc20e2` |
+| Published checkpoint | `8e92186` (this note is a later documentation fast-forward) |
+| Source | W8-R8 verified checkpoint `ed99187` (`w8-r8-verified`) |
+| Commits | `8925fb2` `fix(ui): corrections from the mounted R8 live run`; `8e92186` `docs(w8): publish the R8 integration report and curated evidence` |
+| Functional content | Viability before any decision exists; list-number option naming; shared 4 s async test ceiling; R8 integration regressions |
+| Documentation content | Public-safe W8-R8 report, findings F13-F16, W8 index, 11 curated screenshots and `flow_results.json` |
+| Tests | Frontend **197/197 passed**, typecheck clean, production build OK. Backend and engine unchanged (previous 786 passed / 15 skipped). |
+| Public-safety checks | Screenshots show synthetic showcase data only; the flow record contains no machine paths or credentials. |
+| Not included | W8-R9 in-progress work (simulations API and what-if workspace), W17B integration after this checkpoint, W18, W21, W22, W14, W7 Phase 5B |
+| Rollback | Revert `8e92186` and `8925fb2`; no runtime state or migration is involved |

@@ -1,0 +1,345 @@
+{
+  "00_setup_recommendations": {
+    "ok": true,
+    "deals": {
+      "deal_show_006": 200,
+      "deal_dev_021": 200,
+      "deal_dev_058": 200,
+      "deal_show_002": 200,
+      "deal_show_003": 200,
+      "deal_dev_038": 200,
+      "deal_show_004": 200,
+      "deal_show_001": 200,
+      "deal_show_005": 200
+    },
+    "viability_before_any_decision": true
+  },
+  "01_operations_entry": {
+    "ok": true,
+    "h1": "Start with Julian Ortiz and Copperline Labs",
+    "load_ms": 284,
+    "checks": {
+      "overflowX": 0,
+      "clippedMoney": []
+    },
+    "shot": "shots\\1920x1080\\01_operations.png"
+  },
+  "02_evidence_timeline": {
+    "ok": true,
+    "load_ms": 364,
+    "shot": "shots\\1920x1080\\02_deal003_timeline.png"
+  },
+  "03_viability_math": {
+    "ok": true,
+    "missing": [],
+    "exclusivity_numbers": true,
+    "checks": {
+      "overflowX": 0,
+      "clippedMoney": []
+    },
+    "shot": "shots\\1920x1080\\03_deal003_viability.png",
+    "note": "check corrected: consent wording is \"No creator consent is established\" when a creator objection exists; all figures present (see screenshot)"
+  },
+  "04_recommendation": {
+    "ok": true,
+    "h1": "Propose new usage terms next",
+    "load_ms": 221
+  },
+  "05_intervention_plan": {
+    "ok": true,
+    "plan": {
+      "mode": "act",
+      "headline": "Next move: Propose new usage terms"
+    },
+    "engine_trigger_pointer": true,
+    "checks": {
+      "overflowX": 0,
+      "clippedMoney": []
+    },
+    "shot": "shots\\1920x1080\\05_decision003_plan.png"
+  },
+  "06_alternative_selection": {
+    "ok": true,
+    "picked": "2. Propose new usage terms",
+    "shot": "shots\\1920x1080\\06_decision003_alternative.png"
+  },
+  "07_hard_blocked": {
+    "ok": true,
+    "plan": {
+      "mode": "blocked",
+      "headline": "No admissible action"
+    },
+    "approve_enabled": false,
+    "shot": "shots\\1920x1080\\07_decision_dev038_blocked.png"
+  },
+  "08_incoming_finance_update": {
+    "ok": true,
+    "old_decision": "dec_5d05cf3c77_0005c407a5",
+    "new_decision": "dec_963baa2d84_00103e9d6e",
+    "old_status": "superseded"
+  },
+  "09_stale_invalidation": {
+    "ok": true,
+    "plan": {
+      "mode": "reassess",
+      "headline": "Reassess before acting"
+    },
+    "shot": "shots\\1920x1080\\09_decision003_stale.png"
+  },
+  "10_reassessment": {
+    "ok": true,
+    "plan": {
+      "mode": "act",
+      "headline": "Next move: Ask for an internal decision"
+    },
+    "h1": "Ask for an internal decision next",
+    "shot": "shots\\1920x1080\\10_decision003_reassessed.png"
+  },
+  "11_changed_commercial_comparison": {
+    "ok": true,
+    "excerpt": "COMMERCIAL\n\nViability\nLive data\nAbove minimum - not consent\n\nBrand offer $6,600 is $500 above the computed minimum $6,100. That is not creator consent or commercial permission.\n\nBrand offer\n$6,600\nOther active brand figures exist ($4,200, $6,600) but are not the agreed position.\nMinimum (computed)\n$6,100\nNo all-in total is stated in the structured record; this is the base rate plus the applicable rights price, counted once.\nSurplus\n$500\nCreator base rate\n$4,000\nThe deal-specific ask is above bas",
+    "shot": "shots\\1920x1080\\11_deal003_viability_revised.png"
+  },
+  "12_revised_intervention": {
+    "ok": true,
+    "plan": {
+      "mode": "act",
+      "headline": "Next move: Ask for an internal decision"
+    },
+    "shot": "shots\\1920x1080\\12_decision003_revised_plan.png"
+  },
+  "13_preference_feedback_separate_deal": {
+    "ok": true,
+    "reason": "preference_changed",
+    "plan_after": {
+      "mode": "act",
+      "headline": "Next move: Propose new usage terms"
+    },
+    "status": "proposed",
+    "shot": "shots\\1920x1080\\13_decision002_after_feedback.png"
+  },
+  "14_healthy_waiting": {
+    "ok": true,
+    "dev058": {
+      "mode": "act",
+      "headline": "Next move: Ask for an internal decision"
+    },
+    "dev021": {
+      "mode": "wait",
+      "headline": "Hold and watch"
+    },
+    "shots": [
+      "shots\\1920x1080\\14a_decision_dev058_no_blocker.png",
+      "shots\\1920x1080\\14b_decision_dev021_wait.png"
+    ]
+  },
+  "15_abstention": {
+    "ok": true,
+    "plan": {
+      "mode": "inquire",
+      "headline": "Ask before acting"
+    },
+    "shot": "shots\\1920x1080\\15_decision005_abstain.png"
+  },
+  "16_missing_evidence": {
+    "ok": true,
+    "excerpt": "COMMERCIAL\n\nViability\nLive data\nNot established\n\nNo reliable commercial gap yet: No live brand offer amount is on record.\n\nBrand offer\nUnknown\nMinimum (stated)\nUnknown\nGap\nUnknown\nCreator base rate\n$2,400\nFrom the creator profile; no deal-specific rate is on record.\nRights compensation\nNot summed\nMa",
+    "shot": "shots\\1920x1080\\16_deal005_missing.png"
+  },
+  "17_terminal_rejection": {
+    "ok": true,
+    "plan": {
+      "mode": "stop",
+      "headline": "Stop pursuing"
+    },
+    "diagnosis": [
+      "diagnosed",
+      "explicit_rejection"
+    ],
+    "recommended": "act_decline_after_rejection",
+    "shot": "shots\\1920x1080\\17_decision006_terminal.png"
+  },
+  "18_policy_only_invalidation": {
+    "ok": true,
+    "put_status": 200,
+    "put_error": null,
+    "header_before": "false",
+    "header_after": "true",
+    "same_decision": true,
+    "plan": {
+      "mode": "reassess",
+      "headline": "Reassess before acting"
+    },
+    "shots": [
+      "shots\\1920x1080\\18a_deal004_policy_only.png",
+      "shots\\1920x1080\\18b_decision004_policy_only.png"
+    ]
+  },
+  "kb_keyboard_navigation": {
+    "ok": true,
+    "focus": [
+      "A:Back to deal",
+      "A:Operations queue",
+      "A:Usage rights are blocking this",
+      "BUTTON:All 7",
+      "BUTTON:Pareto 4",
+      "BUTTON:Blocked 1",
+      "BUTTON:1. Propose new usage termsRank",
+      "BUTTON:2. Counter the offerRanking sc",
+      "BUTTON:3. Schedule a callRanking scor",
+      "BUTTON:4. Send a follow-upRanking sco",
+      "BUTTON:5. Check conflicting informati",
+      "BUTTON:6. Gather more evidence firstR",
+      "BUTTON:Accept the termsAccept the bra",
+      "BUTTON:Approve",
+      "BUTTON:Edit proposal",
+      "BUTTON:Reject",
+      "SUMMARY:How the ranking score adds up",
+      "A:\u201cHer $3,200 rate covers organi",
+      "SUMMARY:Trade-offsWhat you trade off",
+      "SELECT:#2 Counter the offer \u2014 Counter",
+      "SUMMARY:If the situation changes",
+      "SUMMARY:Evidence behind this plan(5)",
+      "BODY:Skip to contentTempoThe right ",
+      "BUTTON:Skip to content",
+      "A:TempoThe right move, at the ri"
+    ]
+  },
+  "console_errors_main": {
+    "ok": true,
+    "errors": []
+  },
+  "20_api_error_handling": {
+    "ok": true,
+    "body": "Could not load this deal\n\nThe API returned 502.\n\nNothing was sent or changed.\n\nTry again",
+    "shot": "shots\\1920x1080\\20_api_down.png"
+  },
+  "19_backend_restart": {
+    "ok": true,
+    "plan": {
+      "mode": "act",
+      "headline": "Next move: Ask for an internal decision"
+    },
+    "latest_after_restart": "dec_963baa2d84_00103e9d6e",
+    "unknown_deal_shot": "shots\\1920x1080\\20b_unknown_deal.png",
+    "page_errors": []
+  },
+  "layout_three_viewports": {
+    "ok": true,
+    "problems": {},
+    "console": {},
+    "pages": {
+      "1920x1080/operations": {
+        "load_ms": 893,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1920x1080\\operations.png"
+      },
+      "1920x1080/deal003": {
+        "load_ms": 330,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1920x1080\\deal003.png"
+      },
+      "1920x1080/decision003": {
+        "load_ms": 151,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1920x1080\\decision003.png"
+      },
+      "1920x1080/deal001": {
+        "load_ms": 207,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1920x1080\\deal001.png"
+      },
+      "1920x1080/decision001": {
+        "load_ms": 293,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1920x1080\\decision001.png"
+      },
+      "1920x1080/decision006_terminal": {
+        "load_ms": 200,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1920x1080\\decision006_terminal.png"
+      },
+      "1920x1080/console_errors": [],
+      "1366x768/operations": {
+        "load_ms": 817,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1366x768\\operations.png"
+      },
+      "1366x768/deal003": {
+        "load_ms": 241,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1366x768\\deal003.png"
+      },
+      "1366x768/decision003": {
+        "load_ms": 207,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1366x768\\decision003.png"
+      },
+      "1366x768/deal001": {
+        "load_ms": 363,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1366x768\\deal001.png"
+      },
+      "1366x768/decision001": {
+        "load_ms": 257,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1366x768\\decision001.png"
+      },
+      "1366x768/decision006_terminal": {
+        "load_ms": 208,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\1366x768\\decision006_terminal.png"
+      },
+      "1366x768/console_errors": [],
+      "375x812/operations": {
+        "load_ms": 776,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\375x812\\operations.png"
+      },
+      "375x812/deal003": {
+        "load_ms": 242,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\375x812\\deal003.png"
+      },
+      "375x812/decision003": {
+        "load_ms": 155,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\375x812\\decision003.png"
+      },
+      "375x812/deal001": {
+        "load_ms": 184,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\375x812\\deal001.png"
+      },
+      "375x812/decision001": {
+        "load_ms": 208,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\375x812\\decision001.png"
+      },
+      "375x812/decision006_terminal": {
+        "load_ms": 131,
+        "overflowX": 0,
+        "clippedMoney": [],
+        "shot": "shots\\375x812\\decision006_terminal.png"
+      },
+      "375x812/console_errors": []
+    }
+  }
+}

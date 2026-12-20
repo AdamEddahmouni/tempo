@@ -5,7 +5,8 @@ W8 owns integration, release assembly and shared wiring. **Latest published chec
 | Document | Contents |
 |---|---|
 | [W8_R7_RELEASE_REPORT.md](W8_R7_RELEASE_REPORT.md) | **W8-R7 recovery record:** W11-R3 and W4 governance integration, signoff/refusal safety findings, reproduced public metrics with denominator changes, qualification limits and verification |
-| [W8_R8_REVIEW_FINDINGS.md](W8_R8_REVIEW_FINDINGS.md) | Independent review of W16/W19 before correction: findings R8-F1 to R8-F11, recorded limitations and the planned fixes |
+| [W8_R8_INTEGRATION_REPORT.md](W8_R8_INTEGRATION_REPORT.md) | **W8-R8 report:** W16/W19 mounts, review corrections, real API outputs, live browser evidence, tests and rollback |
+| [W8_R8_REVIEW_FINDINGS.md](W8_R8_REVIEW_FINDINGS.md) | Independent review of W16/W19 before correction: findings, recorded limitations and the planned fixes |
 | [W8_R6_RELEASE_REPORT.md](W8_R6_RELEASE_REPORT.md) | **Authoritative W8-R6 report:** W11-R2 + W4-R4 integration, lineage, conflict decisions, reproduced public metrics, factual-response investigation, full verification, frozen runtime config, blockers and handoffs |
 | [W4_R4_QUALIFICATION_HANDOFF.md](W4_R4_QUALIFICATION_HANDOFF.md) | Exact W4 candidate SHA, fresh-blind authorization preconditions, no-truth-access rules and reproduction commands |
 | [W15_PUBLICATION_HANDOFF.md](W15_PUBLICATION_HANDOFF.md) | What changed since the published checkpoint, privacy review and incremental publication sequence |

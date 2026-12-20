@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tempo.local/schemas/owner-update.schema.json",
+  "title": "Owner update evidence",
+  "description": "A verbatim external confirmation relevant to owner decisions, preserved as evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "date", "source", "from", "question", "answer", "interpretation"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^OWN-[A-Z]+-[0-9]{2}$"},
+    "date": {"type": "string", "format": "date-time"},
+    "source": {"type": "string", "maxLength": 200},
+    "from": {"type": "string", "maxLength": 200},
+    "question": {"type": "string", "maxLength": 1000},
+    "answer": {"type": "string", "maxLength": 2000},
+    "interpretation": {"type": "string", "maxLength": 1000},
+    "does_not_change": {"type": "array", "items": {"type": "string", "maxLength": 500}, "maxItems": 20},
+    "requires_follow_up": {"type": "array", "items": {"type": "string", "maxLength": 500}, "maxItems": 20},
+    "supersedes": {"type": "string", "maxLength": 100}
+  }
+}

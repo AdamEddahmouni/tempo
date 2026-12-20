@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tempo.local/schemas/handoff-evidence.schema.json",
+  "title": "Handoff evidence block",
+  "description": "Optional structured evidence embedded in a handoff as a fenced ```handoff JSON block. Validated by tempo_ops.py handoff-check. Structure over natural language: only machine-readable claims are checked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["baseline", "head", "verification", "limitations", "rollback"],
+  "properties": {
+    "baseline": {"type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "Approved original baseline commit"},
+    "head": {"type": "string", "pattern": "^(uncommitted|[0-9a-f]{7,40})$", "description": "Final checkpoint of this handoff"},
+    "checkpoint": {"type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "Assigned continuation checkpoint, if any"},
+    "readiness": {
+      "enum": ["PROPOSED", "APPROVED", "ASSIGNED", "ACTIVE", "BLOCKED", "IMPLEMENTED", "SELF_VERIFIED", "REVIEW_READY", "REVIEWED", "INTEGRATION_READY", "INTEGRATED", "RELEASE_VERIFIED", "PUBLISHED", "DEFERRED", "REJECTED", "SUPERSEDED", "ABANDONED", "STALE"]
+    },
+    "verification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "result"],
+        "properties": {
+          "check": {"type": "string", "minLength": 1},
+          "result": {"enum": ["PASS", "FAIL", "SKIPPED", "INCONCLUSIVE", "NOT RUN", "BLOCKED", "NOT QUALIFIED", "UNKNOWN", "WARN"]},
+          "evidence": {"type": "string"},
+          "explanation": {"type": "string", "description": "Required when result is FAIL"}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "rollback": {"type": "string", "minLength": 1},
+    "changed_paths": {"type": "array", "items": {"type": "string"}},
+    "owned_paths": {"type": "array", "items": {"type": "string"}},
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "id", "released"],
+        "properties": {
+          "kind": {"type": "string"},
+          "id": {"type": "string"},
+          "released": {"type": "boolean"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "independent_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "reviewer", "evidence"],
+      "properties": {
+        "verdict": {"enum": ["APPROVE", "APPROVE WITH FINDINGS", "REJECT"]},
+        "reviewer": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1}
+      }
+    },
+    "release_evidence": {"type": "string", "description": "Required only if readiness claims RELEASE_VERIFIED or PUBLISHED"}
+  }
+}

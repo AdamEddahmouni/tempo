@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "workstream": "W25",
+  "updated_at": "2026-12-19T21:30:00-05:00",
+  "notes": "Illustrative example only. Replace with your declared resources or delete.",
+  "resources": [
+    {
+      "kind": "browser-session",
+      "id": "w25-browser-01",
+      "owner": "W25",
+      "release": "agent-browser close --session w25-browser-01",
+      "acquired_at": "2026-12-19T21:00:00-05:00"
+    },
+    {
+      "kind": "port",
+      "id": "5174",
+      "owner": "W25",
+      "release": "Stop-Process -Id 4242"
+    },
+    {
+      "kind": "process",
+      "id": "vite-5174",
+      "pid": 4242,
+      "owner": "W25",
+      "release": "Stop-Process -Id 4242"
+    },
+    {
+      "kind": "database",
+      "id": "backend/w25-demo.db",
+      "owner": "W25",
+      "release": "Remove-Item backend/w25-demo.db"
+    },
+    {
+      "kind": "temp-dir",
+      "id": "tempo-w25-abc123",
+      "owner": "W25",
+      "release": "Remove-Item -Recurse tempo-w25-abc123"
+    }
+  ]
+}

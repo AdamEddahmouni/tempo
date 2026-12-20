@@ -1,0 +1,23 @@
+{
+  "baseline": "05cc088facf6217af5ddd6283c1c1919dfdc3032",
+  "head": "ab4df22",
+  "checkpoint": "05cc088facf6217af5ddd6283c1c1919dfdc3032",
+  "readiness": "REVIEW_READY",
+  "verification": [
+    {"check": "tool tests", "result": "PASS", "evidence": "python -m unittest discover -s tools/engineering/tests -> Ran 82 tests, OK"},
+    {"check": "held-out qualification", "result": "NOT RUN", "evidence": "W4 custody; not in this workstream"}
+  ],
+  "limitations": ["no independent review yet", "Windows-only verification"],
+  "rollback": "git revert <head> on wp/<workstream>-<slug>; no shared files are touched",
+  "changed_paths": ["docs/engineering/README.md"],
+  "owned_paths": ["docs/engineering/**"],
+  "resources": [
+    {"kind": "port", "id": "5174", "released": true},
+    {"kind": "browser-session", "id": "w25-browser-01", "released": true}
+  ],
+  "independent_review": {
+    "verdict": "APPROVE",
+    "reviewer": "<reviewer id>",
+    "evidence": "docs/w<N>/REVIEW.md"
+  }
+}

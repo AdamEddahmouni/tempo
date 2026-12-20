@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-19T19:36:00-05:00",
+  "notes": "Verbatim owner-relevant external confirmations, preserved as evidence. Do not edit an entry; append a correction or superseding entry.",
+  "updates": [
+    {
+      "id": "OWN-LIC-02",
+      "date": "2026-12-19T19:36:00-05:00",
+      "source": "Discord - OVO Hack 48",
+      "from": "Hrushikesh Gangala (OVO Hack 48 organizer)",
+      "question": "Whether the GitHub repository or project has specific licensing requirements.",
+      "answer": "Nope",
+      "interpretation": "OVO Hack 48 imposes no additional repository or project licensing requirement.",
+      "does_not_change": [
+        "Adam's proprietary ownership decision (D01): no open-source license is adopted automatically",
+        "Third-party dependency licenses and their compliance obligations",
+        "The evaluation permission granted to OVO Hack 48 organizers, Adaption Labs and judges"
+      ],
+      "requires_follow_up": [
+        "W8/W9/W15 lanes: reconcile README, SUBMISSION and DISCLOSURES wording that still treats the competition licensing question as pending."
+      ]
+    }
+  ]
+}

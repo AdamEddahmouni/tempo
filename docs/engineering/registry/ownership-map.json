@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-19",
+  "repository": {
+    "name": "Tempo",
+    "url": "https://github.com/AdamEddahmouni/tempo",
+    "license": "proprietary - all rights reserved, with organizer and judge evaluation permission"
+  },
+  "notes": "Current operational authorities only. Historical workstream ownership remains in docs/workstreams.json. Paths are repository-relative globs. Private custody locations are described, never written as readable paths.",
+  "records": [
+    {
+      "id": "OWNER",
+      "role": "Owner (Adam)",
+      "status": "active",
+      "authority": ["strategy", "scope", "licensing", "spend", "privacy", "publication", "final release"],
+      "owns": [],
+      "excludes": [],
+      "custody": []
+    },
+    {
+      "id": "W8",
+      "role": "Integration and release",
+      "status": "active",
+      "authority": ["local integration on wp/w8-release", "shared wiring", "release candidate assembly"],
+      "owns": [
+        "backend/app/integration/**",
+        "backend/app/inference.py",
+        "backend/tests/integration/**",
+        "backend/tests/security/**",
+        "backend/scripts/w8_showcase.py",
+        "docs/w8/**",
+        "docs/QA.md"
+      ],
+      "excludes": [],
+      "custody": []
+    },
+    {
+      "id": "W15",
+      "role": "Publication",
+      "status": "active",
+      "authority": ["approved public publication"],
+      "owns": [],
+      "excludes": [],
+      "custody": []
+    },
+    {
+      "id": "W4",
+      "role": "Independent evaluation custody",
+      "status": "active",
+      "authority": ["held-out custody", "evaluation protocol"],
+      "owns": [
+        "backend/app/eval/runners.py",
+        "backend/app/eval/metrics.py",
+        "backend/app/eval/report.py",
+        "backend/tests/eval/**",
+        "docs/EVALUATION.md"
+      ],
+      "excludes": [],
+      "custody": ["private held-out corpus (outside shared checkouts; manifest only may be shared)"]
+    },
+    {
+      "id": "W7",
+      "role": "AI experiments and Adaption integration",
+      "status": "active",
+      "authority": ["authorized model experiments"],
+      "owns": [
+        "backend/app/providers/adaption.py",
+        "backend/tests/providers/**",
+        "docs/ADAPTION.md",
+        "data/adaption/**"
+      ],
+      "excludes": [],
+      "custody": []
+    },
+    {
+      "id": "W14",
+      "role": "Training corpus",
+      "status": "active",
+      "authority": ["approved training corpus"],
+      "owns": [],
+      "excludes": [],
+      "custody": ["approved training corpus (owner-held location)"]
+    },
+    {
+      "id": "W25",
+      "role": "Engineering operations",
+      "status": "active",
+      "authority": ["engineering governance design"],
+      "owns": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/engineering/**",
+        "docs/w25/**",
+        "tools/engineering/**"
+      ],
+      "excludes": [
+        "README.md",
+        "docs/PROJECT_STATE.md",
+        "docs/workstreams.json",
+        "docs/WORKTREE_PLAYBOOK.md",
+        "backend/**",
+        "frontend/**",
+        "contracts/**",
+        "arena/**",
+        "data/**",
+        ".github/**",
+        ".gitignore"
+      ],
+      "custody": []
+    }
+  ]
+}

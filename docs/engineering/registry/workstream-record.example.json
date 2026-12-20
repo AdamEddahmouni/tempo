@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "W25",
+  "title": "Engineering operations",
+  "role": "engineering-operations",
+  "state": "ACTIVE",
+  "branch": "wp/w25-engineering-operations",
+  "worktree": ".worktrees/w25-engineering-operations",
+  "base_commit": "05cc088facf6217af5ddd6283c1c1919dfdc3032",
+  "head_commit": "05cc088facf6217af5ddd6283c1c1919dfdc3032",
+  "dirty": false,
+  "objective": "Design, implement and verify Tempo's engineering operating system: agent instructions, parallel-development governance, SOPs, templates and read-only engineering tooling.",
+  "owned_paths": ["AGENTS.md", "CONTRIBUTING.md", "docs/engineering/**", "docs/w25/**", "tools/engineering/**"],
+  "excluded_paths": ["README.md", "docs/PROJECT_STATE.md", "docs/workstreams.json", "backend/**", "frontend/**", "contracts/**", "data/**", "arena/**"],
+  "checks": [
+    {"name": "tool tests", "status": "UNKNOWN", "command": "python -m unittest discover -s tools/engineering/tests"},
+    {"name": "docs link check", "status": "UNKNOWN", "command": "python tools/engineering/tempo_ops.py docs-check"}
+  ],
+  "blockers": [],
+  "owner_decisions": ["OWN-LIC-02 recorded: no additional repository licensing requirement (2026-12-19)"],
+  "next_step": "Run tooling tests and docs validation, then finalize the handoff.",
+  "handoff": "docs/w25/HANDOFF.md",
+  "updated_at": "2026-12-19T20:00:00-05:00",
+  "notes": "Example of the per-workstream record format. Copy to docs/engineering/records/<id>.json when a workstream wants to report machine-readable status."
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tempo.local/schemas/resource-manifest.schema.json",
+  "title": "Per-workstream resource manifest",
+  "description": "Optional declaration of local resources held by one workstream. Metadata only: no browser content, no command lines containing secrets, no process monitoring. Validated read-only by tempo_ops.py resources.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "workstream", "updated_at", "resources"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "workstream": {"type": "string", "pattern": "^W[0-9]{1,3}$"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "notes": {"type": "string", "maxLength": 1000},
+    "resources": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "id", "owner", "release"],
+        "properties": {
+          "kind": {
+            "enum": ["browser-session", "port", "server", "process", "database", "temp-dir", "cloud-job", "media-job", "build-cache"]
+          },
+          "id": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Unique identifier: session id, port, job id, or path"},
+          "owner": {"type": "string", "minLength": 1, "maxLength": 100},
+          "release": {"type": "string", "minLength": 1, "maxLength": 300, "description": "Exact shutdown command by ID/PID/port. Never a global cleanup."},
+          "pid": {"type": "integer", "minimum": 1},
+          "acquired_at": {"type": "string", "format": "date-time"},
+          "notes": {"type": "string", "maxLength": 500}
+        }
+      }
+    }
+  }
+}

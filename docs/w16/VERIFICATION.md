@@ -1,24 +1,21 @@
 # W16 - Verification
 
-> **Tested commit:** `0b11da7e312d2bfd56855c9604a0c5c5f4caf7f3`
-> **Branch:** `wp/w16-viability`
-> **Parent:** `05cc088facf6217af5ddd6283c1c1919dfdc3032`
-> **Worktree:** `C:\Users\adame\Desktop\ovohackathon48\.worktrees\w16-viability`
->
-> This is W16's own verification, not an independent review. The reviewer
-> checklist in §8 is for W8.
+> **Status:** module-level verification, later supplemented by the independent
+> W8-R8 review in [../w8/W8_R8_REVIEW_FINDINGS.md](../w8/W8_R8_REVIEW_FINDINGS.md).
+> Test counts below are at module delivery; the integrated frontend suite runs
+> all feature-module tests in one command.
 
 ## 1. Environment
 
 | Item | Value |
 |---|---|
 | Platform | Windows (`win32`) |
-| Python | 3.10.11 (isolated `.venv` in this worktree only) |
+| Python | 3.10.11 |
 | Node / npm | v22.23.5 / 11.12.1 |
 | Frontend test runner | Vitest 5.1.2 |
 | Inference mode | `TEMPO_INFERENCE_MODE=rules_only` |
 | Provider | `ADI_LLM_PROVIDER=mock` |
-| Shared environments | None used or modified; every install is inside this worktree |
+| Shared environments | No shared service, database or environment was modified |
 
 ## 2. Commands and results
 
@@ -138,8 +135,8 @@ Negative / contradictory / boundary:
 5. No real browser screenshot was captured in this lane. Layout was written for
    a 375 px single column with `min-w-0`, wrapping and an overflow-x table, but
    W8 should check it visually.
-6. The panel is not mounted in the app (by assignment), so no end-to-end route
-   test exists.
+6. The panel is mounted on the Deal workspace. End-to-end coverage lives in
+   `frontend/tests/r8_integration.test.tsx`.
 
 ## 7. Spend and data access
 
@@ -152,10 +149,10 @@ Negative / contradictory / boundary:
   removed afterwards. No existing service was stopped or modified.
 - No push, merge, submission or outbound message was made.
 
-## 8. Independent reviewer checklist (for W8)
+## 8. Independent reviewer checklist
 
-- [ ] `git diff --name-only 05cc088..wp/w16-viability` contains only
-      `frontend/src/features/viability/**` and `docs/w16/**`.
+- [ ] The module diff contains only `frontend/src/features/viability/**` and
+      `docs/w16/**`.
 - [ ] No shared contract, navigation, global style, migration or dependency
       file changed.
 - [ ] Grep production code for `deal_show`, `Tessa`, `Nadia`, `Stridewell`,

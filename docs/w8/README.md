@@ -1,9 +1,11 @@
 # W8 — System Integration, Release Consolidation & Reliability
 
-Branch `wp/w8-release` (worktree `.worktrees/w8-release`). **Not pushed and not merged into `main`.** **Latest: [W8-R6 release report](W8_R6_RELEASE_REPORT.md)** (W11-R2 and W4-R4 integrated; runtime candidate `a00af81`). W8-R5 merged W13 product polish and imported W4-R3 held-out evidence. W8-R4 merged W11-R1 (`10f768b`) at `7d0825d`. The final freeze remains on HOLD: the W4-R3 held-out replay found the historical safety failures persist, so it needs an owner Path A/B decision, the W7 model-assisted decision and owner sign-off. `arena/answers.json` is now regenerated and valid at this checkpoint.
+W8 owns integration, release assembly and shared wiring. **Latest published checkpoint: W8-R8** (W11-R3 recovery, W4 governance, the R7 signoff/refusal safety fix, W16 viability and W19 intervention integrated). The repository remains a **pre-submission candidate**, not the final frozen submission. The final freeze is on **HOLD**: held-out safety is not cleared, model-assisted mode is not requalified, and owner decisions remain. See the [W8-R7 release report](W8_R7_RELEASE_REPORT.md) and the [W8-R8 review findings](W8_R8_REVIEW_FINDINGS.md). Historical W8-R6 and earlier reports are preserved below.
 
 | Document | Contents |
 |---|---|
+| [W8_R7_RELEASE_REPORT.md](W8_R7_RELEASE_REPORT.md) | **W8-R7 recovery record:** W11-R3 and W4 governance integration, signoff/refusal safety findings, reproduced public metrics with denominator changes, qualification limits and verification |
+| [W8_R8_REVIEW_FINDINGS.md](W8_R8_REVIEW_FINDINGS.md) | Independent review of W16/W19 before correction: findings R8-F1 to R8-F11, recorded limitations and the planned fixes |
 | [W8_R6_RELEASE_REPORT.md](W8_R6_RELEASE_REPORT.md) | **Authoritative W8-R6 report:** W11-R2 + W4-R4 integration, lineage, conflict decisions, reproduced public metrics, factual-response investigation, full verification, frozen runtime config, blockers and handoffs |
 | [W4_R4_QUALIFICATION_HANDOFF.md](W4_R4_QUALIFICATION_HANDOFF.md) | Exact W4 candidate SHA, fresh-blind authorization preconditions, no-truth-access rules and reproduction commands |
 | [W15_PUBLICATION_HANDOFF.md](W15_PUBLICATION_HANDOFF.md) | What changed since the published checkpoint, privacy review and incremental publication sequence |
@@ -18,7 +20,7 @@ Branch `wp/w8-release` (worktree `.worktrees/w8-release`). **Not pushed and not 
 | [POLICY_COVERAGE.md](POLICY_COVERAGE.md) / [RISK_REGISTER.md](RISK_REGISTER.md) | Supported policy catalog, enforcement semantics, and risk guards |
 | [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) / [W4_HANDOFF.md](W4_HANDOFF.md) | Initial W8 integration verification scenarios and W4 driver handoff |
 
-## W8-R3 Readiness Summary
+## Historical W8-R3 readiness summary
 
 - **Visual & Commercial Integration Complete:** W6-V2 obsidian dark executive frontend (`8f913a8`) is merged (`50b94ae`) with all four W10 provisional capture observations resolved and covered by `80` passing frontend tests (`7` files), clean `tsc --noEmit`, clean production Vite build, and live Playwright browser qualification.
 - **Backend Provenance (W8-R3):** `backend` and `contracts` were byte-identical to `884dfa8` through W8-R3 (`719` tests). **W8-R4** merged W11's safety fixes, so the integrated backend now differs from `884dfa8` (`745` passed, `14` skipped, `ruff` clean; held-out and model-assisted results stay attributed to `884dfa8`).

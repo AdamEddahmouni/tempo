@@ -1,8 +1,9 @@
 # W16 - Commercial viability integration
 
-> **Tested commit:** `0b11da7e312d2bfd56855c9604a0c5c5f4caf7f3`
-> (`wp/w16-viability`, parent `05cc088facf6217af5ddd6283c1c1919dfdc3032`).
-> Frontend-only, synthetic data, rules-only. No paid inference.
+> **Status:** implemented, tested and mounted on the Deal workspace after the
+> Lenses section. Frontend-only, synthetic data, rules-only. No paid inference.
+> The independent W8-R8 review and its corrections are recorded in
+> [../w8/W8_R8_REVIEW_FINDINGS.md](../w8/W8_R8_REVIEW_FINDINGS.md).
 
 ## 1. What it is
 
@@ -147,13 +148,6 @@ production code.
 
 ## 7. Rollback
 
-The lane is additive and isolated. To roll back before integration:
-
-```powershell
-git checkout wp/w16-viability
-git revert --no-edit <this lane's commits>
-```
-
-or simply do not merge the branch. After integration, revert the merge commit
-in the integrating branch. No data migration, shared file or runtime state is
-involved.
+The change is additive: one feature directory, one test-discovery entry and
+documentation. Revert the publication commit that introduced it. No data
+migration, shared contract or runtime state is involved.

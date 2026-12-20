@@ -18,11 +18,11 @@ That answer is the evidence: no separate OVO licensing requirement is imposed
 on the repository beyond the competition rules already recorded in the
 submission documents.
 
-**Preserve this as evidence.** The primary record is the OVO Hack 48 Discord
-thread; this document is the secondary, citable summary. Do not paraphrase the
-answer into a broader grant than it is: it says OVO has no specific licensing
-requirement, not that Adam has abandoned ownership or adopted an open-source
-licence.
+**Preserve this as evidence.** The owner retains the original OVO Hack 48
+Discord message; this document and [`docs/DISCLOSURES.md` §8.1](../DISCLOSURES.md)
+are the citable public summaries. Do not paraphrase the answer into a broader
+grant than it is: it says OVO has no specific licensing requirement, not that
+Adam has abandoned ownership or adopted an open-source licence.
 
 ## 2. Ownership position (unchanged)
 

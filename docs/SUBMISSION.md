@@ -9,6 +9,8 @@
 > - **Historical Qualified Engine:** `884dfa81c2c0115b36edce6908848c73e98cf7b3` (all W7 live results and the original W4 held-out run; deterministic held-out columns **replayed identically on `8caab02` by W4-R3** — safety HOLD; model-assisted **not requalified**)
 > - **Integrated Frontend:** `wp/w6-visual-excellence @ 8f913a8` (merged at `50b94ae`) + W8-R3 commercial/UI fixes + W13 product language + W8-R5 presentation fixes (`85/85` Vitest tests passing)
 
+> **Dated supersession (2026-12-19, W15 publication):** the W8-R4 gate above is historical. The current published checkpoint is W8-R8 (W11-R3 recovery, W8-R7 signoff/refusal safety, W16 viability and W19 intervention). The final freeze remains on **HOLD** because held-out safety is not cleared and model-assisted mode is not requalified. `arena/answers.json` has been regenerated from the published engine. See [`docs/w8/W8_R7_RELEASE_REPORT.md`](w8/W8_R7_RELEASE_REPORT.md) and [`docs/w15/PUBLICATION.md`](w15/PUBLICATION.md). The checklist items below are preserved as the historical record.
+
 This checklist tracks all 11 submission pillars alongside the authoritative independent audit register (`AUD-001` through `AUD-022`) and approved owner decisions (`D01`–`D13`). Full release proofs and Git tree-equivalence checks: [`docs/w8/W8_R3_RELEASE_REPORT.md`](w8/W8_R3_RELEASE_REPORT.md).
 
 ---

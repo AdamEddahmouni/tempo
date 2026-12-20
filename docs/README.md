@@ -45,7 +45,7 @@ Start with the [project README](../README.md) for what Tempo does and how to run
 
 ## 6. Engineering records
 
-Tempo was built in parallel workstreams (W0–W13), each in its own git worktree. Their reports are kept unchanged for traceability. You do not need them to use or evaluate Tempo.
+Tempo was built in parallel workstreams (W0–W25), each in its own git worktree. Their reports are kept for traceability; historical reports are not rewritten. You do not need them to use or evaluate Tempo. Current engineering guidance starts at [`../AGENTS.md`](../AGENTS.md) and [`engineering/`](engineering/README.md).
 
 | Folder or file | Workstream |
 |---|---|
@@ -57,9 +57,14 @@ Tempo was built in parallel workstreams (W0–W13), each in its own git worktree
 | [w7/](w7/) | W7: Adaption integration and qualification |
 | [w8/](w8/) | W8: integration, release reports and runbook |
 | [w9/](w9/) | W9: compliance and submission copy |
+| [w11/](w11/) | W11: safety reconciliation and generalization recovery |
 | [w12/](w12/) | W12: remediation |
 | [w13/](w13/) | W13: product language, repository organisation and presentation |
 | [w15/](w15/) | W15: GitHub publication record, safety audit and verification |
+| [w16/](w16/) | W16: commercial viability panel |
+| [w19/](w19/) | W19: intervention planner |
+| [w25/](w25/) | W25: engineering operations review |
+| [engineering/](engineering/README.md) | Engineering authority, workflow, verification, SOPs and templates |
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Cross-workstream release and commit provenance |
 
 Audit identifiers (`AUD-001` … `AUD-022`) and owner decisions (`D01` … `D13`) are tracked in the W8 release reports and [SUBMISSION.md](SUBMISSION.md).

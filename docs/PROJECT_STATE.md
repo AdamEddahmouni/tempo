@@ -1,8 +1,8 @@
-# OVO Hack 48 — Project State (W8-R3 Consolidated)
+# OVO Hack 48 — Project State
 
-> Single authoritative record of competition requirements, approved owner decisions, qualification checkpoints, and release gates for **Tempo**.
+> Current-state record of competition requirements, approved owner decisions, qualification checkpoints and release gates for **Tempo**. The historical W8-R3 decision ledger is preserved below; the current release status is in the [W8-R7 release report](w8/W8_R7_RELEASE_REPORT.md) and the [W15 publication record](w15/PUBLICATION.md).
 >
-> **Last updated:** 2026-12-19 (W8-R3 Visual Integration & Release Consolidation on `wp/w8-release`)
+> **Last updated:** 2026-12-19 (W15 publication of the W8-R7/W8-R8 checkpoint)
 > **Evidence labels:** `VERIFIED` = measured directly in code, tests, ledgers, or official pages. `REPORTED` = founder/Discord research. `OPEN` = awaiting external/parallel gate.
 
 ---
@@ -15,14 +15,15 @@
 | Build window | `2026-12-18 19:00 EST` to `2026-12-20 07:00 EST` (initial commit `4dfbea1` at `2026-12-18 19:57:10 EST`, `VERIFIED`) |
 | Product | **Tempo** — *"The right move, at the right time."* |
 | Entrant | **Adam Eddahmouni** (solo human entrant) |
-| Release branch / worktree | `wp/w8-release` (`.worktrees/w8-release`) |
-| Integrated release candidate | W8-R4 merge `7d0825d13313212892878c5dbbe68cbac8b938fb` (W11 safety reconciliation `10f768b` into W8-R3 `fa9fa69`; `contracts` tree `0c979d5...` unchanged) |
+| Publication | Public `main` in `https://github.com/AdamEddahmouni/tempo`; W8 remains the integration owner. Internal branches and worktrees are not mirrored. |
+| Published engine checkpoint | `26db821` - W11-R3 recovery, W8-R7 signoff/refusal safety, W16 viability and W19 intervention; the participant Arena artefact is regenerated at this checkpoint |
+| Integrated release candidate | W8-R8 (on top of the W8-R7 runtime freeze). Historical W8-R4 integration `7d0825d` is preserved in the reports. |
 | Historical qualified engine | `884dfa81c2c0115b36edce6908848c73e98cf7b3` (all W7 live results and the original W4 held-out run; deterministic held-out results **replayed identically on `8caab02` by W4-R3** — safety HOLD; model-assisted **not requalified**) |
 | Integrated visual frontend | `wp/w6-visual-excellence @ 8f913a8e07c1c180c80b0afbafb4f2a8f7d24b13` (merged at `50b94ae`) + W8-R3 commercial/UI fixes + W13 product language + W8-R5 presentation fixes (`85/85` frontend tests passing) |
 | Live qualification checkpoints | W7 Stages A–C PASS (`wp/w7-final-qual @ 2e09dac`), W4 single blind held-out (`wp/w4-heldout-qual @ 0ef343e`, eval `b32fca7`), W7 E2 Adaptive Data pilot (`wp/w7-adaptive-data @ b3cc89b`, `60` rows generated, `0` accepted, declined, no training) |
-| Adaption credit balance | **`1,495.530780` credits remaining** (`4.469220` total spent from `~1,500`; `500.0`-credit reserve intact, `VERIFIED`) |
+| Adaption spend | Paid inference was optional and bounded. The account balance and raw provider ledgers are intentionally not republished here; the product-level spend disclosure is in [README.md](../README.md) and [ADAPTION.md](ADAPTION.md). |
 | Ownership & licensing | **Proprietary ownership retained**; OVO organizers confirmed no specific licensing requirement on 2026-12-19 ([evidence](DISCLOSURES.md#81-organizer-licensing-confirmation-evidence)); no MIT or other open-source licence; explicit OVO judge evaluation grant included |
-| Active release gate | **`W8-R4: GO FOR CANDIDATE, HOLD FOR FREEZE`**: owner decision on the W4-R3 held-out safety HOLD (Path A: generalized remediation + fresh blind corpus; Path B: written acceptance of the quantified residual risks) — W4-R3 confirmed the held-out safety failures persist on `8caab02`, W7 decision on `model_assisted` requalification + owner inference-config approval, then post-freeze `arena/answers.json` regeneration and W10 final media capture ([`docs/w8/W8_R4_QUALIFICATION_REPORT.md`](w8/W8_R4_QUALIFICATION_REPORT.md)) |
+| Active release gate | **HOLD for final freeze**: held-out safety is not cleared (the historical fresh-blind verdict remains NOT QUALIFIED), model-assisted mode is not requalified on the current engine, and owner decisions remain. The participant Arena artefact is regenerated from the published engine; final media capture and submission are still pending. See [`docs/w8/W8_R7_RELEASE_REPORT.md`](w8/W8_R7_RELEASE_REPORT.md) and [`docs/w15/PUBLICATION.md`](w15/PUBLICATION.md). |
 
 ---
 

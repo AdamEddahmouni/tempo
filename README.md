@@ -36,9 +36,9 @@ Tempo is built to avoid both.
 | | |
 |---|---|
 | ![Operations queue](frontend/verification/w6-v2/after/01-operations-desktop.png) | ![Deal evidence and term comparison](frontend/verification/w6-v2/after/02-deal-desktop.png) |
-| **Operations.** Which deals need you first, and why: primary blocker, value, deadline, who you are waiting on. | **Deal.** Brand and creator positions side by side, each linked to the quote it came from, plus the agency's policies. |
+| **Operations.** Which deals need you first, and why: primary blocker, value, deadline, who you are waiting on. | **Deal.** Brand and creator positions side by side, each linked to the quote it came from, the agency's policies, and a commercial viability read of the offer against the creator's package minimum. |
 | ![Decision workspace](frontend/verification/w6-v2/after/03-decision-desktop.png) | ![Intelligence Lab](frontend/verification/w6-v2/after/08-lab-factual-adaptation.png) |
-| **Decision.** The recommended action, alternatives, blocked options and why they were blocked, with simulated approve, edit and reject. | **Intelligence Lab.** What changed when new information arrived, what changed when your preferences did, and the checks behind both. |
+| **Decision.** The recommended action, alternatives, blocked options and why they were blocked, with simulated approve, edit and reject, plus an intervention plan that turns the recommendation into next steps and open questions. | **Intelligence Lab.** What changed when new information arrived, what changed when your preferences did, and the checks behind both. |
 
 These screenshots were captured against the running API before the latest wording changes, so a few labels differ slightly from the current app. More captures are in [`frontend/verification/w6-v2/`](frontend/verification/w6-v2/).
 
@@ -159,7 +159,7 @@ Python 3.10+, FastAPI, Pydantic v2, SQLite (WAL), Uvicorn · React 19, TypeScrip
 
 `arena/answers.json` is a participant-defined export over Tempo's public synthetic showcase deals, not an official OVO Arena result. This repository is a **pre-submission candidate**, not the final frozen submission: the Arena artefact is regenerated from the release engine and will be regenerated again if OVO publishes official Arena inputs or a schema before the deadline.
 
-Tempo was built in parallel engineering workstreams (W0–W13). Their reports, audit trail and release records are kept in [`docs/`](docs/README.md#6-engineering-records) for traceability. Current release status and verification: [docs/w8/W8_R5_RELEASE_REPORT.md](docs/w8/W8_R5_RELEASE_REPORT.md).
+Tempo was built in parallel engineering workstreams (W0-W25). Their reports, audit trail and release records are kept in [`docs/`](docs/README.md#6-engineering-records) for traceability. Current release status and verification: [docs/w8/W8_R7_RELEASE_REPORT.md](docs/w8/W8_R7_RELEASE_REPORT.md) and the [W15 publication record](docs/w15/PUBLICATION.md).
 
 ## Credits, AI assistance and licence
 

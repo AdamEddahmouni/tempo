@@ -101,6 +101,21 @@ All third-party libraries are consumed strictly as declared package dependencies
 
 ## 8. Repository Ownership & Licensing Status (Approved Owner Decisions D01–D13)
 
-- **Proprietary Ownership Retained:** Per approved founder decisions `D01`–`D13`, **Tempo retains proprietary ownership** (Copyright © 2026 Adam Eddahmouni, All Rights Reserved), subject to OVO Hack 48 organizer licensing confirmation.
-- **No Automatic MIT License:** MIT (or any other open-source `LICENSE` file) is **intentionally not applied automatically**. Any future open-source or commercial license grant requires explicit written confirmation and action by Adam Eddahmouni after verifying final OVO Hack 48 organizer terms.
+- **Proprietary Ownership Retained:** Per approved founder decisions `D01`–`D13`, **Tempo retains proprietary ownership** (Copyright © 2026 Adam Eddahmouni, All Rights Reserved). The OVO Hack 48 organizers confirmed there is no specific licensing requirement for the repository or project (§8.1), so this ownership decision stands unchanged.
+- **No Automatic MIT License:** MIT (or any other open-source `LICENSE` file) is **intentionally not applied**. The organizer confirmation (§8.1) does not require one. Any future open-source or commercial license grant, change of repository visibility or change of ownership requires explicit written authorization and action by Adam Eddahmouni.
 - **Hackathon Judging & Evaluation Grant:** OVO Hack 48 organizers, sponsors (Adaption Labs), and competition judges are explicitly granted full permission to clone, install, build, execute, inspect, and evaluate this repository and its artifacts for OVO Hack 48 competition judging and verification.
+- **Third-party licences unchanged:** the dependencies in §7 keep their own licences (MIT, BSD-3-Clause, ISC, Apache-2.0, PSF-2.0, OFL-1.1) and notices. The proprietary notice covers only Tempo's own code, data and documentation.
+
+### 8.1 Organizer licensing confirmation (evidence)
+
+| Field | Record |
+|---|---|
+| Question | Does the GitHub repository or project have specific licensing requirements? |
+| Answer | "Nope" |
+| Respondent | Hrushikesh Gangala, OVO Hack 48 organizer |
+| Channel | OVO Hack 48 Discord |
+| Time | 2026-12-19, 7:36 PM EST |
+| Recorded by | Relayed by Adam Eddahmouni to the W8 release workstream; recorded at W8-R7 |
+| Original | The Discord message itself is the primary evidence and is kept by Adam Eddahmouni; this table is a transcription, not a substitute for it |
+
+What this settles: there is no competition-imposed licence to adopt, so the outstanding licensing question (`AUD-002`, risk register `R24`) is closed. What it does not change: Tempo's proprietary ownership, the absence of an open-source licence, repository visibility, the judging and evaluation grant above, and the third-party licences of dependencies. None of those changes without Adam Eddahmouni's explicit authorization.

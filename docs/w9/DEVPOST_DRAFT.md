@@ -93,6 +93,6 @@ We tested three Adaption Labs capabilities under pre-registered gates and strict
 
 ## AI Assistance, Synthetic Data & Ownership Disclosures
 
-- **Human Author & Ownership:** Adam Eddahmouni (sole human entrant). Proprietary ownership retained subject to OVO Hack 48 licensing confirmation (full judge evaluation permission granted; `docs/DISCLOSURES.md` §8).
+- **Human Author & Ownership:** Adam Eddahmouni (sole human entrant). Proprietary ownership retained; the OVO Hack 48 organizers confirmed there is no specific licensing requirement (full judge evaluation permission granted; `docs/DISCLOSURES.md` §8).
 - **AI Coding Agents (`docs/DISCLOSURES.md`):** OpenCode (`SubQ Savant 1.4 Free`), Claude Code (`Claude Opus 5.5`, `Opus 5`, `Sonnet 5.5`), Google Antigravity (`Gemini Helium`, `Gemini 4 Neon` / `Gemini`), and ChatGPT/Codex (early planning; zero code imported).
 - **Reused Code & Data:** **None.** Built from scratch in-window (`4dfbea1`, `2026-12-18 19:57:10 EST`). 100% synthetic `.example` data; zero PII; all outbound actions simulated locally.

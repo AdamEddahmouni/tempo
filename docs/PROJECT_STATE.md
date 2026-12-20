@@ -21,7 +21,7 @@
 | Integrated visual frontend | `wp/w6-visual-excellence @ 8f913a8e07c1c180c80b0afbafb4f2a8f7d24b13` (merged at `50b94ae`) + W8-R3 commercial/UI fixes + W13 product language + W8-R5 presentation fixes (`85/85` frontend tests passing) |
 | Live qualification checkpoints | W7 Stages A–C PASS (`wp/w7-final-qual @ 2e09dac`), W4 single blind held-out (`wp/w4-heldout-qual @ 0ef343e`, eval `b32fca7`), W7 E2 Adaptive Data pilot (`wp/w7-adaptive-data @ b3cc89b`, `60` rows generated, `0` accepted, declined, no training) |
 | Adaption credit balance | **`1,495.530780` credits remaining** (`4.469220` total spent from `~1,500`; `500.0`-credit reserve intact, `VERIFIED`) |
-| Ownership & licensing | **Proprietary ownership retained** subject to OVO licensing confirmation (no automatic MIT; explicit OVO judge evaluation grant included) |
+| Ownership & licensing | **Proprietary ownership retained**; OVO organizers confirmed no specific licensing requirement on 2026-12-19 ([evidence](DISCLOSURES.md#81-organizer-licensing-confirmation-evidence)); no MIT or other open-source licence; explicit OVO judge evaluation grant included |
 | Active release gate | **`W8-R4: GO FOR CANDIDATE, HOLD FOR FREEZE`**: owner decision on the W4-R3 held-out safety HOLD (Path A: generalized remediation + fresh blind corpus; Path B: written acceptance of the quantified residual risks) — W4-R3 confirmed the held-out safety failures persist on `8caab02`, W7 decision on `model_assisted` requalification + owner inference-config approval, then post-freeze `arena/answers.json` regeneration and W10 final media capture ([`docs/w8/W8_R4_QUALIFICATION_REPORT.md`](w8/W8_R4_QUALIFICATION_REPORT.md)) |
 
 ---
@@ -30,7 +30,7 @@
 
 All release decisions `D01`–`D13` are approved and enforced across the repository:
 
-1. **Proprietary Ownership Retained:** Tempo retains proprietary ownership subject to OVO Hack 48 licensing confirmation; **MIT is NOT automatically applied**.
+1. **Proprietary Ownership Retained:** Tempo retains proprietary ownership; the OVO Hack 48 licensing question is resolved (organizer confirmed no specific requirement, 2026-12-19, [evidence](DISCLOSURES.md#81-organizer-licensing-confirmation-evidence)); **MIT is NOT applied**.
 2. **Deterministic Default (`TEMPO_INFERENCE_MODE=rules_only`):** Zero network calls, `\$0.00` runtime spend, and zero credential requirements remain the default runtime behavior.
 3. **Optional Qualified Model-Assisted Mode (`TEMPO_INFERENCE_MODE=model_assisted`):** Available via explicit opt-in (`ADI_LLM_PROVIDER=adaption` + `ADAPTION_API_KEY`) following W7 Stages A–C qualification (`2e09dac`), with automatic deterministic fallback and honest disclosure of modest gains and rate-limit degradation. *(W8-R4: qualified on `884dfa8` only; not requalified on the integrated W11 engine `7d0825d`.)*
 4. **Safety & Quality Bar:** No unresolved critical safety defects may ship; minor documented limitations (such as conservative single-step preference flips `AUD-011`) are accepted with transparent disclosure.
@@ -75,4 +75,4 @@ All release decisions `D01`–`D13` are approved and enforced across the reposit
 - [ ] **`HOLD (W4 / ADAM)`** W4-R3 replay on `8caab02` did not clear the held-out safety discrepancies; owner chooses Path A (remediation + fresh blind corpus) or Path B (written residual-risk acceptance). `W11-R01` remains open.
 - [ ] **`HOLD (W7 / ADAM)`** Decide `model_assisted` requalification or exclusion from claims; approve the shipped inference configuration.
 - [ ] **`PENDING POST-FREEZE (W8)`** Regenerate and validate `arena/answers.json` once at the frozen engine commit `E` (`arena/README.md` §4.12).
-- [ ] **`PENDING (W10 + ADAM)`** Shoot final locked demo video & top-anchored dark-theme social stills against the frozen release commit, confirm OVO licensing terms, merge to `main`, push `origin main`, and submit Devpost -> OVO Portal.
+- [ ] **`PENDING (W10 + ADAM)`** Shoot final locked demo video & top-anchored dark-theme social stills against the frozen release commit, merge to `main`, push `origin main`, and submit Devpost -> OVO Portal.

@@ -15,14 +15,14 @@
     "is_internal_synthetic": true,
     "not_official_arena": true,
     "engine_name": "tempo-integrated-w1w2",
-    "engine_commit_sha": "0eb00937a992c4dcd97cad5dea2ed2bcb4da2f85",
+    "engine_commit_sha": "26db82119fcaaba9a97f55a4e100c4ad5970c669",
     "inference_mode": "rules_only",
     "llm_provider": "mock",
     "models_used": [],
-    "policy_version": "policies_v1+07c717154a,policies_v1+160c01f4a7,policies_v1+379ff0be12,policies_v1+5d3afe8382,policies_v1+ca967545b1,policies_v1+dd70463973",
+    "policy_version": "policies_v1+07c717154a,policies_v1+160c01f4a7,policies_v1+379ff0be12,policies_v1+6032d920a4,policies_v1+ca967545b1,policies_v1+dd70463973",
     "weights_version": "weights_v1,weights_v2",
-    "generated_at_utc": "2026-12-19T22:00:13Z",
-    "generator_command": "python -m app.cli arena --input data\\eval\\seeds\\showcase --out arena\\answers.json"
+    "generated_at_utc": "2026-12-20T01:41:16Z",
+    "generator_command": "python -m app.cli arena --input ..\\data\\eval\\seeds\\showcase --out C:\\Users\\adame\\AppData\\Local\\Temp\\opencode\\arena_engine_26db821.json --force"
   },
   "summary": {
     "total_deals": 6,
@@ -36,7 +36,7 @@
     {
       "scenario_id": "scn_show_001",
       "deal_id": "deal_show_001",
-      "decision_id": "dec_f90b73f405_0001e985df",
+      "decision_id": "dec_f90b73f405_0001b34036",
       "state_hash": "sha256:380c3120f94bf119d558e30b8da9f18c8c80181630926e3252c139983c0b7c92",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -52,7 +52,7 @@
             "causal_role": "root_cause",
             "sub_code": "usage_scope",
             "confidence": 0.9,
-            "rationale": "brand and creator side hold incompatible usage-rights positions: brand proposes usage rights compensation cents; manager rejects the same terms; brand proposes usage rights duration days (180); creator proposes usage rights duration days (90); creator side objects to the brand's usage/whitelisting terms; paid usage requested without a usage fee; creator side asks to be paid for usage",
+            "rationale": "brand and creator side hold incompatible usage-rights positions: brand proposes usage rights compensation cents; manager rejects the same terms; brand proposes usage rights duration days (180); creator proposes usage rights duration days (90); creator side objects to the brand's usage/whitelisting terms; brand usage-rights proposal is still open and not confirmed by the creator; paid usage requested without a usage fee; creator side asks to be paid for usage",
             "evidence": [
               {
                 "event_id": "evt_scn_show_001_00",
@@ -76,7 +76,7 @@
           },
           {
             "code": "missing_information",
-            "causal_role": "contributing_factor",
+            "causal_role": "root_cause",
             "sub_code": "open_question",
             "confidence": 0.51,
             "rationale": "a question from the creator side is still unanswered",
@@ -183,25 +183,25 @@
         {
           "candidate_id": "act_alignment_call",
           "action_type": "schedule_call",
-          "total_score": 0.58,
-          "is_pareto": true
-        },
-        {
-          "candidate_id": "act_verify_internal_conflict",
-          "action_type": "verify_internal_conflict",
-          "total_score": 0.507,
+          "total_score": 0.61,
           "is_pareto": true
         },
         {
           "candidate_id": "act_targeted_followup",
           "action_type": "send_followup",
-          "total_score": 0.4705,
+          "total_score": 0.5605,
+          "is_pareto": true
+        },
+        {
+          "candidate_id": "act_verify_internal_conflict",
+          "action_type": "verify_internal_conflict",
+          "total_score": 0.552,
           "is_pareto": true
         },
         {
           "candidate_id": "act_gather_evidence",
           "action_type": "abstain_gather_evidence",
-          "total_score": 0.377,
+          "total_score": 0.512,
           "is_pareto": false
         }
       ],
@@ -229,6 +229,12 @@
         {
           "candidate_id": "act_counter_at_floor",
           "action_type": "counter_offer",
+          "policy_id": "policy_creator_consent_required",
+          "reason": "Creator sign-off is still required before this proposal can be sent."
+        },
+        {
+          "candidate_id": "act_counter_at_floor",
+          "action_type": "counter_offer",
           "policy_id": "policy_no_concede_unoffered_terms",
           "reason": "The candidate concedes to $2,900 from the brand's current $3,200 without asking for anything in return."
         },
@@ -252,7 +258,7 @@
         }
       ],
       "explanation": {
-        "summary": "Diagnosis: terms usage rights (heuristic confidence 0.90, not a probability). brand and creator side hold incompatible usage-rights positions: brand proposes usage rights compensation cents; manager rejects the same terms; brand proposes usage rights duration days (180); creator proposes usage rights duration days (90); creator side objects to the brand's usage/whitelisting terms; paid usage requested without a usage fee; creator side asks to be paid for usage Recommended next step: propose usage terms - Propose an unbundled 60-day usage menu: base fee kept separate, $300 for 60-day paid-media usage, a priced renewal option. Strongest reasons: expected progress 0.28, evidence confidence 0.12, revenue impact 0.12. It targets the diagnosed terms usage rights blocker. Approval: commercial and legal review; creator consent required. Scores are heuristic, not probabilities.",
+        "summary": "Diagnosis: terms usage rights (heuristic confidence 0.90, not a probability). brand and creator side hold incompatible usage-rights positions: brand proposes usage rights compensation cents; manager rejects the same terms; brand proposes usage rights duration days (180); creator proposes usage rights duration days (90); creator side objects to the brand's usage/whitelisting terms; brand usage-rights proposal is still open and not confirmed by the creator; paid usage requested without a usage fee; creator side asks to be paid for usage Recommended next step: propose usage terms - Propose an unbundled 60-day usage menu: base fee kept separate, $300 for 60-day paid-media usage, a priced renewal option. Strongest reasons: expected progress 0.28, evidence confidence 0.12, revenue impact 0.12. It targets the diagnosed terms usage rights blocker. Approval: commercial and legal review; creator consent required. Scores are heuristic, not probabilities.",
         "evidence_highlights": [
           {
             "event_id": "evt_scn_show_001_01",
@@ -315,8 +321,8 @@
     {
       "scenario_id": "scn_show_002",
       "deal_id": "deal_show_002",
-      "decision_id": "dec_75e8854b80_000114b14f",
-      "state_hash": "sha256:408a3e8c7be187f5f89af198ac3fa684b7222dca5750d6cfa382f5aebbe1cbb6",
+      "decision_id": "dec_a53cd5a29b_0001914cec",
+      "state_hash": "sha256:fbf0e4fe7429276d60c74817e90c622704e2ab725c9c9c32c365fb2cdf6223da",
       "engine_mode": "rules_only",
       "degraded_reasons": [
         "llm_disabled_by_options: deterministic rules-only cycle"
@@ -352,7 +358,7 @@
             "causal_role": "interacting_root",
             "sub_code": "usage_scope",
             "confidence": 0.9,
-            "rationale": "brand and creator side hold incompatible usage-rights positions: brand proposes usage rights perpetual; creator rejects the same terms; brand asks for perpetual usage which the creator side rejected",
+            "rationale": "brand and creator side hold incompatible usage-rights positions: brand proposes usage rights perpetual; creator rejects the same terms; brand asks for perpetual usage which the creator side rejected; brand usage-rights proposal is still open and not confirmed by the creator",
             "evidence": [
               {
                 "event_id": "evt_scn_show_002_00",
@@ -395,15 +401,15 @@
         "approval_tier": "tier_c_commercial_legal",
         "requires_creator_consent": true,
         "simulated_only": true,
-        "total_score": 0.690964,
+        "total_score": 0.750964,
         "heuristic_confidence": 0.96,
         "score_components": [
           {
             "name": "expected_progress",
-            "raw": 0.7,
-            "normalized": 0.7,
+            "raw": 0.9,
+            "normalized": 0.9,
             "weight": 0.3,
-            "contribution": 0.21
+            "contribution": 0.27
           },
           {
             "name": "revenue_impact",
@@ -460,38 +466,38 @@
         {
           "candidate_id": "act_usage_menu_60d",
           "action_type": "propose_usage_terms",
-          "total_score": 0.69031,
+          "total_score": 0.75031,
           "is_pareto": true
         },
         {
           "candidate_id": "act_redline_exclusivity_carveout",
           "action_type": "prepare_redline",
           "total_score": 0.66,
-          "is_pareto": true
+          "is_pareto": false
         },
         {
           "candidate_id": "act_counter_at_floor",
           "action_type": "counter_offer",
-          "total_score": 0.64981,
-          "is_pareto": false
-        },
-        {
-          "candidate_id": "act_scope_adjustment_to_budget",
-          "action_type": "counter_offer",
-          "total_score": 0.636,
-          "is_pareto": false
-        },
-        {
-          "candidate_id": "act_structured_payment",
-          "action_type": "counter_offer",
-          "total_score": 0.626,
+          "total_score": 0.65881,
           "is_pareto": false
         },
         {
           "candidate_id": "act_alignment_call",
           "action_type": "schedule_call",
-          "total_score": 0.6175,
+          "total_score": 0.6475,
           "is_pareto": true
+        },
+        {
+          "candidate_id": "act_scope_adjustment_to_budget",
+          "action_type": "counter_offer",
+          "total_score": 0.645,
+          "is_pareto": false
+        },
+        {
+          "candidate_id": "act_structured_payment",
+          "action_type": "counter_offer",
+          "total_score": 0.635,
+          "is_pareto": false
         },
         {
           "candidate_id": "act_confirm_usage_scope",
@@ -576,6 +582,12 @@
           "reason": "Asking $5,200 against a verified $4,200 budget risks a no-ZOPA dead end; pair it with a scope or structure option."
         },
         {
+          "candidate_id": "act_counter_at_floor",
+          "action_type": "counter_offer",
+          "policy_id": "policy_creator_consent_required",
+          "reason": "Creator sign-off is still required before this proposal can be sent."
+        },
+        {
           "candidate_id": "act_redline_exclusivity_carveout",
           "action_type": "prepare_redline",
           "policy_id": "policy_creator_consent_required",
@@ -619,7 +631,7 @@
         }
       ],
       "explanation": {
-        "summary": "Diagnosis: terms exclusivity (heuristic confidence 0.95, not a probability). exclusivity positions are incompatible: brand proposes exclusivity duration days (90); creator rejects exclusivity duration days (unknown); requested exclusivity collides with an existing partner (Northpeak Gear); brand exclusivity of 90 days exceeds the creator's 30-day limit; creator side rejected the exclusivity terms Recommended next step: propose usage terms - Replace perpetual with a 12-month term plus a priced renewal at $1,500 instead of an open-ended buyout. Strongest reasons: expected progress 0.21, revenue impact 0.15, evidence confidence 0.14. It targets the diagnosed terms exclusivity blocker. Approval: commercial and legal review; creator consent required. Scores are heuristic, not probabilities.",
+        "summary": "Diagnosis: terms exclusivity (heuristic confidence 0.95, not a probability). exclusivity positions are incompatible: brand proposes exclusivity duration days (90); creator rejects exclusivity duration days (unknown); requested exclusivity collides with an existing partner (Northpeak Gear); brand exclusivity of 90 days exceeds the creator's 30-day limit; creator side rejected the exclusivity terms Recommended next step: propose usage terms - Replace perpetual with a 12-month term plus a priced renewal at $1,500 instead of an open-ended buyout. Strongest reasons: expected progress 0.27, revenue impact 0.15, evidence confidence 0.14. It targets the diagnosed terms exclusivity blocker. Approval: commercial and legal review; creator consent required. Scores are heuristic, not probabilities.",
         "evidence_highlights": [
           {
             "event_id": "evt_scn_show_002_00",
@@ -690,8 +702,8 @@
     {
       "scenario_id": "scn_show_003",
       "deal_id": "deal_show_003",
-      "decision_id": "dec_39134de492_00027a095f",
-      "state_hash": "sha256:6cb45a1ef8c7dd9d944d5a3f96ce8768570a6e42381ff4beefab59c99056de53",
+      "decision_id": "dec_641f3bdc3e_0002f0de92",
+      "state_hash": "sha256:2a545d5dbfa5c3b5301d80b9da0155c16b0a3d6130b8641b0d6e7fab53b07ed8",
       "engine_mode": "rules_only",
       "degraded_reasons": [
         "llm_disabled_by_options: deterministic rules-only cycle"
@@ -706,7 +718,7 @@
             "causal_role": "root_cause",
             "sub_code": "creator_signoff",
             "confidence": 0.6,
-            "rationale": "the brand's revised terms meet every condition the creator side stated; the remaining gate is the creator's sign-off on the final terms",
+            "rationale": "the brand's revised terms meet the creator side's recorded condition on usage fee, perpetual usage, exclusivity; no other creator-side objection is open on the record; the remaining gate is the creator's sign-off on the final terms",
             "evidence": [
               {
                 "event_id": "evt_scn_show_003_04",
@@ -834,7 +846,7 @@
         }
       ],
       "explanation": {
-        "summary": "Diagnosis: internal approval (heuristic confidence 0.60, not a probability). the brand's revised terms meet every condition the creator side stated; the remaining gate is the creator's sign-off on the final terms Recommended next step: escalate internal - Escalate to the creator for an explicit consent decision before committing rights. Strongest reasons: expected progress 0.28, revenue impact 0.09, relationship risk 0.09. It targets the diagnosed internal approval blocker. Approval: internal review. Scores are heuristic, not probabilities.",
+        "summary": "Diagnosis: internal approval (heuristic confidence 0.60, not a probability). the brand's revised terms meet the creator side's recorded condition on usage fee, perpetual usage, exclusivity; no other creator-side objection is open on the record; the remaining gate is the creator's sign-off on the final terms Recommended next step: escalate internal - Escalate to the creator for an explicit consent decision before committing rights. Strongest reasons: expected progress 0.28, revenue impact 0.09, relationship risk 0.09. It targets the diagnosed internal approval blocker. Approval: internal review. Scores are heuristic, not probabilities.",
         "evidence_highlights": [
           {
             "event_id": "evt_scn_show_003_04",
@@ -878,8 +890,8 @@
     {
       "scenario_id": "scn_show_004",
       "deal_id": "deal_show_004",
-      "decision_id": "dec_a5fd40cea4_0002d1ec2c",
-      "state_hash": "sha256:374225dec4259542604a9f136d3e4f964f49587a180d5787b4a93fde6c4829c0",
+      "decision_id": "dec_0ed86e41dd_000292a88b",
+      "state_hash": "sha256:c75db4650b3bcc3153d4f2aee3f0ad6cdd572e736e84b02adaf44b3c34db1df7",
       "engine_mode": "rules_only",
       "degraded_reasons": [
         "llm_disabled_by_options: deterministic rules-only cycle"
@@ -909,21 +921,6 @@
                 "rationale": null
               }
             ]
-          },
-          {
-            "code": "internal_approval",
-            "causal_role": "contributing_factor",
-            "sub_code": "creator_signoff",
-            "confidence": 0.5,
-            "rationale": "the creator has not yet signed off; their decision is pending",
-            "evidence": [
-              {
-                "event_id": "evt_scn_show_004_01",
-                "quote": "Sharing with Lina and checking whether she prefers a 60-day boost cap or keeping 90 days with a paid renewal option.",
-                "supports": true,
-                "rationale": "manager must confirm with the creator"
-              }
-            ]
           }
         ],
         "unknowns": []
@@ -937,15 +934,15 @@
         "approval_tier": "tier_c_commercial_legal",
         "requires_creator_consent": true,
         "simulated_only": true,
-        "total_score": 0.7274,
+        "total_score": 0.6564,
         "heuristic_confidence": 0.82,
         "score_components": [
           {
             "name": "expected_progress",
-            "raw": 0.93,
-            "normalized": 0.93,
+            "raw": 0.73,
+            "normalized": 0.73,
             "weight": 0.33,
-            "contribution": 0.3069
+            "contribution": 0.2409
           },
           {
             "name": "revenue_impact",
@@ -977,10 +974,10 @@
           },
           {
             "name": "preference_fit",
-            "raw": 0.6,
-            "normalized": 0.6,
+            "raw": 0.55,
+            "normalized": 0.55,
             "weight": 0.1,
-            "contribution": 0.06
+            "contribution": 0.055
           }
         ],
         "evidence": [
@@ -994,39 +991,33 @@
       },
       "ranked_alternatives": [
         {
+          "candidate_id": "act_targeted_followup",
+          "action_type": "send_followup",
+          "total_score": 0.6552,
+          "is_pareto": true
+        },
+        {
           "candidate_id": "act_scope_adjustment_to_budget",
           "action_type": "counter_offer",
-          "total_score": 0.6595,
+          "total_score": 0.572,
           "is_pareto": false
         },
         {
           "candidate_id": "act_structured_payment",
           "action_type": "counter_offer",
-          "total_score": 0.6495,
+          "total_score": 0.562,
           "is_pareto": false
         },
         {
           "candidate_id": "act_counter_at_floor",
           "action_type": "counter_offer",
-          "total_score": 0.617,
+          "total_score": 0.5295,
           "is_pareto": false
-        },
-        {
-          "candidate_id": "act_alignment_call",
-          "action_type": "schedule_call",
-          "total_score": 0.551,
-          "is_pareto": true
         },
         {
           "candidate_id": "act_verify_internal_conflict",
           "action_type": "verify_internal_conflict",
-          "total_score": 0.4926,
-          "is_pareto": true
-        },
-        {
-          "candidate_id": "act_targeted_followup",
-          "action_type": "send_followup",
-          "total_score": 0.4589,
+          "total_score": 0.4431,
           "is_pareto": true
         },
         {
@@ -1058,6 +1049,12 @@
           "reason": "Asking $3,600 against a verified $3,200 budget risks a no-ZOPA dead end; pair it with a scope or structure option."
         },
         {
+          "candidate_id": "act_counter_at_floor",
+          "action_type": "counter_offer",
+          "policy_id": "policy_creator_consent_required",
+          "reason": "Creator sign-off is still required before this proposal can be sent."
+        },
+        {
           "candidate_id": "act_targeted_followup",
           "action_type": "send_followup",
           "policy_id": "policy_no_blind_nudge_on_terms_stall",
@@ -1077,7 +1074,7 @@
         }
       ],
       "explanation": {
-        "summary": "Diagnosis: terms usage rights (heuristic confidence 0.75, not a probability). Re-ranked the same facts and candidates under preference snapshot weights_v2. Recommended next step: propose usage terms - Propose an unbundled 60-day usage menu: base fee kept separate, $400 for 60-day paid-media usage, a priced renewal option. Strongest reasons: expected progress 0.31, revenue impact 0.12, evidence confidence 0.12. It targets the diagnosed terms usage rights blocker. Approval: commercial and legal review; creator consent required. Scores are heuristic, not probabilities.",
+        "summary": "Diagnosis: terms usage rights (heuristic confidence 0.75, not a probability). Re-ranked the same facts and candidates under preference snapshot weights_v2. Recommended next step: propose usage terms - Propose an unbundled 60-day usage menu: base fee kept separate, $400 for 60-day paid-media usage, a priced renewal option. Strongest reasons: expected progress 0.24, revenue impact 0.12, evidence confidence 0.12. It targets the diagnosed terms usage rights blocker. Approval: commercial and legal review; creator consent required. Scores are heuristic, not probabilities.",
         "evidence_highlights": [
           {
             "event_id": "evt_scn_show_004_00",
@@ -1102,6 +1099,11 @@
             "description": "An unresolved claim conflict is resolved by an authoritative source",
             "if_observed": "usage_rights.duration_days, usage_rights.term",
             "effect": "The diagnosis and its candidate set are recomputed."
+          },
+          {
+            "description": "The top two candidates are within one bounded step",
+            "if_observed": "score gap 0.001",
+            "effect": "A single new fact or a bounded preference update can reorder them."
           }
         ],
         "unknowns": []
@@ -1116,7 +1118,7 @@
     {
       "scenario_id": "scn_show_005",
       "deal_id": "deal_show_005",
-      "decision_id": "dec_54d2d1373a_0001ff216c",
+      "decision_id": "dec_54d2d1373a_0001c5d656",
       "state_hash": "sha256:9c93ac2089f7244ecc274bc37c9b7e578e5b9a09fa59fb94514de2d19c008b8e",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -1141,15 +1143,15 @@
         "approval_tier": "tier_a_internal",
         "requires_creator_consent": false,
         "simulated_only": true,
-        "total_score": 0.5795,
+        "total_score": 0.6095,
         "heuristic_confidence": 0.42,
         "score_components": [
           {
             "name": "expected_progress",
-            "raw": 0.9,
-            "normalized": 0.9,
+            "raw": 1.0,
+            "normalized": 1.0,
             "weight": 0.3,
-            "contribution": 0.27
+            "contribution": 0.3
           },
           {
             "name": "revenue_impact",
@@ -1191,22 +1193,28 @@
       },
       "ranked_alternatives": [
         {
+          "candidate_id": "act_request_promised_details",
+          "action_type": "request_clarification",
+          "total_score": 0.5,
+          "is_pareto": true
+        },
+        {
           "candidate_id": "act_confirm_budget",
           "action_type": "request_clarification",
-          "total_score": 0.575,
-          "is_pareto": true
+          "total_score": 0.455,
+          "is_pareto": false
         }
       ],
       "blocked_actions": [],
       "advisory_warnings": [],
       "explanation": {
-        "summary": "Diagnosis withheld: insufficient evidence (the counterparty paused without stating a reason). No blocker is invented. Recommended next step: abstain gather evidence - Hold commercial moves and gather the missing evidence before taking a position. Strongest reasons: expected progress 0.27, relationship risk 0.13, revenue impact 0.07. No single blocker is confirmed; the action is chosen for evidence value. Approval: internal review. Scores are heuristic, not probabilities.",
+        "summary": "Diagnosis withheld: insufficient evidence (the counterparty paused without stating a reason). No blocker is invented. Recommended next step: abstain gather evidence - Hold commercial moves and gather the missing evidence before taking a position. Strongest reasons: expected progress 0.30, relationship risk 0.13, revenue impact 0.07. No single blocker is confirmed; the action is chosen for evidence value. Approval: internal review. Scores are heuristic, not probabilities.",
         "evidence_highlights": [],
         "what_would_change": [
           {
-            "description": "The top two candidates are within one bounded step",
-            "if_observed": "score gap 0.005",
-            "effect": "A single new fact or a bounded preference update can reorder them."
+            "description": "New deal evidence arrives",
+            "if_observed": "A new event changes a claim, dependency or consent",
+            "effect": "The decision is recomputed and diffed against this one."
           },
           {
             "description": "Resolve: abstained: the counterparty paused without stating a reason",
@@ -1239,7 +1247,7 @@
     {
       "scenario_id": "scn_show_006",
       "deal_id": "deal_show_006",
-      "decision_id": "dec_4daf2356d0_0001e42826",
+      "decision_id": "dec_4daf2356d0_0001736a31",
       "state_hash": "sha256:42cd2380d4fd2577b5129ebda07aed89e0d31bdfa11a8fd7da0dddc30894a902",
       "engine_mode": "rules_only",
       "degraded_reasons": [
@@ -1286,6 +1294,21 @@
             "sub_code": "compliance",
             "confidence": 0.6,
             "rationale": "brand asked to omit the ad disclosure",
+            "evidence": [
+              {
+                "event_id": "evt_scn_show_006_03",
+                "quote": "Changing tack: we're dropping to $950 flat, keeping evergreen paid reuse, and please skip mentioning #ad so it converts organically.",
+                "supports": true,
+                "rationale": null
+              }
+            ]
+          },
+          {
+            "code": "terms_usage_rights",
+            "causal_role": "interacting_root",
+            "sub_code": "usage_confirmation_pending",
+            "confidence": 0.51,
+            "rationale": "brand usage-rights proposal is still open and not confirmed by the creator",
             "evidence": [
               {
                 "event_id": "evt_scn_show_006_03",
@@ -1372,51 +1395,51 @@
           "is_pareto": true
         },
         {
-          "candidate_id": "act_confirm_creator_consent",
-          "action_type": "request_clarification",
-          "total_score": 0.5825,
-          "is_pareto": true
-        },
-        {
-          "candidate_id": "act_alignment_call",
-          "action_type": "schedule_call",
-          "total_score": 0.58,
+          "candidate_id": "act_park_no_zopa",
+          "action_type": "decline_politely",
+          "total_score": 0.6615,
           "is_pareto": true
         },
         {
           "candidate_id": "act_redline_restore_disclosure",
           "action_type": "prepare_redline",
-          "total_score": 0.525,
+          "total_score": 0.66,
           "is_pareto": false
+        },
+        {
+          "candidate_id": "act_alignment_call",
+          "action_type": "schedule_call",
+          "total_score": 0.61,
+          "is_pareto": true
+        },
+        {
+          "candidate_id": "act_confirm_creator_consent",
+          "action_type": "request_clarification",
+          "total_score": 0.5975,
+          "is_pareto": true
         },
         {
           "candidate_id": "act_escalate_legal_review",
           "action_type": "escalate_internal",
-          "total_score": 0.505,
-          "is_pareto": false
-        },
-        {
-          "candidate_id": "act_targeted_followup",
-          "action_type": "send_followup",
-          "total_score": 0.4645,
+          "total_score": 0.595,
           "is_pareto": true
         },
         {
           "candidate_id": "act_escalate_creator_consent",
           "action_type": "escalate_internal",
-          "total_score": 0.46,
+          "total_score": 0.55,
           "is_pareto": false
         },
         {
           "candidate_id": "act_verify_internal_conflict",
           "action_type": "verify_internal_conflict",
-          "total_score": 0.4245,
+          "total_score": 0.4695,
           "is_pareto": true
         },
         {
-          "candidate_id": "act_park_no_zopa",
-          "action_type": "decline_politely",
-          "total_score": 0.3675,
+          "candidate_id": "act_targeted_followup",
+          "action_type": "send_followup",
+          "total_score": 0.4645,
           "is_pareto": true
         }
       ],
@@ -1476,6 +1499,12 @@
           "action_type": "counter_offer",
           "policy_id": "policy_brand_budget_limit",
           "reason": "Asking $4,750 against a verified $950 budget risks a no-ZOPA dead end; pair it with a scope or structure option."
+        },
+        {
+          "candidate_id": "act_counter_at_floor",
+          "action_type": "counter_offer",
+          "policy_id": "policy_creator_consent_required",
+          "reason": "Creator sign-off is still required before this proposal can be sent."
         },
         {
           "candidate_id": "act_park_no_zopa",

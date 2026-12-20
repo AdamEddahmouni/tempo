@@ -37,5 +37,6 @@ export default defineConfig(({ mode }) => ({
     environment: 'node',
     // Feature modules keep their tests beside them (src/features/**); one run discovers both.
     include: ['tests/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
+    setupFiles: ['tests/support/setup.ts'],
   },
 }));

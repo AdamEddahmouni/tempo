@@ -19,7 +19,8 @@ import { deriveViability } from './deriveViability';
 
 export interface ViabilityPanelProps {
   detail: DealDetailResponse;
-  decision: Decision;
+  /** Optional: the figures come from `detail`; the decision only informs staleness. */
+  decision?: Decision | null;
   events: readonly Event[];
   stale: boolean;
   provenance: ViabilityProvenance;

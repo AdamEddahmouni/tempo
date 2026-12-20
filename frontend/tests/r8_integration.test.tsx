@@ -142,6 +142,12 @@ describe('W16 viability on the Deal page', () => {
     expect(screen.getByText(/These figures come from the current record/)).toBeTruthy();
   });
 
+  it('shows the commercial figures before any recommendation has been run', async () => {
+    open(deal, withOverrides(() => ({ getLatestDecision: async () => null })));
+    const heading = await screen.findByRole('heading', { name: 'Viability' });
+    expect(within(heading.closest('section')!).queryByText('Recommendation out of date')).toBeNull();
+  });
+
   it('labels the fee row as a profile-floor comparison only', async () => {
     open(deal);
     await screen.findByRole('heading', { name: 'Viability' });
@@ -164,6 +170,8 @@ describe('W19 intervention plan on the Decision page', () => {
     await screen.findByText('What would change this');
     fireEvent.click(screen.getByRole('button', { name: /Send a follow-up/ }));
     expect(await screen.findByText(/has no plan for this option/)).toBeTruthy();
+    // Options can share an action type, so the note names them by their list number.
+    expect(screen.getByRole('heading', { name: /This plan covers option 1 \(.+\), not option \d/ })).toBeTruthy();
     const back = screen.getByRole('button', { name: /^Back to / });
     fireEvent.click(back);
     await waitFor(() => expect(screen.queryByText(/has no plan for this option/)).toBeNull());

@@ -4,7 +4,7 @@
  */
 import { ChevronDown, FileText } from 'lucide-react';
 import type { RescueContext } from '../../app/rescue';
-import { recommendedAction } from '../../lib/decision';
+import { groupCandidates, isBlocked, recommendedAction } from '../../lib/decision';
 import { actionLabel } from '../../lib/labels';
 import { InterventionPlan } from '../intervention';
 
@@ -31,7 +31,16 @@ export function RecommendationPlan({
     );
   }
 
-  const recommendedLabel = actionLabel(recommended.type);
+  // Two options can share an action type, so name them the way the option list numbers them.
+  const { ranked } = groupCandidates(context.decision);
+  const optionName = (id: string, type: Parameters<typeof actionLabel>[0]) => {
+    const rank = ranked.findIndex((r) => r.candidate.id === id) + 1;
+    const label = actionLabel(type);
+    if (rank > 0) return `option ${rank} (${label})`;
+    return isBlocked(context.decision, id) ? `the blocked option ${label}` : `the unranked option ${label}`;
+  };
+  const recommendedLabel = optionName(recommended.id, recommended.type);
+  const selectedLabel = optionName(selected.id, selected.type);
   return (
     <section className="sheet p-5 sm:p-6" aria-labelledby="plan-other-title">
       <p className="eyebrow flex items-center gap-1.5">
@@ -39,11 +48,11 @@ export function RecommendationPlan({
         <span>Intervention plan</span>
       </p>
       <h2 id="plan-other-title" className="mt-1.5">
-        The plan covers {recommendedLabel}, not this option
+        This plan covers {recommendedLabel}, not {selectedLabel}
       </h2>
       <p className="mt-2 max-w-[68ch] text-body text-ink/95">
-        You are inspecting {actionLabel(selected.type)}. Tempo plans only the recommended action
-        and has no plan for this option.
+        You are inspecting {selectedLabel}. Tempo plans only the recommended action and has no
+        plan for this option.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button

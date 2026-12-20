@@ -200,7 +200,13 @@ export function DealPage({ route }: { route: Extract<Route, { page: 'deal' }> })
       <div className="mt-6 grid items-start gap-6 wide:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="min-w-0 space-y-6">
           <Lenses key={shown?.id ?? 'none'} detail={detail} events={events} decision={shown} />
-          {rescue.context && <ViabilityPanel {...rescue.context} />}
+          <ViabilityPanel
+            detail={detail}
+            events={events}
+            decision={shown}
+            stale={rescue.stale}
+            provenance={rescue.context?.provenance ?? (source.kind === 'http' ? 'live' : 'contract-fixture')}
+          />
           {shown && (
             <Blockers diagnosis={shown.diagnosis} events={events} parties={parties} dealId={dealId} />
           )}

@@ -29,6 +29,8 @@ export interface Term {
   statusLabel: string;
   /** Text alternative for the graphic. */
   summary: string;
+  /** What this comparison covers, when that is narrower than its name suggests. */
+  scope?: string;
   /** Fixed axis, so markers move rather than rescale when facts change. */
   domain?: [number, number];
   unit?: 'days' | 'cents';
@@ -215,7 +217,7 @@ export function termPositions({ deal, creator, claims, events }: Input): Term[] 
     const anchor = floor ?? offer!;
     terms.push({
       id: 'fee',
-      name: 'Fee',
+      name: 'Offer vs rate floor',
       kind: 'scale',
       unit: 'cents',
       domain: [Math.round(anchor * 0.6), Math.max(Math.round(anchor * 1.8), Math.round((offer ?? 0) * 1.1))],
@@ -224,7 +226,9 @@ export function termPositions({ deal, creator, claims, events }: Input): Term[] 
       status,
       statusLabel:
         status === 'within' ? 'Above floor' : status === 'apart' ? 'Below floor' : 'Unknown',
-      summary: `Fee. Brand: ${brand.label}. ${name}: ${creatorSide.label}.`,
+      summary: `Offer against the creator's profile rate floor. Brand: ${brand.label}. ${name}: ${creatorSide.label}.`,
+      scope:
+        'Compares the brand offer with the profile rate floor only. Usage rights and exclusivity are priced on top, so the package can still fall short; see Viability.',
     });
   }
 

@@ -1,39 +1,44 @@
 /** New information or policy changes arrived after what is on screen was written. It applies on request. */
 import { RefreshCw, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
-import type { Event } from '../api/contracts.gen';
+import type { DealDetailResponse, Event } from '../api/contracts.gen';
 import type { DecisionView } from '../app/data';
 import { useDesk } from '../app/store';
-import { newerEvent } from '../lib/decision';
+import { staleness } from '../lib/staleness';
 import { dayTime } from '../lib/format';
 
+/** Kept for existing callers; the rule itself lives in `lib/staleness`. */
 export const isStale = (
   view: DecisionView | undefined,
   events: Event[],
   serverStale = false,
+  detail?: Pick<DealDetailResponse, 'latest_decision_id'> | null,
 ) =>
-  !!view?.shown &&
-  (view.latest?.id !== view.shown.id || !!newerEvent(view.shown, events) || serverStale);
+  staleness({ shown: view?.shown, latest: view?.latest, events, detail, serverFlag: serverStale })
+    .stale;
 
 export function StaleNotice({
   dealId,
   view,
   events,
   serverStale = false,
+  detail,
 }: {
   dealId: string;
   view: DecisionView;
   events: Event[];
   serverStale?: boolean;
+  detail?: Pick<DealDetailResponse, 'latest_decision_id'> | null;
 }) {
   const { source, pin, refresh, announce } = useDesk();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const { shown, latest } = view;
-  if (!shown || !isStale(view, events, serverStale)) return null;
+  const state = staleness({ shown, latest, events, detail, serverFlag: serverStale });
+  if (!shown || !state.stale) return null;
   const hasUpdate = !!latest && latest.id !== shown.id;
-  const newest = newerEvent(shown, events);
-  const policyOrStateOnly = serverStale && !newest && !hasUpdate;
+  const newest = state.newestEvent;
+  const policyOrStateOnly = state.serverStale && !newest && !hasUpdate;
 
   const update = async () => {
     setBusy(true);

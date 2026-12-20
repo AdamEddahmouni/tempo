@@ -2,6 +2,7 @@
 import { ArrowLeft, ArrowRight, CheckCheck, Clock, Shield, Sparkles } from 'lucide-react';
 import type { Claim, DealStatus, EvidenceRef } from '../../api/contracts.gen';
 import { useDeal, useDecision } from '../../app/data';
+import { rescueState } from '../../app/rescue';
 import { paths, type Route } from '../../app/router';
 import { useDesk } from '../../app/store';
 import { Failure, Loading } from '../../components/AsyncState';
@@ -10,6 +11,7 @@ import { partiesOf } from '../../components/EvidenceQuote';
 import { StaleNotice } from '../../components/StaleNotice';
 import { StatusTag, type Tone } from '../../components/StatusTag';
 import { uniqueRefs } from '../../lib/evidence';
+import { ViabilityPanel } from '../viability';
 import { money, sentenceCase, strength } from '../../lib/format';
 import { Blockers } from './Blockers';
 import { EventRecord } from './EventRecord';
@@ -30,7 +32,7 @@ export function DealPage({ route }: { route: Extract<Route, { page: 'deal' }> })
   const { dealId } = route;
   const deal = useDeal(dealId);
   const decision = useDecision(dealId);
-  const { markSeen, changed, source } = useDesk();
+  const { markSeen, changed, source, pins } = useDesk();
 
   if (deal.error) return <Failure error={deal.error} what="this deal" retry={deal.retry} />;
   if (decision.error) return <Failure error={decision.error} what="the diagnosis" retry={decision.retry} />;
@@ -38,6 +40,7 @@ export function DealPage({ route }: { route: Extract<Route, { page: 'deal' }> })
 
   const { detail, events } = deal.data;
   const { shown } = decision.data;
+  const rescue = rescueState({ source, pins }, dealId, detail, events, decision.data);
   const { state, creator, brand } = detail;
   const parties = partiesOf(detail);
   const due = nextDue(state);
@@ -71,7 +74,13 @@ export function DealPage({ route }: { route: Extract<Route, { page: 'deal' }> })
         )}
       </div>
 
-      <StaleNotice dealId={dealId} view={decision.data} events={events} />
+      <StaleNotice
+        dealId={dealId}
+        view={decision.data}
+        events={events}
+        serverStale={rescue.serverStale}
+        detail={detail}
+      />
 
       {/* Executive Deal Hero Banner */}
       <header className="sheet-accent p-5 sm:p-6">
@@ -191,6 +200,7 @@ export function DealPage({ route }: { route: Extract<Route, { page: 'deal' }> })
       <div className="mt-6 grid items-start gap-6 wide:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="min-w-0 space-y-6">
           <Lenses key={shown?.id ?? 'none'} detail={detail} events={events} decision={shown} />
+          {rescue.context && <ViabilityPanel {...rescue.context} />}
           {shown && (
             <Blockers diagnosis={shown.diagnosis} events={events} parties={parties} dealId={dealId} />
           )}

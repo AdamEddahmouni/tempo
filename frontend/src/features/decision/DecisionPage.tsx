@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import type { Decision, DecisionStatus, Event } from '../../api/contracts.gen';
 import type { Provenance } from '../../api/source';
 import { useDeal, useDecision } from '../../app/data';
+import { rescueState, type RescueContext } from '../../app/rescue';
 import { paths } from '../../app/router';
 import { useDesk } from '../../app/store';
 import { Empty, Failure, Loading } from '../../components/AsyncState';
 import { CaveatNotes } from '../../components/Caveats';
 import { EngineNotice } from '../../components/EngineNotice';
 import { partiesOf, type Parties } from '../../components/EvidenceQuote';
-import { isStale, StaleNotice } from '../../components/StaleNotice';
+import { StaleNotice } from '../../components/StaleNotice';
 import { StatusTag } from '../../components/StatusTag';
 import { groupCandidates, recommendedAction } from '../../lib/decision';
 import { dayTime, strength } from '../../lib/format';
@@ -20,6 +21,7 @@ import { diagnosisHeadline } from '../deal/summary';
 import { ActionDetail } from './ActionDetail';
 import { ActionList } from './ActionList';
 import { ApprovalBar, type ScopeTargets } from './ApprovalBar';
+import { RecommendationPlan } from './RecommendationPlan';
 import { Tradeoff } from './Tradeoff';
 
 const provenance: Record<Provenance, [tag: string, detail: string]> = {
@@ -81,9 +83,7 @@ export function DecisionPage({ dealId }: { dealId: string }) {
     );
   }
 
-  const serverStale = source.isDealDecisionStale?.(dealId) === true && shown.id === latest?.id;
-  const stale = isStale(decision.data, events, serverStale);
-  const refreshing = Boolean(pins[dealId] && pins[dealId] !== shown.id);
+  const rescue = rescueState({ source, pins }, dealId, detail, events, decision.data);
   const scopeTargets: ScopeTargets = {
     dealId: detail.deal.id,
     creatorId: detail.creator.id,
@@ -92,7 +92,13 @@ export function DecisionPage({ dealId }: { dealId: string }) {
 
   return (
     <>
-      <StaleNotice dealId={dealId} view={decision.data} events={events} serverStale={serverStale} />
+      <StaleNotice
+        dealId={dealId}
+        view={decision.data}
+        events={events}
+        serverStale={rescue.serverStale}
+        detail={detail}
+      />
       <Body
         key={shown.id}
         decision={shown}
@@ -100,8 +106,9 @@ export function DecisionPage({ dealId }: { dealId: string }) {
         events={events}
         parties={partiesOf(detail)}
         scopeTargets={scopeTargets}
-        stale={stale}
-        refreshing={refreshing}
+        stale={rescue.stale}
+        refreshing={rescue.refreshing}
+        rescue={rescue.context}
       />
     </>
   );
@@ -115,6 +122,7 @@ interface BodyProps {
   scopeTargets: ScopeTargets;
   stale: boolean;
   refreshing: boolean;
+  rescue: RescueContext | null;
 }
 
 function Body({
@@ -125,6 +133,7 @@ function Body({
   scopeTargets,
   stale,
   refreshing,
+  rescue,
 }: BodyProps) {
   const { source } = useDesk();
   const notes = source.notesFor(decision);
@@ -243,11 +252,17 @@ function Body({
             </>
           )}
 
+          {rescue && (
+            <RecommendationPlan context={rescue} selectedId={selected} onShowRecommended={setSelected} />
+          )}
+
           {triggers.length > 0 && (
             <section className="sheet p-5 sm:p-6" aria-labelledby="change-title">
               <div className="flex items-center gap-2">
                 <Compass className="size-4 text-accent-soft" aria-hidden="true" />
-                <p className="eyebrow">Watch for</p>
+                <p className="eyebrow">
+                  {stale ? 'Watch for · from an out-of-date recommendation' : 'Watch for'}
+                </p>
               </div>
               <h2 id="change-title" className="mt-0.5">
                 What would change this

@@ -66,6 +66,7 @@ export function TermGap({ terms, parties, events, dealId, compact }: Props) {
                 <Choice term={term} />
               )}
             </div>
+            {term.scope && <p className="mt-2 text-meta text-muted">{term.scope}</p>}
             {!compact && (
               <Sources term={term} parties={parties} events={events} dealId={dealId} />
             )}

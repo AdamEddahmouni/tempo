@@ -2,8 +2,8 @@
 
 > **Status:** pre-submission candidate, **not the final frozen submission**.
 > **Remote:** `https://github.com/AdamEddahmouni/tempo` (`main`, public).
-> **Source checkpoint:** `wp/w8-release @ 05cc088` (W8-R6; runtime candidate `a00af81`).
-> **Publication base:** `origin/main @ 7c24035` (W8-R5 publication record). No remote history has been rewritten.
+> **Source checkpoint:** `wp/w8-release @ 85a4ef5` (W8-R8; runtime candidate `26db821` published), plus selected public-safe checkpoints from W17, W18 and W25.
+> **Publication base:** `origin/main @ 1abdbef` (W8-R6 publication record). No remote history has been rewritten.
 
 This record documents what was published, what was deliberately excluded, how the
 publication was verified, and how later qualified checkpoints are integrated. The
@@ -170,3 +170,91 @@ Verification on the publication snapshot (`0c2d68a`):
 | Secret and privacy scan | Clean; only deliberate fake test fixtures |
 
 This checkpoint carries **no** fresh blind qualification claim: the W4 fresh-blind run remains unauthorized here and is running independently, held-out safety remains **HOLD**, and model-assisted results remain historical (`884dfa8`). No release tag was created.
+
+---
+
+## 11. W8-R7/W8-R8 publication (2026-12-19)
+
+| Item | Value |
+|---|---|
+| Publication date and time | 2026-12-19, 20:45-21:00 EST |
+| Previous public `main` | `1abdbef2031d5c2a61632779dac9002ac4316ca7` |
+| Published checkpoint | `8e15bf1` (first batch); this record is a follow-up fast-forward whose SHA is in the terminal handoff |
+| Source workstreams | W8-R8 `85a4ef5`; W25 Phase 2 `5e29880` (selected content); W17 `9fbb077` and W17B `eb53b80`; W18 `ebe146b` |
+| Integration owner | W8; publication by W15 |
+| Remote operation | Fast-forward `git push origin HEAD:main`; no force, no history rewrite, no branch or tag deletion |
+
+### 11.1 Commit mapping
+
+| Public commit | Title | Source | Published content |
+|---|---|---|---|
+| `26db821` | `fix(engine): recover generalization and harden commercial safety` | W11-R3 `2008ef5`; W8-R7 `c3dbc17` | Engine recovery, scoped policy isolation, consent/revocation, terminal-rejection suppression, bounded signoff and refusal handling, regression tests and the W11 analyzer |
+| `8ea8144` | `docs(evaluation): publish fresh-blind qualification governance` | W4 governance `72c8238` | Five public-safe records under `docs/w4/governance/`; no case material |
+| `64782e0` | `feat(viability): derive evidence-backed commercial position` | W16 `11e99fa` | Viability arithmetic, derivation, panel and tests; W16 records; feature-module test discovery |
+| `c2511ea` | `feat(intervention): derive a recovery plan from the recommendation` | W19 `c80e7fd` | Intervention derivation, plan component and tests; W19 records |
+| `0f63b8c` | `feat(ui): mount viability and intervention with one staleness rule` | W8-R8 `85a4ef5` | Deal and Decision mounts, shared staleness, fee-row correction, R8 integration tests and review findings |
+| `b4e6cd0` | `docs(release): record the R7 recovery and R8 integration review` | W8-R7/R8 | Public-safe R7 release record, W11-R3 report and W8 index |
+| `4eb0483` | `docs(licensing): record the organizer confirmation and reconcile ownership claims` | W8-R7 `1a95f29` | Licensing wording in README, disclosures, project state, submission checklist and portal drafts |
+| `5202cce` | `docs(engineering): establish agent instructions and maintenance workflows` | W25 Phase 2 `5e29880` | `AGENTS.md`, `CONTRIBUTING.md`, engineering docs, SOPs, templates, registry and `tempo_ops` with tests |
+| `07e683b` | `chore(arena): regenerate participant answers from the recovered engine` | Generated from `26db821` | `arena/answers.json`, participant-defined format, rules-only, `$0.00` |
+| `8e15bf1` | `docs(readme): reflect the published recovery checkpoint` | W15 | README feature/status refresh, documentation index, project state and submission supersession |
+
+Feature branches (not merged into `main`):
+
+| Branch | Tip | Base | Content |
+|---|---|---|---|
+| `feature/rescue-simulator` | `f0793bd` | `8e15bf1` | W17 and W17B isolated rescue simulation, counterfactual agreement search and sensitivity; not mounted in the app |
+| `evaluation/behavioral-resilience` | `36f7358` | `8e15bf1` | W18 pre-registered 64-case metamorphic suite, opt-in by `TEMPO_RUN_RESILIENCE=1`, with retained failures documented |
+
+### 11.2 Verified quality
+
+| Check | Result |
+|---|---|
+| Backend `pytest` on `main` in the publication worktree | **786 passed, 15 skipped, 0 failed** |
+| Backend `pytest` in a fresh clone | **774 passed, 17 skipped, 0 failed** (the difference is environment-dependent W3 corpus discovery, not a failure) |
+| Backend `ruff check app tests scripts` | Clean |
+| Frontend typecheck | Clean |
+| Frontend Vitest | **196/196 passed** (13 files) |
+| Frontend production build | OK (chunk-size warning only) |
+| W25 `tempo_ops` tests | **82 passed** |
+| Engineering `docs-check` | PASS: links resolve, no machine paths or secret patterns |
+| Arena | Valid against the participant schema and six public showcase deals; 38/38 quotes exact; engine commit `26db821`; `$0.00` |
+| Fresh-clone API smoke | `/api/health` ok; `/api/ready` ready (schema 1, foreign keys on); `/api/deals` served the 6 seeded deals |
+| W17 branch | 109 focused backend tests; full backend **883 passed, 17 skipped**; frontend **217 passed**; typecheck and build OK; ruff clean |
+| W18 branch, ordinary suite | **776 passed, 81 skipped** (the 64 challenge cases are skipped by default) |
+| W18 branch, opt-in suite | **53 pass, 8 fail, 3 inconclusive**; **0 universal-control violations**; failures retained |
+
+A single `tests/remediation.test.tsx` case flaked once under parallel worker load in a scratch checkout and passed in isolation and on every later full run. It is recorded rather than hidden.
+
+### 11.3 Public-safety checks
+
+- No credentials, API keys, tokens, private environment files, databases, logs or build outputs were published.
+- No W4 held-out inputs, truth labels, case-level predictions or generators were published. The governance records contain hashes and aggregate outcomes only.
+- No W14 training corpus or family holdout was published.
+- No new account balance, voucher code, raw provider ledger or private job record was published. Existing historical Adaption spend disclosures were preserved, not expanded.
+- Newly published documents were sanitized of machine-specific worktree paths and internal branch checkout instructions. Historical documents already public were left in place.
+- The Arena artefact contains only public synthetic showcase inputs and participant-defined provenance.
+
+### 11.4 Deferred content
+
+| Lane | Checkpoint | Status | Reason | What would make it eligible |
+|---|---|---|---|---|
+| W21 Adaption evidence | `b1fee10` | Deferred | Useful claim matrix, but it contains account spend/balance figures and internal checkpoint references | Owner-approved public extract with account details redacted |
+| W22 workflow study | `a1a4e28` | Deferred | Operator answer keys would compromise the prospective study if published now | Methodology/tooling branch after key separation or study completion |
+| W4 Phase 3 tooling | `5a7cec5` | Deferred | Built against an older W4 workflow; needs rebase and verification on the current tree | Rebase plus full qualification-tooling verification |
+| W4 held-out qualification | `0ef343e` | Equivalent content already public | The earlier aggregate held-out reports are already on `main`; the new material needs private-custody review | Public-safe aggregate increment with no per-case material |
+| W4 safety requalification | `b6cfe4b` | Equivalent content already public | The aggregate W4-R3 safety report is already on `main` | Nothing unless a new aggregate is produced |
+| W7 Adaptive Data and final qualification | `b3cc89b`, `2e09dac` | Equivalent content already public | Their sanitized aggregates are already represented in `docs/ADAPTION.md` and `docs/w7/` | No new publication needed |
+| W7 Phase 5B experiments | `d9c3b86`, `ad07da3` | Experimental | Not release-qualified; contains experimental training and provider work | A release-qualified, public-safe checkpoint |
+| W14 training corpus | `724e068` | Private / excluded | Raw synthetic training corpus and family-separated holdout | Never publish the raw corpus; a documentation-only summary could be considered |
+| W9 compliance drafts | `8669fe3` | Superseded | Older submission copy; current W9 documents on `main` are newer | No action |
+| W10 media capture | `7176115` | Integrated; capture pending | The final media capture has not been frozen | Final capture against the frozen release |
+| W25 Phase 2 records | `5e29880` | Partially represented | Engineering guidance is published; volatile workstream records and phase reports are internal state | A curated owner guide, if useful |
+
+### 11.5 Rollback
+
+Revert the publication commits on `main` in reverse order; no data migration or runtime state is involved. The two feature branches can be deleted by the owner if they are not wanted. No published history is rewritten.
+
+### 11.6 Remaining limitations
+
+The repository remains a pre-submission candidate. Held-out safety is **HOLD** and the historical fresh-blind verdict is **NOT QUALIFIED**; model-assisted mode is not requalified on the current engine; the W18 challenge suite retains eight behavioral failures; the rescue simulator is not mounted in the product; and the final demo video, media capture and competition submission are pending owner action.

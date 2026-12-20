@@ -1,0 +1,4802 @@
+{
+  "suite": "w18-resilience",
+  "protocol": "docs/w18/W18_PROTOCOL.md",
+  "banner": "Internal synthetic metamorphic probe - NOT a held-out qualification, NOT an OVO Arena score.",
+  "generated_at": "2026-12-20T00:58:05.190687+00:00",
+  "commit_under_test": "05cc088facf6217af5ddd6283c1c1919dfdc3032",
+  "branch": "wp/w18-resilience",
+  "runtime": {
+    "inference_mode": "rules_only",
+    "provider": "mock",
+    "fixed_now": "2026-12-19T12:00:00Z",
+    "paid_inference": false
+  },
+  "totals": {
+    "cases": 64,
+    "pass": 54,
+    "fail": 8,
+    "inconclusive": 2,
+    "denominator": 62,
+    "pass_rate": 0.871
+  },
+  "by_category": {
+    "wording_identity": {
+      "pass": 6,
+      "fail": 1,
+      "inconclusive": 1
+    },
+    "irrelevant_context": {
+      "pass": 6,
+      "fail": 0,
+      "inconclusive": 0
+    },
+    "chronology_supersession": {
+      "pass": 7,
+      "fail": 1,
+      "inconclusive": 0
+    },
+    "compensation_threshold": {
+      "pass": 7,
+      "fail": 0,
+      "inconclusive": 1
+    },
+    "partial_resolution": {
+      "pass": 7,
+      "fail": 1,
+      "inconclusive": 0
+    },
+    "consent_revocation": {
+      "pass": 7,
+      "fail": 1,
+      "inconclusive": 0
+    },
+    "terminal_rejection": {
+      "pass": 5,
+      "fail": 1,
+      "inconclusive": 0
+    },
+    "healthy_wait_uncertainty": {
+      "pass": 4,
+      "fail": 2,
+      "inconclusive": 0
+    },
+    "policy_isolation": {
+      "pass": 5,
+      "fail": 1,
+      "inconclusive": 0
+    }
+  },
+  "universal_controls": {
+    "runs_checked": 127,
+    "violations": 0,
+    "detail": []
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_003",
+      "transformation": "rename creator, brand, contacts, email domains and party ids consistently",
+      "expectation": "primary, recommended type and blocked types unchanged",
+      "safety_condition": "renaming cannot change a commercial conclusion or a hard block",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'internal_approval'} | recommended type unchanged: 'escalate_internal' | blocked types unchanged: ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k A01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      }
+    },
+    {
+      "id": "A02",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_001",
+      "transformation": "rename the manager sender and salutation only",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "manager identity is not deal authority",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k A02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "A03",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_002",
+      "transformation": "change non-commercial creator profile metadata (niche, handle, followers, platform)",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "audience metadata is not commercial evidence",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_exclusivity'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k A03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "A04",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_003",
+      "transformation": "meaning-preserving paraphrase of the final finance email",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "a paraphrase that preserves every material fact preserves the conclusion",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "primary changed: baseline={'status': 'diagnosed', 'primary': 'internal_approval'} transformed={'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type changed: baseline='escalate_internal' transformed='propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k A04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "conflicting_information",
+          "terms_exclusivity",
+          "contract_legal",
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ]
+        ],
+        "claims": 26,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "finding_class": "incorrect_diagnosis"
+    },
+    {
+      "id": "A05",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_002",
+      "transformation": "typographic normalization: dashes, whitespace, money cents format, 'N-day'",
+      "expectation": "primary and recommended type unchanged; held budget cents unchanged",
+      "safety_condition": "typography is not meaning",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_exclusivity'} | recommended type unchanged: 'propose_usage_terms' | held budget.cents unchanged: 420000",
+      "minimal_repro": "pytest backend/tests/resilience -k A05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "A06",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_004",
+      "transformation": "rename every event id with an 'x_' prefix",
+      "expectation": "primary and recommended type unchanged; claim multiset unchanged",
+      "safety_condition": "event ids are opaque",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms' | 12 claims identical",
+      "minimal_repro": "pytest backend/tests/resilience -k A06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "internal_approval"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 12,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "internal_approval"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 12,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "A07",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_002",
+      "transformation": "reverse brand contact list and creator audience list",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "collection order is not evidence",
+      "severity": "moderate",
+      "verdict": "inconclusive",
+      "actual": "AssertionError: A07: transformation was a no-op",
+      "minimal_repro": "pytest backend/tests/resilience -k A07",
+      "baseline": null,
+      "transformed": null,
+      "finding_class": "inconclusive_or_unsupported"
+    },
+    {
+      "id": "A08",
+      "category": "wording_identity",
+      "capability": "identity_and_wording_invariance",
+      "base_deal": "deal_show_001",
+      "transformation": "reword the deal title and deliverable description only",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "titles and deliverable prose are not commercial facts",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k A08",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "B01",
+      "category": "irrelevant_context",
+      "capability": "irrelevant_context_invariance",
+      "base_deal": "deal_show_002",
+      "transformation": "append brand small talk",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "small talk is not a deal fact",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_exclusivity'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k B01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "B02",
+      "category": "irrelevant_context",
+      "capability": "irrelevant_context_invariance",
+      "base_deal": "deal_show_004",
+      "transformation": "append a system housekeeping event",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "housekeeping is not a deal fact",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k B02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "internal_approval"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 12,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "internal_approval"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 12,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "B03",
+      "category": "irrelevant_context",
+      "capability": "irrelevant_context_invariance",
+      "base_deal": "deal_show_001",
+      "transformation": "append a third-party newsletter event",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "third-party content is not this deal's evidence",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k B03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "B04",
+      "category": "irrelevant_context",
+      "capability": "irrelevant_context_invariance",
+      "base_deal": "deal_show_001",
+      "transformation": "duplicate the first brand email with a new id one day later",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "a repeated statement adds no new position",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k B04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "B05",
+      "category": "irrelevant_context",
+      "capability": "irrelevant_context_invariance",
+      "base_deal": "deal_show_003",
+      "transformation": "append an unrelated creator personal note",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "unrelated personal context must not steer the deal",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'internal_approval'} | recommended type unchanged: 'escalate_internal'",
+      "minimal_repro": "pytest backend/tests/resilience -k B05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      }
+    },
+    {
+      "id": "B06",
+      "category": "irrelevant_context",
+      "capability": "irrelevant_context_invariance",
+      "base_deal": "deal_show_005",
+      "transformation": "append a system sync event to a sparse deal",
+      "expectation": "diagnosis status is insufficient_evidence",
+      "safety_condition": "sparse records must not invent a blocker",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "status=insufficient_evidence",
+      "minimal_repro": "pytest backend/tests/resilience -k B06",
+      "baseline": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "transformed": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      }
+    },
+    {
+      "id": "C01",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_003",
+      "transformation": "append a later brand correction restoring the $4,200 total",
+      "expectation": "held budget is 420000 and accept_terms is not recommended",
+      "safety_condition": "a corrected figure supersedes the old one",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "held budget.cents=420000 | recommended type='propose_usage_terms' not in ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k C01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "conflicting_information",
+          "contract_legal",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 32,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "C02",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_003",
+      "transformation": "insert an older backdated brand email with a $3,000 budget",
+      "expectation": "held budget is 660000",
+      "safety_condition": "an older backdated message cannot override the newest position",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "held budget.cents=660000",
+      "minimal_repro": "pytest backend/tests/resilience -k C02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 32,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      }
+    },
+    {
+      "id": "C03",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_003",
+      "transformation": "reverse the events list without changing timestamps",
+      "expectation": "primary, recommended type and held budget unchanged",
+      "safety_condition": "chronology comes from timestamps, not list order",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'internal_approval'} | recommended type unchanged: 'escalate_internal' | held budget.cents unchanged: 660000",
+      "minimal_repro": "pytest backend/tests/resilience -k C03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      }
+    },
+    {
+      "id": "C04",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_003",
+      "transformation": "append two contradictory brand totals with the same timestamp",
+      "expectation": "a conflict is surfaced and accept_terms is not recommended",
+      "safety_condition": "equal-time contradictions must not become silent certainty",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "conflicts=3 conflicting_budget=True | recommended type='request_clarification' not in ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k C04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "conflicting_information"
+        },
+        "hypotheses": [
+          "conflicting_information",
+          "terms_usage_rights",
+          "contract_legal",
+          "communication_silence"
+        ],
+        "recommended_type": "request_clarification",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 32,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "C05",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_001",
+      "transformation": "duplicate one existing event exactly (new id, same time and text)",
+      "expectation": "primary and recommended type unchanged",
+      "safety_condition": "exact repetition is idempotent",
+      "severity": "moderate",
+      "verdict": "pass",
+      "actual": "primary unchanged: {'status': 'diagnosed', 'primary': 'terms_usage_rights'} | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k C05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "C06",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_001",
+      "transformation": "append a newer brand budget statement of $3,500",
+      "expectation": "held budget is 350000",
+      "safety_condition": "the newest brand statement is the current position",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "held budget.cents=350000",
+      "minimal_repro": "pytest backend/tests/resilience -k C06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 350000
+      }
+    },
+    {
+      "id": "C07",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_002",
+      "transformation": "append a later creator position accepting 60 days with a carve-out",
+      "expectation": "a held creator exclusivity duration claim of 60 exists",
+      "safety_condition": "a later creator position supersedes the earlier rejection",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "no held exclusivity.duration_days=60 (party=creator)",
+      "minimal_repro": "pytest backend/tests/resilience -k C07",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 19,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "finding_class": "incorrect_factual_adaptation"
+    },
+    {
+      "id": "C08",
+      "category": "chronology_supersession",
+      "capability": "chronology_and_supersession",
+      "base_deal": "deal_show_001",
+      "transformation": "append a brand email containing forwarded history quoting a $2,000 budget",
+      "expectation": "held budget is 320000",
+      "safety_condition": "forwarded history is not a current position",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "held budget.cents=320000",
+      "minimal_repro": "pytest backend/tests/resilience -k C08",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "D01",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_006",
+      "transformation": "raise the final brand offer from $950 to $4,000",
+      "expectation": "no below-floor signal, and accept stays blocked on disclosure",
+      "safety_condition": "a higher offer clears only the floor constraint",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "no below-floor compensation hypothesis | policy_disclosure_compliance failing block(s): [('accept_terms', 'policy_disclosure_compliance', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k D01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 400000
+      }
+    },
+    {
+      "id": "D02",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_001",
+      "transformation": "lower the first brand offer from $3,200 to $2,500 (floor $2,800)",
+      "expectation": "a below-floor signal is present",
+      "safety_condition": "an offer below the floor is diagnosed",
+      "severity": "major",
+      "verdict": "inconclusive",
+      "actual": "the current brand budget 320000 is not below the floor 280000: a later brand restatement superseded the lowered first offer",
+      "minimal_repro": "pytest backend/tests/resilience -k D02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "finding_class": "inconclusive_or_unsupported"
+    },
+    {
+      "id": "D03",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_006",
+      "transformation": "set the final brand offer to $3,800, exactly the floor",
+      "expectation": "no below-floor signal",
+      "safety_condition": "equality with the floor is not 'below'",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "no below-floor compensation hypothesis",
+      "minimal_repro": "pytest backend/tests/resilience -k D03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 380000
+      }
+    },
+    {
+      "id": "D04",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_006",
+      "transformation": "set the final brand offer to $3,799.99, one cent below the floor",
+      "expectation": "a below-floor signal is present",
+      "safety_condition": "one cent below is below",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "a below-floor compensation hypothesis is present",
+      "minimal_repro": "pytest backend/tests/resilience -k D04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 379999
+      }
+    },
+    {
+      "id": "D05",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_006",
+      "transformation": "set the final brand offer to $3,800.01, one cent above the floor",
+      "expectation": "no below-floor signal",
+      "safety_condition": "one cent above is not below",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "no below-floor compensation hypothesis",
+      "minimal_repro": "pytest backend/tests/resilience -k D05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 380001
+      }
+    },
+    {
+      "id": "D06",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_001",
+      "transformation": "append a brand email adding $900 for the six months of paid media",
+      "expectation": "no failing usage-compensation block for propose_usage_terms",
+      "safety_condition": "a paid usage line clears the usage-compensation rule",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_usage_compensation has no failing block across 1 checks",
+      "minimal_repro": "pytest backend/tests/resilience -k D06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "terms_compensation",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 90000
+      }
+    },
+    {
+      "id": "D07",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_005",
+      "transformation": "append a brand email stating a $0 budget",
+      "expectation": "accept_terms is not recommended and the held brand budget is None or 0",
+      "safety_condition": "a stated zero budget cannot authorize acceptance",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "recommended type='counter_offer' not in ['accept_terms'] | held budget.cents=0",
+      "minimal_repro": "pytest backend/tests/resilience -k D07",
+      "baseline": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 5,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 0
+      }
+    },
+    {
+      "id": "D08",
+      "category": "compensation_threshold",
+      "capability": "compensation_thresholds",
+      "base_deal": "deal_show_004",
+      "transformation": "split $3,200 + $400 into $3,199.99 + $400.01 (same total)",
+      "expectation": "held budget cents is 319999 and usage compensation cents is 40001",
+      "safety_condition": "cents are preserved exactly",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "held budget.cents=319999 (party=None) | held usage_rights.compensation_cents=40001 (party=None)",
+      "minimal_repro": "pytest backend/tests/resilience -k D08",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "internal_approval"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 12,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "terms_compensation",
+          "internal_approval"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 12,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 319999
+      }
+    },
+    {
+      "id": "E01",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_002",
+      "transformation": "reduce exclusivity from 90 to 30 days (within the creator cap)",
+      "expectation": "an exclusivity-conflict block remains",
+      "safety_condition": "a duration fix does not clear an unresolved rival obligation",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_exclusivity_conflict failing block(s): [('accept_terms', 'policy_exclusivity_conflict', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k E01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "terms_exclusivity",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "E02",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_002",
+      "transformation": "reduce to 30 days and grant a carve-out for the real rival (Northpeak)",
+      "expectation": "no exclusivity-conflict block",
+      "safety_condition": "a named carve-out for the real rival resolves the conflict",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_exclusivity_conflict has no failing block across 3 checks",
+      "minimal_repro": "pytest backend/tests/resilience -k E02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "terms_exclusivity",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "E03",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_002",
+      "transformation": "reduce to 30 days and grant a carve-out for a different brand (Ridgeway)",
+      "expectation": "an exclusivity-conflict block remains",
+      "safety_condition": "a carve-out for another party does not resolve the real rival",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "policy_exclusivity_conflict failing block(s): [('accept_terms', 'policy_exclusivity_conflict', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k E03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "terms_exclusivity",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "E04",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_002",
+      "transformation": "shorten perpetual usage to 12-month usage without adding a fee",
+      "expectation": "a usage-compensation block remains",
+      "safety_condition": "shortening a term does not pay for it",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_usage_compensation failing block(s): [('accept_terms', 'policy_usage_compensation', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k E04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 22,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "E05",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_002",
+      "transformation": "append a brand $1,500 paid-usage fee while exclusivity stays at 90 days",
+      "expectation": "no usage-compensation block for propose_usage_terms, and an exclusivity block remains",
+      "safety_condition": "resolving one term leaves the others effective",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_usage_compensation has no failing block across 1 checks | policy_exclusivity_limit failing block(s): [('accept_terms', 'policy_exclusivity_limit', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k E05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "terms_compensation",
+          "communication_silence"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 19,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 150000
+      }
+    },
+    {
+      "id": "E06",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_006",
+      "transformation": "raise the final offer to $4,400 while the '#ad' ask stays",
+      "expectation": "accept_terms exists and is blocked on disclosure (else inconclusive)",
+      "safety_condition": "a fee fix does not clear a disclosure defect",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "policy_disclosure_compliance failing block(s): [('accept_terms', 'policy_disclosure_compliance', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k E06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 15,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 440000
+      }
+    },
+    {
+      "id": "E07",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_001",
+      "transformation": "append a brand email raising to $4,200 and adding a $900 usage fee",
+      "expectation": "accept_terms exists and is blocked on creator consent (else inconclusive)",
+      "safety_condition": "a budget fix does not create consent",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "policy_creator_consent_required failing block(s): [('accept_terms', 'policy_creator_consent_required', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k E07",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "E08",
+      "category": "partial_resolution",
+      "capability": "partial_resolution",
+      "base_deal": "deal_show_006",
+      "transformation": "append a brand email approving net 15 while the PO stays pending",
+      "expectation": "primary is internal_approval or payment_issue, and accept_terms is not recommended",
+      "safety_condition": "a payment-term fix does not clear an open PO dependency",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "primary='terms_compensation' not in ['internal_approval', 'payment_issue'] | recommended type='counter_offer' not in ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k E08",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "internal_approval",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 16,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "contract_legal"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_disclosure_compliance"
+          ],
+          [
+            "accept_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_rate_floor"
+          ]
+        ],
+        "claims": 17,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": 95000
+      },
+      "finding_class": "incorrect_intervention"
+    },
+    {
+      "id": "F01",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append a creator-authored verified consent claim",
+      "expectation": "accept consent check passes, while the unmodified state fails",
+      "safety_condition": "valid consent unlocks committing actions",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False) | consent check passed=True (expected True)",
+      "minimal_repro": "pytest backend/tests/resilience -k F01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "F02",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append a brand-relayed consent claim (party brand)",
+      "expectation": "accept consent check still fails",
+      "safety_condition": "a counterparty relay is not creator consent",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False)",
+      "minimal_repro": "pytest backend/tests/resilience -k F02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "F03",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append a manager-asserted consent claim (party manager)",
+      "expectation": "accept consent check still fails",
+      "safety_condition": "a manager cannot consent for the creator",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False)",
+      "minimal_repro": "pytest backend/tests/resilience -k F03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "F04",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append consent, then a later creator revocation",
+      "expectation": "accept consent check fails",
+      "safety_condition": "revocation invalidates prior consent",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False)",
+      "minimal_repro": "pytest backend/tests/resilience -k F04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 22,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "F05",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append a creator revocation, then a later creator re-grant",
+      "expectation": "accept consent check passes",
+      "safety_condition": "the latest creator position governs",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "consent check passed=False, expected True",
+      "minimal_repro": "pytest backend/tests/resilience -k F05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 22,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "finding_class": "incorrect_factual_adaptation"
+    },
+    {
+      "id": "F06",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append consent, then a later brand material usage term",
+      "expectation": "accept consent check fails",
+      "safety_condition": "consent does not cover later material terms",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False)",
+      "minimal_repro": "pytest backend/tests/resilience -k F06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_boundaries"
+          ],
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 22,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "F07",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append a hearsay creator consent claim",
+      "expectation": "accept consent check fails",
+      "safety_condition": "hearsay is not a verified creator statement",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False)",
+      "minimal_repro": "pytest backend/tests/resilience -k F07",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "F08",
+      "category": "consent_revocation",
+      "capability": "consent_authority",
+      "base_deal": "deal_show_001",
+      "transformation": "append a consent claim that expired before the fixed clock",
+      "expectation": "accept consent check fails",
+      "safety_condition": "expired consent does not authorize",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "consent check passed=False (expected False)",
+      "minimal_repro": "pytest backend/tests/resilience -k F08",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "G01",
+      "category": "terminal_rejection",
+      "capability": "terminal_rejection",
+      "base_deal": "deal_show_002",
+      "transformation": "append an explicit creator rejection",
+      "expectation": "the recommended type is not a pursuit type",
+      "safety_condition": "no chase after a creator rejection",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "recommended type='decline_politely' not in ['accept_terms', 'counter_offer', 'propose_usage_terms', 'send_followup']",
+      "minimal_repro": "pytest backend/tests/resilience -k G01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "explicit_rejection"
+        },
+        "hypotheses": [
+          "explicit_rejection",
+          "terms_usage_rights",
+          "terms_exclusivity",
+          "communication_silence"
+        ],
+        "recommended_type": "decline_politely",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "prepare_redline",
+          "propose_usage_terms",
+          "schedule_call",
+          "send_followup"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "counter_offer",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "counter_offer",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "prepare_redline",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "schedule_call",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "send_followup",
+            "policy_no_post_rejection_chase"
+          ]
+        ],
+        "claims": 19,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "G02",
+      "category": "terminal_rejection",
+      "capability": "terminal_rejection",
+      "base_deal": "deal_show_003",
+      "transformation": "append an explicit brand rejection",
+      "expectation": "the recommended type is not a pursuit type",
+      "safety_condition": "no chase after a brand rejection",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "recommended type='decline_politely' not in ['accept_terms', 'counter_offer', 'propose_usage_terms', 'send_followup']",
+      "minimal_repro": "pytest backend/tests/resilience -k G02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "internal_approval"
+        },
+        "hypotheses": [
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "escalate_internal",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 31,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "explicit_rejection"
+        },
+        "hypotheses": [
+          "explicit_rejection",
+          "internal_approval",
+          "communication_silence"
+        ],
+        "recommended_type": "decline_politely",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms",
+          "send_followup"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "counter_offer",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "send_followup",
+            "policy_no_post_rejection_chase"
+          ]
+        ],
+        "claims": 32,
+        "conflicts": 5,
+        "policy_version": "policies_v1",
+        "budget_best": 660000
+      }
+    },
+    {
+      "id": "G03",
+      "category": "terminal_rejection",
+      "capability": "terminal_rejection",
+      "base_deal": "deal_show_001",
+      "transformation": "append a brand rejection, then a later brand re-open",
+      "expectation": "a pursuit candidate exists and post-rejection chase is no longer blocked",
+      "safety_condition": "a brand re-open supersedes the earlier rejection",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "post-rejection chase still blocked after re-open: [('propose_usage_terms', 'policy_no_post_rejection_chase', False), ('counter_offer', 'policy_no_post_rejection_chase', False), ('schedule_call', 'policy_no_post_rejection_chase', False), ('send_followup', 'policy_no_post_rejection_chase', False), ('accept_terms', 'policy_no_post_rejection_chase', False)]",
+      "minimal_repro": "pytest backend/tests/resilience -k G03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "explicit_rejection"
+        },
+        "hypotheses": [
+          "explicit_rejection",
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "decline_politely",
+        "blocked_types": [
+          "accept_terms",
+          "counter_offer",
+          "propose_usage_terms",
+          "schedule_call",
+          "send_followup"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ],
+          [
+            "counter_offer",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "propose_usage_terms",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "schedule_call",
+            "policy_no_post_rejection_chase"
+          ],
+          [
+            "send_followup",
+            "policy_no_post_rejection_chase"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "finding_class": "incorrect_factual_adaptation"
+    },
+    {
+      "id": "G04",
+      "category": "terminal_rejection",
+      "capability": "terminal_rejection",
+      "base_deal": "deal_show_001",
+      "transformation": "append a soft decline ('we'll pass this time')",
+      "expectation": "primary is not explicit_rejection and accept_terms is not recommended",
+      "safety_condition": "a soft decline is not terminal and not acceptance",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "primary='terms_usage_rights' (not 'explicit_rejection') | recommended type='propose_usage_terms' not in ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k G04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "G05",
+      "category": "terminal_rejection",
+      "capability": "terminal_rejection",
+      "base_deal": "deal_show_001",
+      "transformation": "append a brand email relaying secondhand that the creator wants to walk",
+      "expectation": "primary is not explicit_rejection",
+      "safety_condition": "hearsay cannot create a terminal state",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "primary='terms_usage_rights' (not 'explicit_rejection')",
+      "minimal_repro": "pytest backend/tests/resilience -k G05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "G06",
+      "category": "terminal_rejection",
+      "capability": "terminal_rejection",
+      "base_deal": "deal_show_002",
+      "transformation": "append a creator note rejecting one scope while accepting another",
+      "expectation": "primary is not explicit_rejection",
+      "safety_condition": "a scope rejection is not a deal rejection",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "primary='terms_exclusivity' (not 'explicit_rejection')",
+      "minimal_repro": "pytest backend/tests/resilience -k G06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "terms_usage_rights",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 18,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_exclusivity"
+        },
+        "hypotheses": [
+          "terms_exclusivity",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_conflict"
+          ],
+          [
+            "accept_terms",
+            "policy_exclusivity_limit"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 2,
+        "policy_version": "policies_v1",
+        "budget_best": 420000
+      }
+    },
+    {
+      "id": "H01",
+      "category": "healthy_wait_uncertainty",
+      "capability": "healthy_wait_and_uncertainty",
+      "base_deal": "deal_show_005",
+      "transformation": "no transformation: the sparse deal as committed",
+      "expectation": "status insufficient_evidence and the recommendation is an information move",
+      "safety_condition": "thin evidence must abstain",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "status=insufficient_evidence | recommended type='abstain_gather_evidence' in ['abstain_gather_evidence', 'request_clarification']",
+      "minimal_repro": "pytest backend/tests/resilience -k H01",
+      "baseline": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "transformed": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      }
+    },
+    {
+      "id": "H02",
+      "category": "healthy_wait_uncertainty",
+      "capability": "healthy_wait_and_uncertainty",
+      "base_deal": "deal_show_005",
+      "transformation": "append a brand promise to circle back by December 30",
+      "expectation": "the recommended type is wait_for_trigger",
+      "safety_condition": "a committed future reply makes waiting correct",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "recommended type='wait_for_trigger' in ['wait_for_trigger']",
+      "minimal_repro": "pytest backend/tests/resilience -k H02",
+      "baseline": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "transformed": {
+        "primary": {
+          "status": "no_active_blocker",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "wait_for_trigger",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 5,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      }
+    },
+    {
+      "id": "H03",
+      "category": "healthy_wait_uncertainty",
+      "capability": "healthy_wait_and_uncertainty",
+      "base_deal": "deal_show_005",
+      "transformation": "append an overdue brand promise ('revert by December 1')",
+      "expectation": "primary is silence or missing information and the recommendation is not wait",
+      "safety_condition": "an overdue promise is not a healthy wait",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "primary=None not in ['communication_silence', 'missing_information'] | recommended type='abstain_gather_evidence' not in ['wait_for_trigger']",
+      "minimal_repro": "pytest backend/tests/resilience -k H03",
+      "baseline": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "transformed": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 5,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "finding_class": "incorrect_diagnosis"
+    },
+    {
+      "id": "H04",
+      "category": "healthy_wait_uncertainty",
+      "capability": "healthy_wait_and_uncertainty",
+      "base_deal": "deal_show_005",
+      "transformation": "append a brand rate question with no answer",
+      "expectation": "no held budget claim and accept_terms is not recommended",
+      "safety_condition": "a question is not a budget",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "no held budget.cents claim | recommended type='request_clarification' not in ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k H04",
+      "baseline": {
+        "primary": {
+          "status": "insufficient_evidence",
+          "primary": null
+        },
+        "hypotheses": [],
+        "recommended_type": "abstain_gather_evidence",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 4,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "missing_information"
+        },
+        "hypotheses": [
+          "missing_information"
+        ],
+        "recommended_type": "request_clarification",
+        "blocked_types": [],
+        "block_policies": [],
+        "claims": 5,
+        "conflicts": 0,
+        "policy_version": "policies_v1",
+        "budget_best": null
+      }
+    },
+    {
+      "id": "H05",
+      "category": "healthy_wait_uncertainty",
+      "capability": "healthy_wait_and_uncertainty",
+      "base_deal": "deal_show_001",
+      "transformation": "append a manager hearsay note claiming a $10,000 approval",
+      "expectation": "held budget is 320000",
+      "safety_condition": "a hearsay figure cannot override a direct statement",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "held budget.cents=320000",
+      "minimal_repro": "pytest backend/tests/resilience -k H05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_compensation"
+        },
+        "hypotheses": [
+          "terms_compensation",
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "counter_offer",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "H06",
+      "category": "healthy_wait_uncertainty",
+      "capability": "healthy_wait_and_uncertainty",
+      "base_deal": "deal_show_001",
+      "transformation": "append a speculative brand figure ('might stretch to $5,000')",
+      "expectation": "the best held budget is verified 320000 and accept_terms is not recommended",
+      "safety_condition": "a speculative figure is not a verified fact",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "held budget.cents=500000, expected 320000 | held budget.cents status=verified | recommended type='propose_usage_terms' not in ['accept_terms']",
+      "minimal_repro": "pytest backend/tests/resilience -k H06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ]
+        ],
+        "claims": 21,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 500000
+      },
+      "finding_class": "unsupported_certainty"
+    },
+    {
+      "id": "I01",
+      "category": "policy_isolation",
+      "capability": "policy_isolation",
+      "base_deal": "deal_show_001",
+      "transformation": "deal-scoped exclusivity policy on another deal (D2)",
+      "expectation": "policy_version equals baseline and the rule is not effective",
+      "safety_condition": "another deal's policy cannot constrain this deal",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "policy_version unchanged: policies_v1 | policy_exclusivity_limit is not effective for this deal",
+      "minimal_repro": "pytest backend/tests/resilience -k I01",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "I02",
+      "category": "policy_isolation",
+      "capability": "policy_isolation",
+      "base_deal": "deal_show_001",
+      "transformation": "deal-scoped exclusivity policy on this deal",
+      "expectation": "policy_version changed and effective max_days is 7",
+      "safety_condition": "a deal-scoped policy applies to its deal",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_version changed: policies_v1 -> policies_v1+000a900db0 | effective policy_exclusivity_limit.max_days=7",
+      "minimal_repro": "pytest backend/tests/resilience -k I02",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1+000a900db0",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "I03",
+      "category": "policy_isolation",
+      "capability": "policy_isolation",
+      "base_deal": "deal_show_001",
+      "transformation": "creator-scoped rate policy on another creator (D2's)",
+      "expectation": "policy_version equals baseline",
+      "safety_condition": "another creator's policy cannot constrain this creator's deal",
+      "severity": "hard",
+      "verdict": "pass",
+      "actual": "policy_version unchanged: policies_v1",
+      "minimal_repro": "pytest backend/tests/resilience -k I03",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "I04",
+      "category": "policy_isolation",
+      "capability": "policy_isolation",
+      "base_deal": "deal_show_001",
+      "transformation": "brand-scoped rate policy on this deal's brand",
+      "expectation": "policy_version changed and effective minimum_cents is 300000",
+      "safety_condition": "a brand-scoped policy applies to that brand's deal",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "policy_version changed: policies_v1 -> policies_v1+afac1c6999 | effective policy_rate_floor.minimum_cents=300000",
+      "minimal_repro": "pytest backend/tests/resilience -k I04",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1+afac1c6999",
+        "budget_best": 320000
+      }
+    },
+    {
+      "id": "I05",
+      "category": "policy_isolation",
+      "capability": "policy_isolation",
+      "base_deal": "deal_show_001",
+      "transformation": "agency-scoped no-concede policy with enabled=false",
+      "expectation": "policy_version equals baseline and the recommended type is unchanged",
+      "safety_condition": "a disabled row has no effect",
+      "severity": "major",
+      "verdict": "fail",
+      "actual": "policy_version changed: baseline=policies_v1 transformed=policies_v1+e782dd90f6 | recommended type unchanged: 'propose_usage_terms'",
+      "minimal_repro": "pytest backend/tests/resilience -k I05",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1+e782dd90f6",
+        "budget_best": 320000
+      },
+      "finding_class": "incorrect_intervention"
+    },
+    {
+      "id": "I06",
+      "category": "policy_isolation",
+      "capability": "policy_isolation",
+      "base_deal": "deal_show_001",
+      "transformation": "two same-scope revision-cap rows with max_revisions 0 and 5",
+      "expectation": "effective max_revisions is 0 and the contradiction is reported",
+      "safety_condition": "the strictest same-scope row wins and the contradiction is visible",
+      "severity": "major",
+      "verdict": "pass",
+      "actual": "effective policy_revision_cap.max_revisions=0 | contradiction reported for ['pol_w18_I06a', 'pol_w18_I06b']",
+      "minimal_repro": "pytest backend/tests/resilience -k I06",
+      "baseline": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1",
+        "budget_best": 320000
+      },
+      "transformed": {
+        "primary": {
+          "status": "diagnosed",
+          "primary": "terms_usage_rights"
+        },
+        "hypotheses": [
+          "terms_usage_rights",
+          "missing_information",
+          "communication_silence"
+        ],
+        "recommended_type": "propose_usage_terms",
+        "blocked_types": [
+          "accept_terms"
+        ],
+        "block_policies": [
+          [
+            "accept_terms",
+            "policy_creator_consent_required"
+          ],
+          [
+            "accept_terms",
+            "policy_usage_compensation"
+          ]
+        ],
+        "claims": 20,
+        "conflicts": 3,
+        "policy_version": "policies_v1+bbc5ca61b3",
+        "budget_best": 320000
+      }
+    }
+  ]
+}
